@@ -22,7 +22,7 @@ import {
   SOCIAL_PROFILES,
 } from '@/config/company'
 
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/og/og-uwe.jpg`
+export const DEFAULT_OG_IMAGE = '/og/og.jpg'
 
 export interface BreadcrumbItem {
   name: string

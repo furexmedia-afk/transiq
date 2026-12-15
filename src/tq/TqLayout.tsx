@@ -15,12 +15,26 @@ export function Cap({ children }: { children: string }) {
 
 const NAV = [
   { to: '/', label: 'Home', end: true },
-  { to: '/about', label: 'About' },
-  { to: '/fleet', label: 'Fleet' },
+  { to: '/carrier-services', label: 'Carrier Services' },
+  { to: '/permits-certificates', label: 'Permits & Certificates' },
+  { to: '/insurance', label: 'Insurance Solutions' },
+  { to: '/track', label: 'Track' },
   { to: '/contact', label: 'Contact' },
 ]
 
-const MENU = [...NAV.filter((n) => n.label !== 'Home'), { to: '/blog', label: 'Blog' }]
+const MENU = [
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
+  { to: '/carrier-services', label: 'Carrier Services' },
+  { to: '/permits-certificates', label: 'Permits & Certificates' },
+  { to: '/insurance', label: 'Insurance Solutions' },
+  { to: '/track', label: 'Track' },
+  { to: '/carrier-agreement', label: 'Carrier Agreement' },
+  { to: '/insurance-agreement', label: 'Insurance Agreement' },
+  { to: '/fleet', label: 'Fleet' },
+  { to: '/blog', label: 'Blog' },
+  { to: '/contact', label: 'Contact' },
+]
 const QUICK_LINKS = [
   { to: '/about', label: 'About' },
   { to: '/fleet', label: 'Fleet' },
@@ -206,33 +220,6 @@ function Footer() {
   )
 }
 
-function PromoWidget() {
-  return (
-    <aside className="fixed bottom-5 right-5 z-40 hidden max-w-[230px] rounded-2xl border border-ink/10 bg-white p-4 shadow-[0_24px_60px_-30px_rgba(33,33,33,0.45)] lg:block">
-      <img src={asset('images/tq/genius-logo.png')} alt="" className="h-6 w-auto" />
-      <a
-        href="https://app.geniusflow.net/get-a-website"
-        target="_blank"
-        rel="noreferrer"
-        className="mt-3 flex items-center justify-between rounded-xl bg-[var(--lg-ink-deep)] px-3.5 py-2.5 text-[13px] font-semibold text-white"
-      >
-        Get a free Website
-        <img src={asset('images/tq/genius-arrow.svg')} alt="" className="h-4 w-5" />
-      </a>
-      <a
-        href="https://app.geniusflow.net/"
-        target="_blank"
-        rel="noreferrer"
-        className="mt-2 flex items-center justify-between rounded-xl border border-ink/10 px-3.5 py-2.5 text-[13px] font-semibold text-[var(--lg-ink)]"
-      >
-        View All Templates
-        <img src={asset('images/tq/genius-arrow2.svg')} alt="" className="h-3.5 w-4" />
-      </a>
-      <p className="mt-2.5 text-center text-[11px] text-[var(--lg-body)]">100+ Premium Tempaltes</p>
-    </aside>
-  )
-}
-
 export function TqLayout() {
   const { pathname } = useLocation()
   const first = useRef(true)
@@ -259,7 +246,6 @@ export function TqLayout() {
       </main>
       <Marquee />
       <Footer />
-      <PromoWidget />
     </div>
   )
 }

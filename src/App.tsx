@@ -10,9 +10,12 @@ import {
 import { AuthProvider } from '@/lib/auth'
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute'
 import { RequireRole } from '@/components/auth/RequireRole'
-import { PublicLayout } from '@/components/layout/PublicLayout'
 import { AdminLayout } from '@/components/layout/AdminLayout'
 import Home from '@/pages/Home'
+import About from '@/pages/About'
+import Contact from '@/pages/Contact'
+import PrivacyPolicy from '@/pages/PrivacyPolicy'
+import Terms from '@/pages/Terms'
 import CarrierServices from '@/pages/CarrierServices'
 import PermitsCertificates from '@/pages/PermitsCertificates'
 import Insurance from '@/pages/Insurance'
@@ -24,12 +27,10 @@ import { Seo } from '@/lib/seo'
 import { applyStoredConsent } from '@/lib/analytics'
 
 /* ── Transiq-reproduction marketing pages (demo content) ──────────────────── */
-const TqAbout = lazy(() => import('@/tq/pages').then((m) => ({ default: m.AboutTq })))
 const TqFleet = lazy(() => import('@/tq/pages').then((m) => ({ default: m.FleetTq })))
 const TqBlog = lazy(() => import('@/tq/pages').then((m) => ({ default: m.BlogTq })))
 const TqService = lazy(() => import('@/tq/pages').then((m) => ({ default: m.ServiceDetailTq })))
 const TqTeam = lazy(() => import('@/tq/pages').then((m) => ({ default: m.TeamDetailTq })))
-const TqContact = lazy(() => import('@/tq/pages').then((m) => ({ default: m.ContactTq })))
 const TqNotFound = lazy(() => import('@/tq/pages').then((m) => ({ default: m.NotFoundTq })))
 
 function LegalPage({ which, title }: { which: string; title: string }) {
@@ -147,29 +148,25 @@ export default function App() {
             routes are prerendered and hydrate against static HTML, so any
             boundary above them shows up as a hydration mismatch. */}
         <Routes>
-          {/* ── Transiq-reproduction marketing site (demo content) ──── */}
+          {/* ── Site: Transiq design, our pages ─────────────────────── */}
           <Route element={<TqLayout />}>
             <Route index element={<Home />} />
-            <Route path="/about" element={<Suspense fallback={<RouteFallback />}><TqAbout /></Suspense>} />
-            <Route path="/fleet" element={<Suspense fallback={<RouteFallback />}><TqFleet /></Suspense>} />
-            <Route path="/blog" element={<Suspense fallback={<RouteFallback />}><TqBlog /></Suspense>} />
-            <Route path="/service/:slug" element={<Suspense fallback={<RouteFallback />}><TqService /></Suspense>} />
-            <Route path="/team/:slug" element={<Suspense fallback={<RouteFallback />}><TqTeam /></Suspense>} />
-            <Route path="/contact" element={<Suspense fallback={<RouteFallback />}><TqContact /></Suspense>} />
-            <Route path="/privacy-policy" element={<LegalPage which="privacy" title="Privacy policy" />} />
-            <Route path="/terms-conditions" element={<LegalPage which="terms" title="Terms & Conditions" />} />
-            <Route path="/terms" element={<LegalPage which="terms" title="Terms & Conditions" />} />
-            <Route path="/refund-policy" element={<LegalPage which="refund" title="Refund-Policy" />} />
-            <Route path="*" element={<Suspense fallback={<RouteFallback />}><TqNotFound /></Suspense>} />
-          </Route>
-
-          {/* ── Workflow pages (tracking, business services) ────────── */}
-          <Route element={<PublicLayout />}>
+            <Route path="/about" element={<About />} />
             <Route path="/carrier-services" element={<CarrierServices />} />
             <Route path="/permits-certificates" element={<PermitsCertificates />} />
             <Route path="/insurance" element={<Insurance />} />
             <Route path="/track" element={<Track />} />
             <Route path="/track/:trackingId" element={<Track />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/terms-conditions" element={<Terms />} />
+            <Route path="/fleet" element={<Suspense fallback={<RouteFallback />}><TqFleet /></Suspense>} />
+            <Route path="/blog" element={<Suspense fallback={<RouteFallback />}><TqBlog /></Suspense>} />
+            <Route path="/service/:slug" element={<Suspense fallback={<RouteFallback />}><TqService /></Suspense>} />
+            <Route path="/team/:slug" element={<Suspense fallback={<RouteFallback />}><TqTeam /></Suspense>} />
+            <Route path="/refund-policy" element={<LegalPage which="refund" title="Refund-Policy" />} />
+            <Route path="*" element={<Suspense fallback={<RouteFallback />}><TqNotFound /></Suspense>} />
           </Route>
 
           {/* ── Staff portal ────────────────────────────────────────── */}

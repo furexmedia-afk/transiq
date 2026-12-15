@@ -2,7 +2,6 @@ import { StrictMode, useEffect, useState } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 // Variable fonts: one latin file per family covers 100–900, so the first paint
 // pulls ~80 KB of type instead of ~176 KB across eight static faces.
-import '@fontsource-variable/stack-sans-notch/wght.css'
 import '@fontsource-variable/inter/wght.css'
 import './index.css'
 import '@fontsource/fragment-mono/400.css'
