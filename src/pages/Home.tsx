@@ -1,13 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
 import { asset } from '@/components/site/ui'
 import { Seo } from '@/lib/seo'
-import { Cap } from '@/tq/TqLayout'
+import { Cap, Marquee } from '@/tq/TqLayout'
 import { useTqReveal, useSpringLine } from '@/tq/motion'
-import { useRef } from 'react'
 
-/* ── data (demo content, verbatim from the reference) ─────────────────────── */
+/* ── data (reference demo content) ────────────────────────────────────────── */
 
 const SERVICES = [
   {
@@ -54,7 +52,7 @@ const WHY = [
   { icon: 'images/tq/why-4.svg', title: '24/7 Support', desc: 'Dedicated support team available whenever you need assistance.' },
 ]
 
-const FEATURED_QUOTES = [
+const QUOTES = [
   {
     text: 'We’ve seen a huge improvement in delivery speed and reliability since working with this transportation team. Their tracking system is excellent.',
     name: 'Dr. Annika Lindberg',
@@ -67,20 +65,11 @@ const FEATURED_QUOTES = [
     role: 'Operations Director',
     avatar: 'images/tq/avatar-b.png',
   },
-]
-
-const SIDE_QUOTES = [
-  {
-    text: 'Professional service, on-time deliveries, and great communication throughout the entire shipping process.',
-    name: 'Sarah Williams',
-    role: 'Operations Director',
-    avatar: 'images/avatar-3.webp',
-  },
   {
     text: 'Their transportation service is consistent and dependable. We can now manage our logistics with complete confidence.',
     name: 'Sarah Williams',
     role: 'Operations Director',
-    avatar: 'images/avatar-4.webp',
+    avatar: 'images/avatar-3.webp',
   },
   {
     text: 'The real-time tracking and support team make a big difference in our daily operations.',
@@ -100,7 +89,6 @@ const FLEET = [
 const POSTS = [
   { img: 'images/tq/blog-1.jpg', date: 'Sep 4, 2026', cat: 'Freight, Logistics', title: 'How to improve supply chain efficiency' },
   { img: 'images/tq/blog-2.jpg', date: 'Sep 7, 2026', cat: 'Tracking, Technology', title: 'Importance of real-time tracking in logistics' },
-  { img: 'images/tq/blog-3.jpg', date: 'Sep 4, 2026', cat: 'Freight, Logistics', title: 'Choosing the right freight transportation partner' },
 ]
 
 /* ── helpers ──────────────────────────────────────────────────────────────── */
@@ -109,11 +97,12 @@ function Kicker({ children, dark }: { children: string; dark?: boolean }) {
   return <p className={`tq-kicker ${dark ? 'tq-kicker--dark' : ''}`}>[ {children} ]</p>
 }
 
-function Display2({ a, b }: { a: string; b: string }) {
+function Stat({ v, l }: { v: string; l: string }) {
   return (
-    <h2 className="tq-display tq-h2">
-      <Cap>{a}</Cap> <Cap>{b}</Cap>
-    </h2>
+    <div>
+      <p className="tq-display text-[clamp(2.2rem,3.4vw,3.25rem)] leading-none">{v}</p>
+      <p className="mt-2 text-[14px] text-[var(--lg-body)]">{l}</p>
+    </div>
   )
 }
 
@@ -124,36 +113,59 @@ export default function HomePage() {
   const [trackId, setTrackId] = useState('')
   const [slide, setSlide] = useState(0)
   const statsRef = useTqReveal<HTMLDivElement>('ctaStats')
-  const blogImg1 = useTqReveal<HTMLDivElement>('blogImg')
-  const blogImg2 = useTqReveal<HTMLDivElement>('blogImg')
-  const blogImg3 = useTqReveal<HTMLDivElement>('blogImg')
-  const blogText1 = useTqReveal<HTMLDivElement>('blogText')
-  const blogText2 = useTqReveal<HTMLDivElement>('blogText')
-  const blogText3 = useTqReveal<HTMLDivElement>('blogText')
+  const blogRefs = [useTqReveal<HTMLDivElement>('blogImg'), useTqReveal<HTMLDivElement>('blogImg')]
+  const blogTextRefs = [useTqReveal<HTMLDivElement>('blogText'), useTqReveal<HTMLDivElement>('blogText')]
   const timelineRef = useRef<HTMLDivElement | null>(null)
   const springLine = useSpringLine(timelineRef)
+  const sliderRef = useRef<HTMLDivElement | null>(null)
+
+  /* Testimonial autoplay: estimated ~6s hold (reference timing unverifiable).
+     Crossfade between slides; pauses on hover; touch swipe supported. */
+  useEffect(() => {
+    const t = window.setInterval(() => setSlide((s) => (s + 1) % QUOTES.length), 6000)
+    return () => window.clearInterval(t)
+  }, [])
+  useEffect(() => {
+    const el = sliderRef.current
+    if (!el) return
+    let x0 = 0
+    const start = (e: TouchEvent) => (x0 = e.touches[0].clientX)
+    const end = (e: TouchEvent) => {
+      const dx = e.changedTouches[0].clientX - x0
+      if (Math.abs(dx) > 40) setSlide((s) => (s + (dx < 0 ? 1 : -1) + QUOTES.length) % QUOTES.length)
+    }
+    el.addEventListener('touchstart', start, { passive: true })
+    el.addEventListener('touchend', end, { passive: true })
+    return () => {
+      el.removeEventListener('touchstart', start)
+      el.removeEventListener('touchend', end)
+    }
+  }, [])
 
   return (
     <>
       <Seo path="/" title="Transiq – Modern Transportation & Logistics Solutions" description="Smart transportation for modern business operations." />
 
       {/* ── 2 · HERO ─────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden pt-[110px]">
-        <div className="mx-auto grid max-w-[1400px] gap-10 px-5 pb-24 md:px-10 lg:grid-cols-[1.12fr_0.88fr] lg:items-end">
-          <div>
-            <p className="text-[15px] font-medium text-[var(--lg-body)]">
-              Smart transportation for modern business operations
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-5">
-              <Link to="/contact" className="tq-btn">
-                BookShipment <ArrowUpRight size={17} />
+      <section className="relative overflow-hidden pt-[120px]">
+        <div className="mx-auto grid max-w-[1400px] gap-12 px-5 pb-24 md:px-10 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="flex flex-col">
+            <div>
+              <p className="max-w-sm text-[15px] font-medium leading-relaxed text-[var(--lg-body)]">
+                Smart transportation for modern business operations
+              </p>
+              <Link to="/contact" className="tq-btn mt-6">
+                <span className="tq-btn__dot" aria-hidden="true" />
+                BookShipment
               </Link>
-              <div>
-                <p className="tq-display text-[1.75rem] leading-none">90.7%</p>
-                <p className="mt-1 text-[13px] text-[var(--lg-body)]">On-Time Delivery</p>
-              </div>
             </div>
-            <h1 className="tq-display tq-h1 mt-8">
+
+            <div className="mt-10 flex flex-wrap items-start gap-x-20 gap-y-6">
+              <Stat v="90.7%" l="On-Time Delivery" />
+              <Stat v="90.7%" l="On-Time Delivery" />
+            </div>
+
+            <h1 className="tq-display tq-h1 mt-auto pt-12" aria-label="Smart freight">
               <Cap>Smart</Cap>
               <br />
               <Cap>freight</Cap>
@@ -161,11 +173,11 @@ export default function HomePage() {
           </div>
 
           <div className="relative">
-            <div className="relative overflow-hidden rounded-[28px]">
+            <div className="relative h-[640px] overflow-hidden rounded-[14px]">
               <img
                 src={asset('images/hero.webp')}
                 alt="Orange freight truck"
-                className="h-[560px] w-full object-cover"
+                className="h-full w-full object-cover"
                 fetchPriority="high"
               />
               <span
@@ -173,11 +185,10 @@ export default function HomePage() {
                 style={{ background: 'linear-gradient(to top, rgba(21,23,26,0.72), rgba(21,23,26,0))' }}
                 aria-hidden="true"
               />
-              <div className="tq-stat-pill absolute left-5 top-5 px-4 py-2 text-sm shadow-lg">90.7% On-Time Delivery</div>
             </div>
 
-            {/* tracking card overlapping the image */}
-            <div className="tq-card tq-card--soft relative z-10 -mt-14 ml-0 w-[min(340px,100%)] p-6 shadow-[0_30px_70px_-32px_rgba(33,33,33,0.5)] lg:-ml-12">
+            {/* tracking card against the lower-right of the image */}
+            <div className="tq-card absolute bottom-6 right-0 z-10 w-[min(330px,92%)] rounded-[16px] p-6 shadow-[0_30px_70px_-32px_rgba(33,33,33,0.55)]">
               <p className="text-[17px] font-semibold text-[var(--lg-ink)]">Track your shipment</p>
               <form
                 className="mt-4"
@@ -196,10 +207,11 @@ export default function HomePage() {
                   value={trackId}
                   onChange={(e) => setTrackId(e.target.value)}
                   placeholder="e.g. 8K3M92X"
-                  className="mt-2 w-full rounded-xl border border-ink/10 bg-surface px-4 py-3 text-[15px] text-[var(--lg-ink)] focus:border-[var(--lg-red)] focus:outline-none"
+                  className="mt-2 w-full rounded-[10px] border border-ink/10 bg-surface px-4 py-3 text-[15px] text-[var(--lg-ink)] focus:border-[var(--lg-red)] focus:outline-none"
                 />
                 <button type="submit" className="tq-btn mt-4 w-full justify-center">
-                  Track Now <ArrowUpRight size={17} />
+                  <span className="tq-btn__dot" aria-hidden="true" />
+                  Track Now
                 </button>
               </form>
             </div>
@@ -237,8 +249,8 @@ export default function HomePage() {
           </div>
 
           <div className="relative">
-            <img src={asset('images/about.webp')} alt="Freight operations" className="tq-img h-[560px] w-full object-cover" />
-            <div className="tq-card absolute -left-4 bottom-6 w-[260px] p-5 shadow-[0_30px_70px_-32px_rgba(33,33,33,0.5)]">
+            <img src={asset('images/about.webp')} alt="Freight operations" className="h-[560px] w-full rounded-[14px] object-cover" />
+            <div className="tq-card absolute -left-4 bottom-6 w-[260px] rounded-[16px] p-5 shadow-[0_30px_70px_-32px_rgba(33,33,33,0.5)]">
               <p className="text-[13px] font-semibold text-[var(--lg-ink)]">Weekly Delivery Performance</p>
               <p className="tq-kicker mt-1">+4.2% from last week</p>
               <img src={asset('images/tq/chart.svg')} alt="Delivery chart" className="mt-3 h-[104px] w-full object-contain" />
@@ -252,27 +264,39 @@ export default function HomePage() {
       <section className="tq-section">
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
           <Kicker>Our Services</Kicker>
-          <Display2 a="transportation" b="services" />
-          <div className="mt-14 space-y-0">
+          <h2 className="tq-display tq-h2 mt-5" aria-label="Transportation services">
+            <Cap>transportation</Cap>
+            <br />
+            <Cap>services</Cap>
+          </h2>
+          <div className="mt-16 space-y-20">
             {SERVICES.map((s, i) => (
-              <div key={s.title} className="grid items-center gap-8 border-t border-ink/10 py-10 lg:grid-cols-[1.05fr_0.95fr]">
+              <div key={s.title} className="grid items-center gap-12 lg:grid-cols-2">
                 <div className={i % 2 ? 'lg:order-2' : ''}>
-                  <img src={asset(s.icon)} alt="" className="h-8 w-auto" />
-                  <h3 className="tq-display tq-h3 mt-5">{s.title}</h3>
-                  <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[var(--lg-body)]">{s.desc}</p>
-                  <ul className="mt-5 space-y-1.5">
+                  <h3 className="tq-service-title tq-h3" aria-label={s.title}>
+                    <Cap>{s.title.split(' ')[0]}</Cap> {s.title.split(' ').slice(1).join(' ')}
+                  </h3>
+                  <p className="mt-5 max-w-md text-[15px] leading-relaxed text-[var(--lg-body)]">{s.desc}</p>
+                  <ul className="mt-6 space-y-2">
                     {s.features.map((f) => (
                       <li key={f} className="text-[15px] text-[var(--lg-ink)]">
                         – {f}
                       </li>
                     ))}
                   </ul>
-                  <Link to={`/service/${s.title.toLowerCase().replace(/ /g, '-')}`} className="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-[var(--lg-red)]">
-                    getThisService <ArrowUpRight size={16} />
+                  <Link
+                    to={`/service/${s.title.toLowerCase().replace(/ /g, '-')}`}
+                    className="tq-btn tq-btn--dark mt-8"
+                  >
+                    <span className="tq-btn__dot" aria-hidden="true" />
+                    getThisService
                   </Link>
                 </div>
-                <div className={i % 2 ? 'lg:order-1' : ''}>
-                  <img src={asset(s.img)} alt={s.title} className="tq-img h-[380px] w-full object-cover" loading="lazy" />
+                <div className={`relative ${i % 2 ? 'lg:order-1' : ''}`}>
+                  <img src={asset(s.img)} alt={s.title} className="h-[560px] w-full rounded-[10px] object-cover" loading="lazy" />
+                  <span className="tq-icon-tile">
+                    <img src={asset(s.icon)} alt="" className="h-7 w-auto" />
+                  </span>
                 </div>
               </div>
             ))}
@@ -284,18 +308,20 @@ export default function HomePage() {
       <section className="tq-section">
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
           <Kicker>our process</Kicker>
-          <Display2 a="Simple" b="Process" />
-          <div ref={timelineRef} className="relative mt-14 pl-10 md:pl-16">
-            <div className="absolute left-2 top-0 h-full w-[2px] bg-ink/10 md:left-6" aria-hidden="true">
+          <h2 className="tq-display tq-h2 mt-5" aria-label="Simple Process">
+            <Cap>Simple</Cap> <Cap>Process</Cap>
+          </h2>
+          <div ref={timelineRef} className="relative mt-16 pl-12 md:pl-20">
+            <div className="absolute left-2 top-0 h-full w-[2px] bg-ink/10 md:left-7" aria-hidden="true">
               <div ref={springLine} className="w-full bg-[var(--lg-red)]" style={{ height: 0 }} />
             </div>
             {PROCESS.map((p) => (
-              <div key={p.n} className="reveal relative mb-12">
-                <span className="tq-display absolute -left-10 top-0 text-[15px] text-[var(--lg-red)] md:-left-16">{p.n}</span>
-                <h3 className="tq-display tq-h3">
+              <div key={p.n} className="relative mb-14">
+                <span className="absolute -left-12 top-1 text-[15px] font-semibold text-[var(--lg-red)] md:-left-20">{p.n}</span>
+                <h3 className="tq-service-title text-[clamp(1.6rem,2.6vw,2.4rem)]" aria-label={p.title}>
                   <Cap>{p.title.split(' ')[0]}</Cap> {p.title.split(' ').slice(1).join(' ')}
                 </h3>
-                <p className="mt-2 max-w-lg text-[15px] leading-relaxed text-[var(--lg-body)]">{p.desc}</p>
+                <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-[var(--lg-body)]">{p.desc}</p>
               </div>
             ))}
           </div>
@@ -306,7 +332,9 @@ export default function HomePage() {
       <section className="tq-section">
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
           <Kicker>Why Choose us</Kicker>
-          <Display2 a="trusted" b="transport" />
+          <h2 className="tq-display tq-h2 mt-5" aria-label="Trusted transport">
+            <Cap>trusted</Cap> <Cap>transport</Cap>
+          </h2>
           <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {WHY.map((w) => (
               <div key={w.title} className="border-t border-ink/10 pt-6">
@@ -319,24 +347,37 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── 7 · MARQUEE (between Why Choose Us and Client Stories) ───────── */}
+      <Marquee />
+
       {/* ── 8 · TESTIMONIALS ─────────────────────────────────────────────── */}
       <section className="tq-section">
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
           <Kicker>Client Stories</Kicker>
-          <Display2 a="trusted" b="clients" />
-          <div className="mt-12 grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-            <div className="tq-card tq-card--soft relative overflow-hidden p-9">
+          <div ref={sliderRef} className="mt-12 grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="tq-card relative overflow-hidden rounded-[20px] p-9">
               <img src={asset('images/tq/brandmark.svg')} alt="" className="h-10 w-auto" />
-              <p className="mt-7 text-[21px] leading-relaxed text-[var(--lg-ink)]">{FEATURED_QUOTES[slide].text}</p>
-              <div className="mt-9 flex items-center gap-4">
-                <img src={asset(FEATURED_QUOTES[slide].avatar)} alt="" className="h-14 w-14 rounded-full object-cover" />
+              <div className="relative mt-7 min-h-[190px]">
+                {QUOTES.map((q, i) => (
+                  <p
+                    key={q.text}
+                    className="text-[21px] leading-relaxed text-[var(--lg-ink)] transition-opacity duration-500"
+                    style={{ opacity: i === slide ? 1 : 0, position: i === slide ? 'relative' : 'absolute', inset: 0 }}
+                    aria-hidden={i !== slide}
+                  >
+                    {q.text}
+                  </p>
+                ))}
+              </div>
+              <div className="mt-8 flex items-center gap-4">
+                <img src={asset(QUOTES[slide].avatar)} alt="" className="h-14 w-14 rounded-full object-cover" />
                 <div>
-                  <p className="text-[15px] font-semibold text-[var(--lg-ink)]">{FEATURED_QUOTES[slide].name}</p>
-                  <p className="text-[13px] text-[var(--lg-body)]">{FEATURED_QUOTES[slide].role}</p>
+                  <p className="text-[15px] font-semibold text-[var(--lg-ink)]">{QUOTES[slide].name}</p>
+                  <p className="text-[13px] text-[var(--lg-body)]">{QUOTES[slide].role}</p>
                 </div>
               </div>
               <div className="mt-8 flex items-center gap-2">
-                {FEATURED_QUOTES.map((_, i) => (
+                {QUOTES.map((_, i) => (
                   <button
                     key={i}
                     type="button"
@@ -348,8 +389,8 @@ export default function HomePage() {
               </div>
             </div>
             <div className="space-y-6">
-              {SIDE_QUOTES.map((q) => (
-                <div key={q.text} className="tq-card p-6">
+              {QUOTES.slice(1, 4).map((q) => (
+                <div key={q.text} className="tq-card rounded-[16px] p-6">
                   <img src={asset('images/tq/quote.svg')} alt="" className="h-5 w-auto opacity-70" />
                   <p className="mt-4 text-[15px] leading-relaxed text-[var(--lg-ink)]">{q.text}</p>
                   <div className="mt-5 flex items-center gap-3">
@@ -370,7 +411,7 @@ export default function HomePage() {
       <section className="relative z-10 bg-ink-soft py-[110px]">
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
           <Kicker dark>Our Fleet</Kicker>
-          <h2 className="tq-display tq-h2 text-white">
+          <h2 className="tq-display tq-h2 mt-5 text-white" aria-label="Modern Fleet">
             <Cap>Modern</Cap> <Cap>Fleet</Cap>
           </h2>
           <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-white/65">
@@ -378,7 +419,7 @@ export default function HomePage() {
           </p>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {FLEET.map((f) => (
-              <div key={f.title} className="overflow-hidden rounded-[22px] border border-white/10 bg-white/[0.04]">
+              <div key={f.title} className="overflow-hidden rounded-[14px] border border-white/10 bg-white/[0.04]">
                 <img src={asset(f.img)} alt={f.title} className="h-[300px] w-full object-cover" loading="lazy" />
                 <div className="p-6">
                   <h3 className="text-[18px] font-semibold capitalize text-white">{f.title}</h3>
@@ -394,19 +435,12 @@ export default function HomePage() {
       <section className="tq-section">
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
           <div ref={statsRef} className="tq-reveal grid gap-8 border-y border-ink/10 py-10 sm:grid-cols-3">
-            {[
-              ['90.7%', 'On-Time Delivery'],
-              ['90+', 'Active Shipments'],
-              ['90%', 'Fleet Utilization'],
-            ].map(([v, l]) => (
-              <div key={l}>
-                <p className="tq-display text-[clamp(2.6rem,5vw,4.4rem)] leading-none">{v}</p>
-                <p className="mt-2 text-[15px] text-[var(--lg-body)]">{l}</p>
-              </div>
-            ))}
+            <Stat v="90.7%" l="On-Time Delivery" />
+            <Stat v="90+" l="Active Shipments" />
+            <Stat v="90%" l="Fleet Utilization" />
           </div>
           <div className="mt-12 grid items-center gap-10 lg:grid-cols-2">
-            <h2 className="tq-display tq-h2">
+            <h2 className="tq-display tq-h2" aria-label="Ready to move tour shipments with confidence?">
               <Cap>Ready</Cap> to move <Cap>tour</Cap> shipments with confidence?
             </h2>
             <div>
@@ -414,35 +448,39 @@ export default function HomePage() {
                 Partner with a transportation company focused on speed, safety, and reliable delivery performance.
               </p>
               <Link to="/contact" className="tq-btn mt-7">
-                BookShipment <ArrowUpRight size={17} />
+                <span className="tq-btn__dot" aria-hidden="true" />
+                BookShipment
               </Link>
-              <img src={asset('images/cta.webp')} alt="Freight at the terminal" className="tq-img mt-8 h-[280px] w-full object-cover" loading="lazy" />
+              <img src={asset('images/cta.webp')} alt="Freight at the terminal" className="mt-8 h-[280px] w-full rounded-[14px] object-cover" loading="lazy" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── 11 · BLOG ────────────────────────────────────────────────────── */}
+      {/* ── 11 · BLOG (two verified entries) ─────────────────────────────── */}
       <section className="tq-section">
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
           <Kicker>Latest Blog</Kicker>
-          <Display2 a="transport" b="insights" />
-          <div className="mt-12 space-y-8">
+          <h2 className="tq-display tq-h2 mt-5" aria-label="Transport insights">
+            <Cap>transport</Cap> <Cap>insights</Cap>
+          </h2>
+          <div className="mt-12 space-y-10">
             {POSTS.map((p, i) => (
-              <div key={p.title} className="grid items-center gap-8 border-t border-ink/10 pt-8 lg:grid-cols-[0.9fr_1.1fr]">
-                <div ref={[blogImg1, blogImg2, blogImg3][i]} className="tq-reveal overflow-hidden rounded-[22px]">
-                  <img src={asset(p.img)} alt={p.title} className="h-[300px] w-full object-cover" loading="lazy" />
+              <div key={p.title} className="grid items-center gap-10 border-t border-ink/10 pt-10 lg:grid-cols-[0.9fr_1.1fr]">
+                <div ref={blogRefs[i]} className="tq-reveal overflow-hidden rounded-[10px]">
+                  <img src={asset(p.img)} alt={p.title} className="h-[320px] w-full object-cover" loading="lazy" />
                 </div>
-                <div ref={[blogText1, blogText2, blogText3][i]} className="tq-reveal">
+                <div ref={blogTextRefs[i]} className="tq-reveal">
                   <p className="tq-kicker">
                     {p.date} &nbsp;•&nbsp; {p.cat}
                   </p>
-                  <h3 className="tq-display tq-h3 mt-4">{p.title}</h3>
+                  <h3 className="tq-service-title mt-4 text-[clamp(1.5rem,2.2vw,2rem)]">{p.title}</h3>
                   <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-[var(--lg-body)]">
                     Practical perspectives on freight planning, shipment visibility and the changing world of logistics.
                   </p>
-                  <Link to="/" className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-[var(--lg-red)]">
-                    Learn More <ArrowUpRight size={16} />
+                  <Link to="/" className="tq-btn tq-btn--ghost mt-6">
+                    <span className="tq-btn__dot" aria-hidden="true" />
+                    Learn More
                   </Link>
                 </div>
               </div>

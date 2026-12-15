@@ -48,8 +48,14 @@ export interface SeoProps {
   breadcrumbs?: BreadcrumbItem[]
 }
 
-const absolute = (pathOrUrl: string): string =>
-  /^https?:\/\//i.test(pathOrUrl) ? pathOrUrl : `${SITE_URL}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`
+const absolute = (pathOrUrl: string): string => {
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl
+  const path = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`
+  if (SITE_URL) return `${SITE_URL}${path}`
+  // No configured origin (static preview): stay base-path-relative.
+  const base = (import.meta.env.BASE_URL ?? '/').replace(/\/$/, '')
+  return `${base}${path}`
+}
 
 /** "Page | Company", trimmed to stay inside the 60-char SERP budget. */
 export function withBrand(title: string): string {

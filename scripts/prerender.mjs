@@ -101,6 +101,8 @@ function buildHtml({ body, head, preload }, { noindex = false } = {}) {
   // Per-route hero preload — responsive, so the phone never downloads the
   // 1600px rendition and the desktop never double-fetches.
   if (preload) {
+    const BASE = (process.env.VITE_BASE || '/').replace(/\/?$/, '/')
+    preload = BASE + preload.replace(/^\//, '')
     const small = preload.replace(/\.webp$/, '-960.webp')
     const hasSmall = existsSync(join(root, 'public', small.replace(/^\//, '')))
     const attrs = hasSmall
@@ -154,7 +156,7 @@ function fontPreloads() {
   }
   return files
     .filter((f) => f.endsWith('.woff2') && wanted.some((w) => f.startsWith(w)))
-    .map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${f}" />`)
+    .map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="${(process.env.VITE_BASE || '/').replace(/\/?$/, '/')}assets/${f}" />`)
     .join('\n    ')
 }
 

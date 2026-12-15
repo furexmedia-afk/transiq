@@ -3,13 +3,14 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { asset } from '@/components/site/ui'
 import { useMarquee } from '@/tq/motion'
 
-/** First letter in italic serif — the reference's display treatment. */
+/** Italic initial + upright remainder (visual only). Headings that use it
+ *  must carry aria-label with the full phrase for assistive technology. */
 export function Cap({ children }: { children: string }) {
   return (
-    <>
+    <span aria-hidden="true">
       <span className="tq-cap">{children.slice(0, 1)}</span>
       {children.slice(1)}
-    </>
+    </span>
   )
 }
 
@@ -51,19 +52,19 @@ function Header() {
   useEffect(() => setOpen(false), [pathname])
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50">
+      <header className="absolute inset-x-0 top-0 z-50">
         <div className="mx-auto flex h-[76px] max-w-[1400px] items-center justify-between px-5 md:px-10">
           <Link to="/" aria-label="Home">
             <img src={asset('images/tq/logo.svg')} alt="Transiq" className="h-[29px] w-auto" />
           </Link>
-          <nav className="hidden items-center gap-9 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-14 lg:flex" aria-label="Primary">
             {NAV.map((n) => (
               <NavLink
                 key={n.to}
                 to={n.to}
                 end={n.end}
                 className={({ isActive }) =>
-                  `text-[15px] font-medium transition-colors ${isActive ? 'text-[var(--lg-red)]' : 'text-[var(--lg-ink)] hover:text-[var(--lg-red)]'}`
+                  `text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors ${isActive ? 'text-[var(--lg-red)]' : 'text-[var(--lg-ink)] hover:text-[var(--lg-red)]'}`
                 }
               >
                 {n.label}
@@ -113,7 +114,7 @@ function Header() {
   )
 }
 
-function Marquee() {
+export function Marquee() {
   const ref = useMarquee<HTMLDivElement>()
   const words = ['Ship', 'Track', 'Deliver', 'Move', 'Scale']
   return (

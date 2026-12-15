@@ -1455,22 +1455,40 @@ body.has-mobile-call { padding-bottom: 72px; }
 @media (max-width: 1199px) { .tq-section { padding: 70px 0; } }
 @media (max-width: 809px) { .tq-section { padding: 50px 0; } }
 
-/* Oversized display headings (Inter Display) */
+/* Oversized display headings — measured against the live reference:
+   hero 160px, section headings 96px, service titles 48px, uppercase,
+   Inter Display, italic initials with upright remainder. */
 .tq-display {
   font-family: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
   font-variation-settings: 'opsz' 32;
   font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.025em;
+  line-height: 0.92;
+  letter-spacing: -0.022em;
+  text-transform: uppercase;
   color: var(--lg-ink);
 }
-.tq-h1 { font-size: clamp(3.4rem, 8.6vw, 8.75rem); }
-.tq-h2 { font-size: clamp(2.5rem, 5.6vw, 5rem); }
-.tq-h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); }
+.tq-h1 { font-size: clamp(3.5rem, 11vw, 10rem); }      /* 160px @1440 */
+.tq-h2 { font-size: clamp(2.5rem, 6.7vw, 6rem); }      /* 96px @1440 */
+.tq-h3 { font-size: clamp(1.75rem, 3.3vw, 3rem); }     /* 48px @1440 */
+.tq-service-title {
+  font-family: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: 'opsz' 32;
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+}
 .tq-body { font-family: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif; color: var(--lg-body); }
 
-/* Split-letter display (first letters styled via .tq-cap) */
-.tq-display .tq-cap { font-size: 1.02em; }
+/* Split-letter display: italic initial, upright remainder (visual only —
+   headings carry aria-label with the full phrase for assistive tech). */
+.tq-display .tq-cap, .tq-service-title .tq-cap {
+  font-style: italic;
+  font-family: inherit;
+  font-variation-settings: 'opsz' 32;
+  letter-spacing: 0;
+}
 
 /* Marquee: 60px/s, seamless (duration set in JS from track width) */
 .tq-marquee { background: var(--lg-ink-deep); color: var(--lg-lime, #bfff00); overflow: hidden; }
@@ -1496,6 +1514,20 @@ body.has-mobile-call { padding-bottom: 72px; }
 }
 .tq-marquee__item b { color: var(--lg-lime, #bfff00); font-weight: 800; }
 
+/* Pale square icon tile overlaid on service photography */
+.tq-icon-tile {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  background: var(--lg-pale);
+}
+
 /* Cards & borders per reference: white cards, ~10% black borders */
 .tq-card {
   background: #ffffff;
@@ -1504,23 +1536,35 @@ body.has-mobile-call { padding-bottom: 72px; }
 }
 .tq-card--soft { border-radius: 28px; }
 
-/* Buttons */
+/* Buttons — dark rounded-rectangle, red dot, uppercase label, soft shadow */
 .tq-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: var(--lg-red);
+  gap: 14px;
+  background: #212121;
   color: #fff;
   font-family: 'Inter Variable', 'Inter', sans-serif;
   font-weight: 600;
-  font-size: 15px;
-  border-radius: 999px;
-  padding: 15px 28px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 14px;
+  padding: 18px 30px;
+  box-shadow: 0 18px 40px -18px rgba(33, 33, 33, 0.55);
   transition: transform 0.25s var(--lg-ease), background-color 0.25s ease;
 }
-.tq-btn:hover { background: var(--lg-red-dark); transform: translateY(-2px); }
-.tq-btn--ghost { background: transparent; color: var(--lg-ink); border: 1px solid rgba(33, 33, 33, 0.22); }
+.tq-btn:hover { background: #000; transform: translateY(-2px); }
+.tq-btn__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--lg-red);
+  flex: none;
+}
+.tq-btn--ghost { background: transparent; color: var(--lg-ink); border: 1px solid rgba(33, 33, 33, 0.22); box-shadow: none; }
 .tq-btn--ghost:hover { background: rgba(33, 33, 33, 0.05); }
+/* Dark CTA variant used on service rows */
+.tq-btn--dark { background: var(--lg-ink-deep); }
 
 /* Motion base: reveals (durations/easings set per variant in motion.tsx) */
 .tq-reveal { opacity: 1; }

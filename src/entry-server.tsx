@@ -67,8 +67,9 @@ function TqRoutes() {
 
 export function render(url: string): { body: string; head: string } {
   startSsrCapture()
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '')
   const body = renderToString(
-    <MemoryRouter initialEntries={[url]}>
+    <MemoryRouter basename={base} initialEntries={[base + url]}>
       <TqRoutes />
     </MemoryRouter>,
   )
