@@ -1420,3 +1420,111 @@ body.has-mobile-call { padding-bottom: 72px; }
   border-radius: 999px;
   font-weight: 600;
 }
+
+/* ---------- Transiq reproduction primitives (tq-) ---------- */
+
+/* Containers: main content 1400px; outer guide wrapper 1470px */
+.tq-container { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+@media (max-width: 809px) { .tq-container { padding: 0 20px; } }
+
+/* Thin vertical guide lines behind the page */
+.tq-guides {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+}
+.tq-guides__inner {
+  width: 100%;
+  max-width: 1470px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+.tq-guides__inner span {
+  border-left: 1px solid rgba(33, 33, 33, 0.08);
+}
+.tq-guides__inner span:last-child {
+  border-right: 1px solid rgba(33, 33, 33, 0.08);
+}
+
+/* Section rhythm: 100–120px desktop, 70 tablet, 50 phone */
+.tq-section { padding: 110px 0; position: relative; z-index: 1; }
+.tq-section--tight { padding: 80px 0; }
+@media (max-width: 1199px) { .tq-section { padding: 70px 0; } }
+@media (max-width: 809px) { .tq-section { padding: 50px 0; } }
+
+/* Oversized display headings (Inter Display) */
+.tq-display {
+  font-family: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: 'opsz' 32;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--lg-ink);
+}
+.tq-h1 { font-size: clamp(3.4rem, 8.6vw, 8.75rem); }
+.tq-h2 { font-size: clamp(2.5rem, 5.6vw, 5rem); }
+.tq-h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); }
+.tq-body { font-family: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif; color: var(--lg-body); }
+
+/* Split-letter display (first letters styled via .tq-cap) */
+.tq-display .tq-cap { font-size: 1.02em; }
+
+/* Marquee: 60px/s, seamless (duration set in JS from track width) */
+.tq-marquee { background: var(--lg-ink-deep); color: var(--lg-lime, #bfff00); overflow: hidden; }
+.tq-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: tq-marquee-scroll var(--tq-marquee-dur, 24s) linear infinite;
+  will-change: transform;
+}
+@keyframes tq-marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.tq-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 42px;
+  padding-right: 42px;
+  font-family: 'Inter Variable', 'Inter', sans-serif;
+  font-size: clamp(1.6rem, 3.4vw, 2.9rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #f5f1eb;
+}
+.tq-marquee__item b { color: var(--lg-lime, #bfff00); font-weight: 800; }
+
+/* Cards & borders per reference: white cards, ~10% black borders */
+.tq-card {
+  background: #ffffff;
+  border: 1px solid rgba(33, 33, 33, 0.1);
+  border-radius: 20px;
+}
+.tq-card--soft { border-radius: 28px; }
+
+/* Buttons */
+.tq-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--lg-red);
+  color: #fff;
+  font-family: 'Inter Variable', 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 999px;
+  padding: 15px 28px;
+  transition: transform 0.25s var(--lg-ease), background-color 0.25s ease;
+}
+.tq-btn:hover { background: var(--lg-red-dark); transform: translateY(-2px); }
+.tq-btn--ghost { background: transparent; color: var(--lg-ink); border: 1px solid rgba(33, 33, 33, 0.22); }
+.tq-btn--ghost:hover { background: rgba(33, 33, 33, 0.05); }
+
+/* Motion base: reveals (durations/easings set per variant in motion.tsx) */
+.tq-reveal { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .tq-reveal[data-tq-anim] { opacity: 0; }
+  .tq-reveal[data-tq-anim].is-in { opacity: 1; transition-property: opacity, transform; }
+}
