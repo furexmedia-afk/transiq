@@ -1,0 +1,53 @@
+{
+  "name": "freight-site",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/check-theme-colors.mjs && tsc -b && vite build && node scripts/prerender.mjs",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "check:colors": "node scripts/check-theme-colors.mjs",
+    "prerender": "node scripts/prerender.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/stack-sans-notch": "^5.3.1",
+    "@fontsource/fragment-mono": "^5.3.1",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/mona-sans": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.0",
+    "@fontsource/stack-sans-notch": "^5.3.0",
+    "@radix-ui/react-slot": "^1.5.0",
+    "@types/leaflet": "^1.9.23",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.84.0",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "autoprefixer": "^10.7.1",
+    "axe-core": "^4.14.1",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^12.8.2",
+    "oxlint": "^1.94.0",
+    "playwright": "^1.65.2",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^3.4.19",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}

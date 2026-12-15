@@ -1,0 +1,1422 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Public design system
+   Public identity: black base, white type, glass surfaces,
+   Stack Sans Notch display + Inter body.
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* shadcn/ui semantic tokens — kept for the staff admin components */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 54% 11%;
+    --primary: 0 0% 12%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 12%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 33%;
+    --accent: 0 75% 39%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 75% 39%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 90%;
+    --input: 0 0% 88%;
+    --ring: 0 75% 39%;
+    --radius: 0.625rem;
+
+    /* ── Approved theme tokens (single source of truth) ──────────────────
+       White #FFFFFF · Charcoal #1E1E1E · Brand red #0b0b0b · Body #555555
+       Pale #F6F6F6 · Border #E5E5E5 · state colours only below.        */
+    --token-ink: 33 33 33;          /* #1E1E1E charcoal */
+    --token-ink-deep: 14 23 20;     /* #141414 */
+    --token-ink-soft: 21 23 26;     /* #2A2A2A */
+    --token-body: 114 114 114;         /* #555555 body gray */
+    --token-muted: 114 114 114;        /* #555555 — same value as body, keeps AA */
+    --token-surface: 245 241 235;   /* #FFFFFF */
+    --token-surface-pale: 237 232 224; /* #F6F6F6 */
+    --token-line: 208 208 208;      /* #E5E5E5 */
+    --token-line-strong: 183 183 183; /* #C9C9C9 */
+    --token-brand: 242 54 33;       /* #0b0b0b brand red */
+    --token-brand-dark: 210 44 25;  /* #2b2b2b hover */
+    --token-brand-soft: 253 236 233; /* #f3f3f0 */
+    --token-brand-line: 250 197 190; /* #e2e2de */
+    --token-success: 22 163 74;     /* #16A34A */
+    --token-success-ink: 21 128 61; /* #15803D */
+    --token-success-soft: 236 253 243; /* #ECFDF3 */
+    --token-success-line: 187 240 208; /* #BBF0D0 */
+    --token-warning: 217 119 6;     /* #D97706 */
+    --token-warning-ink: 146 64 14; /* #92400E text-safe */
+    --token-warning-soft: 255 247 237; /* #FFF7ED */
+    --token-warning-line: 242 216 168; /* #F2D8A8 */
+    --token-danger: 180 18 17;      /* error red */
+    --token-danger-ink: 152 15 14;
+    --token-danger-soft: 251 237 236;
+    --token-danger-line: 240 199 197;
+    --token-signal: 249 115 22;     /* #F97316 tracking highlight only */
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f5f1eb;
+    color: #212121;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.12;
+    letter-spacing: -0.022em;
+    font-weight: 600;
+  }
+
+  /* Selection must be visible on BOTH surfaces: the dark public brand and the
+     light staff admin. A white-on-white selection reads as "copy is broken". */
+  ::selection {
+    background: #f23621;
+    color: #ffffff;
+  }
+
+  input::selection,
+  textarea::selection {
+    background: #f23621;
+    color: #ffffff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c9c9c9;
+    border-radius: 4px;
+  }
+}
+
+/* ---------- Public-site primitives ---------- */
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(255, 255, 255, 0.05);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #888888 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: white;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+.counter-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ambient layers */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.03;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.spotlight {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 30;
+}
+
+/* Float + rotate animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+@keyframes rotate3d {
+  0% { transform: rotateY(0deg) rotateX(10deg); }
+  100% { transform: rotateY(360deg) rotateX(10deg); }
+}
+@keyframes glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.8; }
+}
+.float-element {
+  animation: float 6s ease-in-out infinite;
+}
+.float-element-delayed {
+  animation: float-delayed 8s ease-in-out infinite;
+}
+.rotate-3d {
+  animation: rotate3d 20s linear infinite;
+  transform-style: preserve-3d;
+}
+.glow-pulse {
+  animation: glow 6s ease-in-out infinite;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.animate {
+  opacity: 0;
+  transform: translateY(30px);
+}
+.reveal.animate.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile menu overlay */
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 999;
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in-out;
+  overflow-y: auto;
+}
+.mobile-menu-overlay.active {
+  transform: translateX(0);
+}
+body.menu-open {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Testimonials */
+.testimonial-slide {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.testimonial-slide.active {
+  display: block;
+  opacity: 1;
+}
+
+/* ---------- About page: globe wireframe ---------- */
+.globe-wireframe {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  position: relative;
+  animation: rotate3d 25s linear infinite;
+}
+.globe-wireframe::before {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.globe-wireframe::after {
+  content: '';
+  position: absolute;
+  inset: 60px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.glow-animation {
+  animation: glow 3s ease-in-out infinite;
+}
+
+/* ---------- Contact page ---------- */
+.pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.1); }
+  50% { box-shadow: 0 0 40px rgba(255, 255, 255, 0.3); }
+}
+.input-tilt {
+  transition: all 0.2s ease;
+}
+.input-tilt:focus {
+  transform: scale(1.01);
+}
+
+/* ---------- Track page ---------- */
+.track-input {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  color: #1e1e1e;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.track-input::placeholder { color: #555555; }
+.track-input:focus {
+  border-color: #f23621;
+  box-shadow: 0 0 0 3px rgba(11, 11, 11, 0.18);
+  outline: none;
+}
+.track-btn {
+  background: #ffffff;
+  color: #000000;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+.track-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.25);
+  background: #f4f4f5;
+}
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* ── Track hero: "Live Telematics Active" pill ─────────────────────────────
+   Sits under the search box on the light Track hero: dark translucent pill,
+   green dot with a soft pulsing ring, white medium label. */
+.tk-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: rgba(30, 30, 30, 0.6);
+  border: 1px solid rgba(22, 163, 74, 0.4);
+  color: #ffffff;
+  font-family: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+@media (min-width: 640px) { .tk-live-pill { font-size: 15px; } }
+.tk-live-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+}
+.tk-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(22, 163, 74, 0.55);
+  animation: tk-live-ring 2.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+@keyframes tk-live-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  70% { transform: scale(2.6); opacity: 0; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tk-live-dot::after { animation: none; opacity: 0; }
+}
+
+/* ── Status pills (Track: BOL status, refundable status) ────────────────────
+   One shape, four tones. Green = active/refundable, amber = pending,
+   red = expired/rejected, gray = no value / not applicable. */
+.tk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  font-family: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+@media (min-width: 640px) { .tk-pill { font-size: 13.5px; } }
+.tk-pill svg { width: 16px; height: 16px; flex: none; }
+.tk-pill--green {
+  background: rgba(22, 163, 74, 0.12);
+  border-color: rgba(22, 163, 74, 0.4);
+  color: #15803d;
+}
+.tk-pill--amber {
+  background: rgba(217, 119, 6, 0.12);
+  border-color: rgba(217, 119, 6, 0.4);
+  color: #92400e;
+}
+.tk-pill--red {
+  background: rgba(11, 11, 11, 0.1);
+  border-color: rgba(11, 11, 11, 0.4);
+  color: #f23621;
+}
+.tk-pill--gray {
+  background: rgba(30, 30, 30, 0.06);
+  border-color: #e5e5e5;
+  color: #555555;
+}
+/* An empty value is plain text, never a pill. */
+.tk-empty-dash { color: #555555; font-weight: 600; }
+
+/* ---------- Track page — 1:1 copy of trackorder.php (owner-directed 2026-12-02) ---------- */
+.tk-grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.tk-glass-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.tk-glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+.tk-glass-strong {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.tk-load-summary-bar {
+  background: rgba(18, 24, 38, 0.7);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 24px 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.tk-btn-copy-id {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: #d4d4d8;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+.tk-btn-copy-id:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+.tk-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.tk-status-active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.tk-status-completed {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.tk-status-pending {
+  background: rgba(255, 255, 255, 0.05);
+  color: #a1a1aa;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.tk-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+  box-shadow: 0 0 8px currentColor;
+  animation: tk-pulse-ring 2s infinite ease-in-out;
+}
+@keyframes tk-pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 0.3; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+.tk-load-stepper-card {
+  background: rgba(18, 24, 38, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  padding: 28px 24px;
+}
+.tk-stepper-track {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  position: relative;
+  gap: 12px;
+}
+.tk-stepper-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+.tk-stepper-step::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  z-index: 1;
+}
+.tk-stepper-step:last-child::after { display: none; }
+.tk-stepper-step.tk-completed::after { background: #ffffff; }
+.tk-stepper-step.tk-active-step::after { background: linear-gradient(90deg, #ffffff, rgba(255, 255, 255, 0.12)); }
+.tk-stepper-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #111827;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #9ca3af;
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+.tk-stepper-step.tk-completed .tk-stepper-circle {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.3);
+}
+.tk-stepper-step.tk-active-step .tk-stepper-circle {
+  background: #000000;
+  border-color: #ffffff;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.4);
+}
+.tk-stepper-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #9ca3af;
+  margin-top: 12px;
+  line-height: 1.3;
+}
+.tk-stepper-step.tk-completed .tk-stepper-label,
+.tk-stepper-step.tk-active-step .tk-stepper-label {
+  color: #ffffff;
+}
+.tk-stepper-time {
+  font-size: 11px;
+  color: #71717a;
+  margin-top: 4px;
+}
+@media (max-width: 768px) {
+  .tk-stepper-track { grid-template-columns: 1fr; gap: 18px; }
+  .tk-stepper-step { flex-direction: row; gap: 16px; text-align: left; align-items: center; }
+  .tk-stepper-step::after { top: 40px; left: 20px; width: 2px; height: calc(100% + 18px); }
+  .tk-stepper-label { margin-top: 0; }
+}
+.tk-data-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 14px;
+}
+.tk-data-row:last-child { border-bottom: none; }
+.tk-data-label {
+  color: #a1a1aa;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tk-data-value {
+  color: #ffffff;
+  font-weight: 600;
+  text-align: right;
+}
+.tk-schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tk-schedule-table tr { border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.tk-schedule-table tr:last-child { border-bottom: none; }
+.tk-schedule-day-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e4e4e7;
+}
+.tk-schedule-time-val {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #d4d4d8;
+  text-align: right;
+  padding: 11px 0;
+}
+.tk-journey-badges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.tk-journey-badge {
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: #a1a1aa;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tk-journey-badge strong { color: #ffffff; }
+.tk-bol-status-row {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.tk-bol-status-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+  font-family: 'Stack Sans Notch Variable', 'Stack Sans Notch', sans-serif;
+}
+.tk-bol-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 9999px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.08);
+}
+
+/* Admin is the company's own workspace: form text must always be copyable. */
+input,
+textarea,
+[contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* ============================================================================
+   LOGISTI-INSPIRED PUBLIC DESIGN SYSTEM  (2026 restyle)
+   Palette / type / radii / motion lifted from the reference site:
+   red #0b0b0b accent · near-black #101010 surfaces · #f6f6f6 tonal bands ·
+   Stack Sans Notch headings · 10–12px radii · split "arrow square" buttons ·
+   fade-up + slide-in reveals, staggered cards, counters, sticky navbar.
+   Scoped to the public site; the staff portal only borrows the palette.
+   ========================================================================== */
+
+:root {
+  --lg-red: #f23621;
+  --lg-red-dark: #d22c19;
+  --lg-red-soft: rgba(242, 54, 33, 0.08);
+  --lg-orange: #bfff00;
+  --lg-ink: #212121;
+  --lg-ink-2: #15171a;
+  --lg-body: #727272;
+  --lg-muted: #727272;
+  --lg-surface: #f5f1eb;
+  --lg-surface-2: #ede8e0;
+  --lg-surface-3: #e2ddd3;
+  --lg-line: #d0d0d0;
+  --lg-line-soft: #dfdfdf;
+  --lg-radius: 18px;
+  --lg-radius-sm: 12px;
+  --lg-shadow: 0 24px 60px -30px rgba(16, 16, 16, 0.45);
+  --lg-shadow-soft: 0 10px 30px -18px rgba(16, 16, 16, 0.35);
+  --lg-max: 1240px;
+  --lg-nav-h: 76px;
+}
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+.lg-container { width: 100%; max-width: var(--lg-max); margin: 0 auto; padding: 0 24px; }
+.lg-section { padding: 104px 0; position: relative; }
+.lg-section--tight { padding: 72px 0; }
+.lg-section--tonal { background: var(--lg-surface-2); }
+.lg-section--ink { background: var(--lg-ink); color: #fff; }
+@media (max-width: 900px) {
+  .lg-section { padding: 64px 0; }
+  .lg-container { padding: 0 18px; }
+}
+
+/* ── Type ───────────────────────────────────────────────────────────────── */
+.lg-h1, .lg-h2, .lg-h3, .lg-h4 {
+  font-family: 'Stack Sans Notch Variable', 'Stack Sans Notch', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  color: var(--lg-ink);
+  letter-spacing: -0.022em;
+  line-height: 1.04;
+  margin: 0;
+}
+.lg-h1 { font-size: clamp(2.5rem, 6.2vw, 5rem); }
+.lg-h2 { font-size: clamp(2rem, 4.4vw, 4rem); line-height: 1.03; }
+.lg-h3 { font-size: clamp(1.25rem, 1.9vw, 1.6rem); line-height: 1.18; letter-spacing: -0.015em; }
+.lg-h4 { font-size: 1.05rem; line-height: 1.3; letter-spacing: -0.01em; }
+.lg-on-ink .lg-h1, .lg-on-ink .lg-h2, .lg-on-ink .lg-h3, .lg-on-ink .lg-h4, .lg-on-ink h1, .lg-on-ink h2, .lg-on-ink h3 { color: #fff; }
+.lg-lead { color: var(--lg-muted); font-size: 1.0625rem; line-height: 1.7; margin: 0; }
+.lg-muted { color: var(--lg-muted); }
+.lg-small { font-size: 0.8125rem; line-height: 1.6; }
+
+/* Eyebrow pill (🏷 ABOUT US) */
+.lg-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #fff; border: 1px solid var(--lg-line);
+  border-radius: 999px; padding: 7px 14px 7px 10px;
+  font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--lg-ink); line-height: 1;
+}
+.lg-eyebrow::before {
+  content: ''; width: 14px; height: 14px; border-radius: 4px;
+  background: var(--lg-red);
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 2px, #000 2.5px);
+  mask: radial-gradient(circle at 50% 50%, transparent 0 2px, #000 2.5px);
+}
+.lg-eyebrow--ink { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.22); color: #fff; }
+
+/* ── Buttons: split "arrow square + label" ──────────────────────────────── */
+.lg-btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  border-radius: var(--lg-radius-sm); border: 1px solid transparent;
+  padding: 6px 20px 6px 6px; font-size: 0.875rem; font-weight: 600;
+  text-decoration: none; cursor: pointer; line-height: 1;
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+.lg-btn__icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 6px; flex: none;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+.lg-btn:hover { transform: translateY(-2px); }
+.lg-btn:hover .lg-btn__icon { transform: translate(1px, -1px); }
+.lg-btn:focus-visible { outline: 2px solid var(--lg-red); outline-offset: 3px; }
+
+.lg-btn--red { background: var(--lg-red); color: #fff; box-shadow: 0 10px 24px -14px rgba(11, 11, 11, 0.9); }
+.lg-btn--red .lg-btn__icon { background: #fff; color: var(--lg-red); }
+.lg-btn--red:hover { background: var(--lg-red-dark); }
+
+.lg-btn--light { background: #fff; color: var(--lg-ink); border-color: var(--lg-line); box-shadow: var(--lg-shadow-soft); }
+.lg-btn--light .lg-btn__icon { background: var(--lg-red); color: #fff; }
+.lg-btn--light:hover { background: #fafafa; }
+
+/* Inverted button — the ONLY button allowed ON a red/dark surface: white fill,
+   red bold label, red icon tile carrying a WHITE glyph. Never white-on-red. */
+.lg-btn--inverse {
+  background: #fff; color: #f23621;
+  border-color: #fff;
+  box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.45);
+}
+.lg-btn--inverse .lg-btn__label { color: #f23621; font-weight: 700; }
+.lg-btn--inverse .lg-btn__icon { background: #f23621; color: #fff; }
+.lg-btn--inverse:hover { background: #f3f3f0; border-color: #f3f3f0; }
+.lg-btn--inverse:focus-visible { outline-color: #fff; }
+.lg-btn--inverse:disabled, .lg-btn--inverse[aria-disabled='true'] { cursor: progress; }
+/* Full-width on phones so the primary action never looks like a chip. */
+@media (max-width: 640px) {
+  .lg-btn--inverse { width: 100%; justify-content: center; }
+}
+
+.lg-btn--dark { background: var(--lg-ink); color: #fff; }
+.lg-btn--dark .lg-btn__icon { background: var(--lg-red); color: #fff; }
+.lg-btn--dark:hover { background: #000; }
+
+.lg-btn--ghost { background: transparent; color: var(--lg-ink); border-color: var(--lg-line); padding: 12px 20px; }
+.lg-btn--ghost:hover { background: rgba(16,16,16,0.04); }
+.lg-btn--ghost-light { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.3); padding: 12px 20px; backdrop-filter: blur(6px); }
+.lg-btn--ghost-light:hover { background: rgba(255,255,255,0.16); }
+.lg-btn--sm { font-size: 0.8125rem; padding: 5px 16px 5px 5px; }
+.lg-btn--sm .lg-btn__icon { width: 26px; height: 26px; }
+.lg-btn--block { width: 100%; justify-content: center; }
+
+/* Text link with arrow */
+.lg-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.875rem; color: var(--lg-ink); text-decoration: none; }
+.lg-link:hover { color: var(--lg-red); }
+
+/* ── Cards ──────────────────────────────────────────────────────────────── */
+.lg-card {
+  background: #fff; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-radius);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.lg-card:hover { transform: translateY(-6px); box-shadow: var(--lg-shadow); border-color: rgba(16,16,16,0.14); }
+.lg-card--flat:hover { transform: none; box-shadow: none; }
+.lg-card--dark { background: var(--lg-ink-2); border-color: rgba(255,255,255,0.06); color: #fff; }
+.lg-card--dark .lg-card__desc, .lg-card--dark p { color: rgba(255,255,255,0.62); }
+.lg-card--red { background: var(--lg-red); border-color: transparent; color: #fff; }
+.lg-card--orange { background: var(--lg-red); border-color: transparent; color: #fff; }
+.lg-card--orange .lg-h4, .lg-card--orange .lg-h3 { color: #fff; }
+.lg-card--pad { padding: 26px; }
+
+/* Photo wrapper: consistent crop + rounding + zoom on hover */
+.lg-photo { position: relative; overflow: hidden; border-radius: var(--lg-radius); background: var(--lg-surface-3); }
+.lg-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.lg-photo--zoom:hover img, .lg-card:hover .lg-photo--zoom img { transform: scale(1.06); }
+.lg-photo--r16 { border-radius: 16px; }
+.lg-photo--r24 { border-radius: 24px; }
+.lg-photo--full { position: absolute; inset: 0; border-radius: 0; }
+.lg-photo__veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,0.05) 0%, rgba(10,10,10,0.72) 78%, rgba(10,10,10,0.88) 100%); }
+
+/* Small square "＋" chip used on service cards */
+.lg-plus {
+  width: 30px; height: 30px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28);
+  display: inline-flex; align-items: center; justify-content: center; color: #fff; flex: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.lg-card:hover .lg-plus { background: var(--lg-red); border-color: var(--lg-red); transform: rotate(90deg); }
+
+/* ── Forms ──────────────────────────────────────────────────────────────── */
+.lg-input, .lg-select, .lg-textarea {
+  width: 100%; background: #fff; border: 1px solid var(--lg-line);
+  border-radius: var(--lg-radius-sm); padding: 12px 14px;
+  font-size: 0.875rem; color: var(--lg-ink); font-family: inherit;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.lg-input::placeholder, .lg-textarea::placeholder { color: #9a9a9a; }
+.lg-input:focus, .lg-select:focus, .lg-textarea:focus {
+  outline: none; border-color: var(--lg-red); box-shadow: 0 0 0 3px var(--lg-red-soft);
+}
+.lg-label { display: block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lg-muted); margin-bottom: 7px; }
+
+/* ── Navbar ─────────────────────────────────────────────────────────────── */
+.lg-nav-wrap { position: fixed; inset: 0 0 auto; z-index: 100; padding: 14px 16px; transition: padding 0.25s ease; }
+.lg-nav-wrap--scrolled { padding: 8px 16px; }
+.lg-nav {
+  max-width: var(--lg-max); margin: 0 auto; display: flex; align-items: center; gap: 18px;
+  background: rgba(16, 16, 16, 0.92); border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px; padding: 10px 10px 10px 18px; color: #fff;
+  backdrop-filter: blur(14px); box-shadow: 0 18px 40px -26px rgba(0, 0, 0, 0.85);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.lg-nav-wrap--scrolled .lg-nav { background: rgba(16, 16, 16, 0.97); box-shadow: 0 22px 50px -26px rgba(0,0,0,0.9); }
+.lg-nav__links { display: flex; align-items: center; gap: 26px; margin: 0 auto; flex-wrap: nowrap; }
+.lg-nav__links .lg-nav__link { white-space: nowrap; }
+
+.lg-nav__link { color: rgba(255, 255, 255, 0.78); font-size: 0.875rem; text-decoration: none; position: relative; padding: 4px 0; transition: color 0.18s ease; }
+.lg-nav__link::after { content: ''; position: absolute; left: 0; bottom: -2px; height: 2px; width: 0; background: var(--lg-red); transition: width 0.22s ease; }
+.lg-nav__link:hover { color: #fff; }
+.lg-nav__link:hover::after, .lg-nav__link.is-active::after { width: 100%; }
+.lg-nav__link.is-active { color: #fff; }
+.lg-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; flex: none; }
+.lg-brand__mark { width: 30px; height: 30px; border-radius: 8px; background: var(--lg-red); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.lg-brand__name { font-family: 'Stack Sans Notch Variable', 'Stack Sans Notch', sans-serif; font-weight: 600; font-size: 1.0625rem; letter-spacing: 0.02em; color: #fff; }
+.lg-brand__name--placeholder { letter-spacing: 0.24em; font-size: 0.8125rem; color: rgba(255,255,255,0.82); }
+@media (max-width: 1023px) {
+  .lg-nav__links { display: none; }
+  .lg-nav__cta--desktop { display: none; }
+}
+
+/* Mobile drawer */
+.lg-drawer { position: fixed; inset: 0; z-index: 120; background: rgba(10,10,10,0.97); backdrop-filter: blur(8px);
+  display: flex; flex-direction: column; padding: 22px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+.lg-drawer.is-open { opacity: 1; pointer-events: auto; }
+.lg-drawer__link { display: flex; align-items: center; justify-content: space-between; padding: 16px 2px; border-bottom: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.86); text-decoration: none; font-size: 1.25rem; font-family: 'Stack Sans Notch Variable', 'Stack Sans Notch', sans-serif; }
+.lg-drawer__link.is-active { color: #fff; }
+
+/* ── Hover lifts ────────────────────────────────────────────────────────── */
+.lg-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.lg-lift:hover { transform: translateY(-6px); box-shadow: var(--lg-shadow); }
+
+/* ── Reveal / motion ──────────────────────────────────────────────────────
+   Entrance fades are CSS animations, not JS-applied classes: the prerendered
+   HTML is already correct, nothing mutates React's markup, and there is no
+   flash of visible-then-hidden content. Elements already on screen animate
+   once on load; the rest run off-screen where nobody sees them. */
+@keyframes uwe-reveal {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+/* The hero is the LCP band: it paints immediately, no entrance fade. An
+   opacity-0 start delays the largest text paint by the animation length
+   (that alone cost ~0.8 s of LCP in the Lighthouse runs). */
+.reveal { animation: uwe-reveal 0.65s cubic-bezier(0.22, 0.7, 0.2, 1) both; }
+.lg-hero .reveal,
+.lg-banner .reveal,
+#main-content > section:first-child .reveal { animation: none; }
+.reveal-left { animation-name: uwe-reveal-left; }
+.reveal-right { animation-name: uwe-reveal-right; }
+.reveal-zoom { animation-name: uwe-reveal-zoom; }
+@keyframes uwe-reveal-left { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+@keyframes uwe-reveal-right { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@keyframes uwe-reveal-zoom { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: none; } }
+/* Any class the old JS observers left behind is inert now. */
+.reveal.animate, .reveal.animate.active { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none !important; opacity: 1 !important; transform: none !important; }
+  html, body { scroll-behavior: auto; }
+}
+
+/* Hero parallax-ish gradient sweep */
+.lg-hero-veil {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(102deg, rgba(8,8,8,0.94) 0%, rgba(8,8,8,0.78) 42%, rgba(8,8,8,0.28) 72%, rgba(8,8,8,0.55) 100%),
+    radial-gradient(120% 90% at 82% 10%, rgba(180,18,17,0.34) 0%, transparent 60%);
+}
+
+/* Marquee-ish logo strip / trust row */
+.lg-trust { border-top: 1px solid var(--lg-line-soft); border-bottom: 1px solid var(--lg-line-soft); padding: 22px 0; }
+
+/* ── FAQ accordion ──────────────────────────────────────────────────────── */
+.lg-faq__item { background: #fff; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-radius-sm); margin-bottom: 10px; overflow: hidden; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.lg-faq__item:hover { border-color: rgba(16,16,16,0.16); }
+.lg-faq__item.is-open { box-shadow: var(--lg-shadow-soft); }
+.lg-faq__btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left;
+  padding: 18px 20px; background: none; border: 0; cursor: pointer; font-size: 0.9375rem; font-weight: 600; color: var(--lg-ink); font-family: inherit; }
+.lg-faq__toggle { width: 26px; height: 26px; border-radius: 5px; background: var(--lg-red); color: #fff; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.lg-faq__panel { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+.lg-faq__panel.is-open { max-height: 320px; }
+.lg-faq__body { padding: 0 20px 18px; color: var(--lg-muted); font-size: 0.875rem; line-height: 1.7; }
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.lg-footer { background: #0c0c0c; color: rgba(255,255,255,0.72); padding: 76px 0 0; position: relative; overflow: hidden; }
+.lg-footer a { color: rgba(255,255,255,0.72); text-decoration: none; transition: color 0.18s ease; }
+.lg-footer a:hover { color: #fff; }
+.lg-footer__title { color: #fff; font-weight: 700; font-size: 0.8125rem; margin: 0 0 18px; }
+.lg-footer__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 0.875rem; }
+.lg-footer__rule { border-top: 1px solid rgba(255,255,255,0.12); margin-top: 54px; padding: 20px 0; font-size: 0.75rem; display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
+.lg-footer__wordmark {
+  font-family: 'Stack Sans Notch Variable', 'Stack Sans Notch', sans-serif; font-weight: 700; color: rgba(255,255,255,0.07);
+  font-size: clamp(3.5rem, 17vw, 15rem); line-height: 0.82; letter-spacing: -0.03em;
+  text-align: center; user-select: none; pointer-events: none; padding-top: 20px; white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Floating "free quote" card on the hero */
+.lg-quote-card { background: #fff; border-radius: var(--lg-radius); padding: 12px; box-shadow: var(--lg-shadow); display: flex; gap: 12px; align-items: stretch; }
+.lg-quote-card__thumb { width: 96px; border-radius: 8px; overflow: hidden; flex: none; }
+.lg-quote-card__thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Section heading row with right-side action */
+.lg-head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+
+/* ── Public "skin" for legacy pages (About, Carrier Services, Insurance,
+      Permits, Contact): re-maps the old dark utility classes to the new
+      light Logisti palette without touching their content or behaviour. ── */
+.skin-light { background: #fff; color: var(--lg-body); }
+.skin-light .glass, .skin-light .glass-strong, .skin-light .glass-card, .skin-light .tk-glass-card, .skin-light .tk-glass-strong {
+  background: #fff !important; border: 1px solid var(--lg-line-soft) !important; box-shadow: var(--lg-shadow-soft); backdrop-filter: none !important;
+}
+.skin-light .glass-card:hover { box-shadow: var(--lg-shadow); }
+.skin-light .glass { background: var(--lg-surface-2) !important; box-shadow: none; }
+.skin-light .text-white, .skin-light .text-gray-100, .skin-light .text-gray-200 { color: var(--lg-ink) !important; }
+.skin-light .text-gray-300 { color: #3f3f3f !important; }
+.skin-light .text-gray-400 { color: var(--lg-muted) !important; }
+.skin-light .text-gray-500 { color: #8a8a8a !important; }
+.skin-light .bg-white\/10, .skin-light .bg-white\/5, .skin-light .bg-white\/20 { background: var(--lg-red-soft) !important; }
+.skin-light .bg-white\/\[0\.02\] { background: var(--lg-surface-2) !important; }
+.skin-light .border-white\/10, .skin-light .border-white\/20, .skin-light .border-white\/30 { border-color: var(--lg-line) !important; }
+.skin-light h1, .skin-light h2, .skin-light h3, .skin-light h4 { color: var(--lg-ink); }
+.skin-light .text-gradient { background: none !important; -webkit-text-fill-color: currentColor; color: var(--lg-red); }
+.skin-light .grid-bg { background-image: none !important; }
+.skin-light section { background: transparent; }
+.skin-light .tilt-card { transform: none !important; }
+
+/* Track page (owner-built replica) in the new palette */
+.tk-grid-bg { background-color: #fff !important; background-image: none !important; }
+.tk-glass-card, .tk-glass-strong, .tk-load-summary-bar, .tk-load-stepper-card {
+  background: #fff !important; border: 1px solid var(--lg-line-soft) !important;
+  box-shadow: var(--lg-shadow-soft) !important; backdrop-filter: none !important;
+}
+.tk-data-label { color: var(--lg-muted) !important; }
+.tk-data-value { color: var(--lg-ink) !important; }
+.tk-btn-copy-id { border-color: var(--lg-line) !important; color: var(--lg-ink) !important; }
+.tk-btn-copy-id:hover { background: var(--lg-red-soft) !important; }
+.tk-status-active, .tk-status-completed { color: var(--lg-red) !important; border-color: rgba(180,18,17,0.35) !important; background: var(--lg-red-soft) !important; }
+.tk-stepper-track { background: rgba(16,16,16,0.08) !important; }
+.tk-stepper-step.tk-completed::after { background: var(--lg-red) !important; }
+.tk-pulse-dot { background: var(--lg-red) !important; }
+
+/* Staff portal: new palette only (red accents, softer cards). No layout change. */
+.ad-admin .ad-accent { background: var(--lg-red); }
+
+/* Quote form inside the red contact card */
+.lg-quote-form label { color: rgba(255, 255, 255, 0.92) !important; font-size: 0.8125rem !important; font-weight: 500; }
+.lg-quote-form input, .lg-quote-form select, .lg-quote-form textarea {
+  background: #fff !important; color: var(--lg-ink) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important; border-radius: 8px !important;
+  padding: 12px 14px !important; font-size: 0.875rem !important;
+}
+.lg-quote-form input::placeholder, .lg-quote-form textarea::placeholder { color: #9a9a9a !important; }
+.lg-quote-form input:focus, .lg-quote-form select:focus, .lg-quote-form textarea:focus {
+  outline: none !important; border-color: #fff !important; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Legacy pages re-skinned: form controls that were hard-coded dark */
+.skin-light .bg-neutral-900, .skin-light .bg-neutral-950 {
+  background: #fff !important; color: var(--lg-ink) !important; border-color: var(--lg-line) !important;
+}
+.skin-light input.input-tilt, .skin-light textarea.input-tilt, .skin-light select.input-tilt {
+  background: #fff !important; color: var(--lg-ink) !important; border: 1px solid var(--lg-line) !important;
+  border-radius: 8px !important; box-shadow: none !important;
+}
+.skin-light input.input-tilt::placeholder, .skin-light textarea.input-tilt::placeholder { color: #9a9a9a !important; }
+.skin-light .text-gray-600, .skin-light .text-gray-700 { color: #4a4a4a !important; }
+.skin-light .bg-emerald-500, .skin-light .bg-emerald-400 { background: #16a34a !important; }
+
+/* Give the legacy hero bands a tonal surface like the reference design */
+.skin-light section:first-of-type { background: var(--lg-surface-2); }
+.skin-light section + section:nth-of-type(odd) { background: #fff; }
+.skin-light .float-element, .skin-light .float-element-delayed, .skin-light .glow-pulse, .skin-light .rotate-3d { animation: none !important; }
+.skin-light .spotlight, .skin-light .noise-overlay { display: none !important; }
+
+/* Staff portal accents — palette only */
+.ad-red-btn { background: var(--lg-red) !important; border-color: var(--lg-red) !important; color: #fff !important; }
+.ad-red-btn:hover { background: var(--lg-red-dark) !important; }
+
+/* Refinements for re-skinned legacy pages */
+.skin-light .float-element, .skin-light .float-element-delayed,
+.skin-light .rotate-3d, .skin-light .glow-pulse { display: none !important; }
+.skin-light .rounded-full.glass { background: #fff !important; border: 1px solid var(--lg-line) !important; color: var(--lg-muted) !important; }
+
+/* ── Sticky mobile call bar (public site, < lg) ─────────────────────────────
+   Fixes the phone number to the bottom edge on small screens; the body gets
+   matching bottom padding so the footer is never hidden behind it. */
+.uwe-mobile-call {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 90;
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: rgba(30, 30, 30, 0.97);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+}
+.uwe-mobile-call__btn,
+.uwe-mobile-call__alt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;            /* comfortably above the 44px tap target */
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+.uwe-mobile-call__btn { flex: 1 1 auto; background: #f23621; color: #fff; }
+.uwe-mobile-call__alt {
+  flex: 0 0 auto; background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35);
+}
+@media (min-width: 1024px) { .uwe-mobile-call { display: none; } }
+body.has-mobile-call { padding-bottom: 72px; }
+@media (min-width: 1024px) { body.has-mobile-call { padding-bottom: 0; } }
+
+/* ── Contrast: muted copy on light public surfaces ──────────────────────────
+   The muted token is tuned for the dark staff/agreement shells. On the public
+   light band it sat at 2.6–3.9:1, below WCAG AA — so inside the public main
+   region it drops to the approved body grey (#555555, 6.9:1 on white) and the
+   dark bands keep the light tone. */
+#main-content .text-muted { color: #555555; }
+#main-content .lg-on-ink .text-muted,
+#main-content .lg-hero .text-muted,
+#main-content .bg-ink .text-muted,
+#main-content .lg-cta .text-muted,
+#main-content .lg-footer .text-muted { color: #a8a8a8; }
+
+/* Decorative footer wordmark: drawn as SVG text so it stays purely ornamental
+   (and stops tripping the colour-contrast rule on 7%-white type). */
+.lg-footer__wordmark-svg {
+  display: block; width: 100%; height: auto; padding-top: 20px;
+  overflow: hidden; pointer-events: none; user-select: none;
+}
+.lg-footer__wordmark-text {
+  font-family: 'Stack Sans Notch Variable', 'Stack Sans Notch', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700; font-size: 132px; letter-spacing: -0.03em;
+  fill: rgba(255, 255, 255, 0.07);
+}
+
+/* Fine-print consent links: colour is not the only cue — a solid 1px rule. */
+/* The underline is unconditional: axe's link-in-text-block rule needs a
+   non-colour cue, and the banner sits outside #main-content. */
+.consent-link,
+#main-content .consent-link,
+.lg-footer .consent-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.lg-footer .consent-link { color: #fff; }
+#main-content .consent-link:hover,
+.lg-footer .consent-link:hover { text-decoration-thickness: 2px; }
+
+/* ── Paint budget: below-the-fold bands skip layout/paint until needed ──────
+   Prerendered pages carry the whole page in the first HTML response; skipping
+   off-screen sections keeps the initial style/layout pass small on phones.
+   The intrinsic size is a placeholder, so no scrollbar jump (CLS stays flat). */
+@supports (content-visibility: auto) {
+  #main-content .lg-section:nth-of-type(n + 3) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
+  }
+}
+
+/* ── Tap targets: every navigation link clears 44 px ────────────────────────
+   WCAG 2.5.8 (AA) / the launch checklist. The anchors keep their type size and
+   colour; only their hit area grows, so nothing about the design shifts except
+   a little vertical rhythm in the footer columns. */
+/* Every footer anchor — phone, email, brand, icon — clears 44 px. Inline
+   links inside a sentence (ConsentNote, legal copy) are exempt under 2.5.8. */
+.lg-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.lg-footer__list a,
+.lg-footer__list li > span,
+.lg-footer__rule a,
+.lg-footer__rule button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+/* Round 14b: label/value rule — values stay regular weight; labels (where the
+   markup uses one) are the bold side. Footer values are all values. */
+.lg-footer__list a,
+.lg-footer__list li > span,
+.lg-footer__rule a,
+.lg-footer__rule button,
+.lg-footer__rule span { font-weight: 400; }
+.lg-footer__list li { display: flex; align-items: center; }
+.lg-footer__list a { padding-block: 2px; }
+.lg-footer__rule a,
+.lg-footer__rule button { padding-inline: 2px; }
+.lg-footer .lg-input { min-height: 44px; }
+/* "View Carrier Services →" style links on the service cards */
+.lg-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 6px; }
+/* Breadcrumb + in-body text links: 44 px hit area without changing the type */
+.lg-banner__crumb a, .lg-hero__crumb a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Header brand link and the closed mobile drawer: the drawer's links stay
+   focusable (and measurable) while it is off-screen unless it is hidden. */
+.lg-brand { min-height: 44px; }
+.lg-drawer:not(.is-open) { visibility: hidden; }
+.ins-banner__zip button, .lg-btn, .lg-btn--sm { min-height: 44px; }
+
+/* ── Legal pages (Privacy / Terms) ───────────────────────────────────────── */
+.lg-legal-nav { position: sticky; top: 96px; align-self: start; }
+.lg-legal-nav__title {
+  font-family: 'Stack Sans Notch Variable', 'Stack Sans Notch', ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  color: #1e1e1e; margin: 0 0 12px;
+}
+.lg-legal-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.lg-legal-nav a {
+  display: flex; align-items: center; min-height: 44px; padding: 4px 0; font-size: 13px; line-height: 1.4; color: #555555;
+  text-decoration: none; border-left: 2px solid transparent; padding-left: 12px;
+}
+.lg-legal-nav a:hover { color: #f23621; border-left-color: #f23621; }
+@media (max-width: 1023px) {
+  .lg-legal-nav { position: static; border: 1px solid #e5e5e5; border-radius: 10px; padding: 16px; background: #f6f6f6; }
+}
+.lg-legal-card {
+  background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 32px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+@media (max-width: 640px) { .lg-legal-card { padding: 20px; } }
+.lg-legal-section + .lg-legal-section { margin-top: 34px; padding-top: 30px; border-top: 1px solid #e5e5e5; }
+.lg-legal-section { scroll-margin-top: 110px; }
+.lg-legal-body { color: #555555; font-size: 15px; line-height: 1.75; }
+.lg-legal-body > * + * { margin-top: 14px; }
+.lg-legal-body strong { color: #1e1e1e; }
+.lg-legal-body ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; list-style: disc; }
+.lg-legal-body a { color: #f23621; text-decoration: underline; text-underline-offset: 2px; }
+.lg-legal-foot {
+  margin: 32px 0 0; padding-top: 20px; border-top: 1px solid #e5e5e5;
+  font-size: 13px; color: #555555;
+}
+
+/* ── Cookie consent banner (public site) ─────────────────────────────────── */
+.cookie-banner {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 95;
+  background: #ffffff; border-top: 2px solid #0b0b0b;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.18);
+}
+.cookie-banner__inner {
+  max-width: 1180px; margin: 0 auto; padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between;
+}
+.cookie-banner__copy { flex: 1 1 420px; min-width: 260px; }
+.cookie-banner__title {
+  font-family: 'Stack Sans Notch Variable', 'Stack Sans Notch', ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px; font-weight: 700; color: #1e1e1e; margin: 0 0 3px;
+}
+.cookie-banner__text { margin: 0; font-size: 12px; line-height: 1.5; color: #555555; }
+.cookie-banner__text a, .cookie-banner .consent-link { color: #f23621; }
+.cookie-banner__settings { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.cookie-banner__settings li {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border: 1px solid #e5e5e5; border-radius: 8px; padding: 10px 12px; font-size: 12px; color: #555555;
+}
+.cookie-banner__settings strong { color: #1e1e1e; }
+.cookie-banner__pill {
+  flex: none; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: #f23621; border: 1px solid rgba(11, 11, 11, 0.35); border-radius: 999px; padding: 3px 8px;
+}
+.cookie-banner__actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.cookie-banner__actions .lg-btn { min-height: 44px; }
+.cookie-banner__settings-btn {
+  background: none; border: 0; padding: 10px 4px; min-height: 44px;
+  font-size: 12px; font-weight: 700; color: #555555; text-decoration: underline; cursor: pointer;
+}
+.cookie-banner__settings-btn:hover { color: #1e1e1e; }
+/* Phones: a slim bottom bar, never a wall over the first view. Text is clamped
+   and the two decisions sit in one column so the whole bar stays under ~100px.
+   While it is up the sticky call bar steps aside (body.has-cookie-banner). */
+@media (max-width: 520px) {
+  .cookie-banner { max-height: 34vh; overflow-y: auto; }
+  .cookie-banner__inner {
+    flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  /* flex-basis 420px is a column height here — reset it on phones. */
+  .cookie-banner__copy { flex: 0 1 auto; min-width: 0; }
+  .cookie-banner__title { font-size: 12.5px; margin-bottom: 2px; }
+  .cookie-banner__text {
+    font-size: 11px; line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .cookie-banner__actions { flex-direction: row; align-items: center; gap: 8px; width: 100%; }
+  .cookie-banner__actions .lg-btn { flex: 1 1 0; min-height: 36px; padding: 0 10px; }
+  .cookie-banner__actions .lg-btn__label { font-size: 11.5px; }
+  .cookie-banner__settings-btn { flex: 0 0 auto; min-height: 36px; padding: 0 4px; font-size: 10.5px; }
+  .cookie-banner__settings li { padding: 7px 9px; font-size: 11px; }
+  .cookie-banner__settings { margin-top: 8px; }
+  body.has-cookie-banner .uwe-mobile-call { display: none; }
+  body.has-cookie-banner.has-mobile-call { padding-bottom: 0; }
+}
+
+/* ── Motion layer (frameless) ───────────────────────────────────────────────
+   Same timing values the site always used — 700 ms, cubic-bezier(.16,1,.3,1),
+   24 px lift / 0.94 scale / ±40 px slide, 80 ms sibling rhythm — implemented
+   with CSS transitions and one IntersectionObserver instead of a runtime. */
+
+@keyframes hero-line-in {
+  from { opacity: 0; transform: translateY(var(--hero-shift, 24px)); }
+  to { opacity: 1; transform: none; }
+}
+.hero-line {
+  animation: hero-line-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reveal {
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+/* Client-applied only: the prerendered markup is fully visible. */
+.reveal--pending { opacity: 0; transform: var(--reveal-offset, none); }
+.reveal--in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-line { animation: none; }
+  .reveal,
+  .reveal--pending { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+
+/* ---------- Transiq-style primitives ---------- */
+
+/* "[ Our Services ]" mono bracket labels */
+.tq-kicker {
+  font-family: 'Fragment Mono', ui-monospace, monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  color: var(--lg-muted);
+}
+.tq-kicker--dark { color: rgba(255, 255, 255, 0.7); }
+
+/* Italic serif accent letters inside headings ("S mart f reight") */
+.tq-cap {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Dark marquee band with lime accents (SHIP • TRACK • DELIVER •) */
+.tq-marquee {
+  background: var(--lg-ink-deep);
+  color: var(--lg-lime, #bfff00);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.tq-marquee__track {
+  display: inline-flex;
+  gap: 2.5rem;
+  padding: 1.1rem 0;
+  animation: tq-marquee 28s linear infinite;
+}
+@keyframes tq-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Rounded image frames (template's soft-corner photography) */
+.tq-img {
+  border-radius: var(--lg-radius-lg, 28px);
+  object-fit: cover;
+}
+
+/* Floating glass stat card on images */
+.tq-float-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(33, 33, 33, 0.08);
+  border-radius: var(--lg-radius, 18px);
+  box-shadow: 0 24px 60px -30px rgba(33, 33, 33, 0.4);
+  backdrop-filter: blur(12px);
+}
+.tq-stat-pill {
+  background: var(--lg-lime, #bfff00);
+  color: var(--lg-ink);
+  border-radius: 999px;
+  font-weight: 600;
+}
