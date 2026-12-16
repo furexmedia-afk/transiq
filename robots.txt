@@ -1,0 +1,23 @@
+# robots.txt — shipwithkhlogistics.com
+# Public marketing pages only. Everything transactional or staff-facing is
+# disallowed: staff portal, one-time token links, signature and upload screens,
+# and the agreement wizards (they carry a deposit step and no indexable copy).
+
+User-agent: *
+Allow: /
+Allow: /images/
+Allow: /og/
+
+Disallow: /admin
+Disallow: /sign/
+Disallow: /carrier/upload/
+Disallow: /carrier-agreement
+Disallow: /Carrier_Aggrement/
+Disallow: /insurance-agreement
+Disallow: /insurance_agreement
+Disallow: /insurance_agreement.php
+Disallow: /404
+
+# No crawl-delay: the site is static and small.
+
+Sitemap: https://shipwithkhlogistics.com/sitemap.xml
