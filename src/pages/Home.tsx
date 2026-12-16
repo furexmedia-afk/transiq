@@ -94,7 +94,7 @@ const POSTS = [
 ]
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-const BARS = [42, 68, 55, 82, 72, 96]
+const BARS = [30, 45, 58, 70, 84, 96]
 
 /* ── helpers ──────────────────────────────────────────────────────────────── */
 
@@ -191,7 +191,11 @@ export default function HomePage() {
           <div className="flex flex-col">
             <div>
               <p className="max-w-[280px] text-[20px] font-bold leading-[1.35] text-[var(--lg-ink)]">
-                Smart transportation for modern business operations
+                Smart transportation for
+              <br />
+              modern business
+              <br />
+              operations
               </p>
               <Link to="/contact" className="tq-btn mt-6">
                 <span className="tq-btn__dot" aria-hidden="true" />
@@ -263,14 +267,14 @@ export default function HomePage() {
       <section className="tq-section">
         <div className="mx-auto grid max-w-[1400px] items-stretch gap-6 px-5 md:px-10 lg:grid-cols-[minmax(240px,0.85fr)_1.55fr_1fr]">
           {/* chart card */}
-          <div className="tq-card rounded-[16px] p-7">
+          <div className="tq-card flex flex-col rounded-[16px] p-7">
             <p className="text-[22px] font-bold leading-tight text-[var(--lg-ink)]">Weekly Delivery Performance</p>
             <p className="mt-2 flex items-center gap-1.5 text-[13px] text-[var(--lg-body)]">
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 10L6 6L8.5 8.5L12 4.5" stroke="#3ea34a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="M8.5 4.5H12V8" stroke="#3ea34a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              1,500+ loads managed annually
+              +4.2% from last week
             </p>
             <div className="tq-chart mt-6">
               {DAYS.map((d, i) => (
@@ -280,32 +284,34 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-[13px] text-[var(--lg-body)]">On-Time Rate: 99%</p>
+            <p className="mt-auto pt-6 text-center text-[13px] text-[var(--lg-body)]">On-Time Rate: 98.7%</p>
           </div>
 
           {/* trust + company copy card */}
-          <div className="tq-card rounded-[16px] p-9">
+          <div className="tq-card flex flex-col rounded-[16px] p-9">
             <div className="flex items-center gap-4">
               <div className="flex -space-x-3">
                 <img src={asset('images/avatar-1.webp')} alt="" className="h-12 w-12 rounded-full border-2 border-white object-cover" />
                 <img src={asset('images/avatar-4.webp')} alt="" className="h-12 w-12 rounded-full border-2 border-white object-cover" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[var(--lg-ink)]">Trusted by 650+ carriers &amp; fleet owners</p>
+                <p className="text-sm font-semibold text-[var(--lg-ink)]">Trusted by 1k+ clients (4.8/5)</p>
                 <p className="mt-1 flex items-center gap-1.5 text-[13px] font-semibold text-[var(--lg-ink)]">
                   <span className="text-[var(--lg-red)]" aria-hidden="true">★</span>
                   RATED 4.9 OUT OF 5.0
                 </p>
               </div>
             </div>
-            <p className="mt-10 max-w-[640px] text-[clamp(1.25rem,1.6vw,1.5rem)] leading-[1.45] text-[var(--lg-ink)]">
-              We are a trusted trucking and carrier support company dedicated to helping carriers and logistics
-              operators grow with confidence.
-            </p>
-            <p className="mt-6 max-w-[600px] text-[15px] leading-relaxed text-[var(--lg-body)]">
-              Whether you’re an independent owner-operator or managing an expanding fleet, our dispatch and compliance
-              team is dedicated to keeping your trucks moving and your payments on schedule.
-            </p>
+            <div className="mt-auto pt-16">
+              <p className="max-w-[640px] text-[clamp(1.25rem,1.6vw,1.5rem)] leading-[1.45] text-[var(--lg-ink)]">
+                We provide reliable and efficient transportation solutions designed to support modern business
+                operations with speed, safety, and consistency.
+              </p>
+              <p className="mt-7 max-w-[600px] text-[15px] leading-relaxed text-[var(--lg-body)]">
+                From local deliveries to nationwide logistics, we ensure every shipment is handled with care and
+                delivered on time.
+              </p>
+            </div>
             <div className="mt-8 flex items-center gap-6 opacity-80">
               {['partner-1', 'partner-2', 'partner-3'].map((p) => (
                 <img key={p} src={asset(`images/tq/${p}.svg`)} alt="" className="h-7 w-auto" />
