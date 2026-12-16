@@ -86,6 +86,33 @@ export function useMarquee<T extends HTMLElement>() {
 }
 
 /**
+ * Per-step reveal: 0.4s with a small bounce. Resets when it leaves the
+ * viewport so the animation replays in both scroll directions (reference).
+ */
+export function useStepReveal<T extends HTMLElement>() {
+  const ref = useRef<T | null>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (prefersReducedMotion()) {
+      el.classList.add('is-in')
+      return
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          el.classList.toggle('is-in', e.isIntersecting)
+        }
+      },
+      { threshold: 0.55 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return ref
+}
+
+/**
  * Scroll-linked process line with spring smoothing
  * (stiffness 500, damping 60, mass 1). Travel ≈953px desktop, scaled to the
  * timeline height on smaller screens. Returns a ref for the line element.

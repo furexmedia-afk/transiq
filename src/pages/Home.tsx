@@ -3,13 +3,13 @@ import { Link, useNavigate } from 'react-router-dom'
 import { asset } from '@/components/site/ui'
 import { Seo } from '@/lib/seo'
 import { Marquee } from '@/tq/TqLayout'
-import { useTqReveal, useSpringLine, prefersReducedMotion } from '@/tq/motion'
+import { useTqReveal, useSpringLine, prefersReducedMotion, useStepReveal } from '@/tq/motion'
 
 /* ── data (business content) ──────────────────────────────────────────────── */
 
 const SERVICES = [
   {
-    icon: 'images/tq/svc-1.svg',
+    icon: 'images/tq/svc-1.png',
     t1: 'Freight',
     t2: 'Transport',
     desc: 'Secure and efficient freight transportation for regional and nationwide deliveries.',
@@ -118,6 +118,27 @@ function Stat({ v, l }: { v: string; l: string }) {
     <div>
       <p className="tq-display text-[clamp(2.2rem,3.4vw,3.25rem)] leading-none text-[var(--lg-ink)]">{v}</p>
       <p className="mt-2 text-[14px] text-[var(--lg-body)]">{l}</p>
+    </div>
+  )
+}
+
+function ProcessStep({ p }: { p: (typeof PROCESS)[number] }) {
+  const ref = useStepReveal<HTMLDivElement>()
+  return (
+    <div ref={ref} className="tq-step-reveal">
+      <div className="tq-process__step">
+        <p className="tq-process__num">{p.n}</p>
+        <div>
+          <h3 className="tq-service-title text-[clamp(2rem,3vw,2.75rem)] text-white" aria-label={`${p.t1} ${p.t2}`}>
+            <span aria-hidden="true">
+              {p.t1}
+              <br />
+              {p.t2}
+            </span>
+          </h3>
+          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/65">{p.desc}</p>
+        </div>
+      </div>
     </div>
   )
 }
@@ -325,7 +346,7 @@ export default function HomePage() {
                   </Link>
                 </div>
                 <div className="relative">
-                  <img src={asset(s.img)} alt={`${s.t1} ${s.t2}`} className="tq-panel rounded-[10px]" loading="lazy" />
+                  <img src={asset(s.img)} alt={`${s.t1} ${s.t2}`} className="tq-panel" loading="lazy" />
                   <span className="tq-icon-tile">
                     <img src={asset(s.icon)} alt="" className="h-7 w-auto" />
                   </span>
@@ -341,29 +362,26 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
           <Kicker dark center>our process</Kicker>
           <H2 a="Simple" b="Process" dark center />
-          <div ref={timelineRef} className="relative mt-20">
-            <div className="tq-process__track" aria-hidden="true">
-              <div ref={springLine} className="tq-process__fill" style={{ height: 0 }} />
+          {/* Reference structure: left column (01, 03) · 14% center (the
+              scroll-linked line) · right column (02, 04, offset 322px).
+              On phones the columns stack in DOM order: 01, 03, 02, 04 — the
+              exact mobile sequence in the reference recording. */}
+          <div ref={timelineRef} className="tq-process__wrap relative mt-20">
+            <div className="tq-process__col">
+              {[PROCESS[0], PROCESS[2]].map((p) => (
+                <ProcessStep key={p.n} p={p} />
+              ))}
             </div>
-            {PROCESS.map((p, i) => (
-              <div key={p.n} className={`relative mb-24 grid gap-8 md:grid-cols-2 ${i % 2 ? '' : ''}`}>
-                <div className={i % 2 ? 'md:col-start-2 md:pl-16' : 'md:pr-16'}>
-                  <div className="tq-process__step">
-                    <p className="tq-process__num">{p.n}</p>
-                    <div>
-                      <h3 className="tq-service-title text-[clamp(2rem,3vw,2.75rem)] text-white" aria-label={`${p.t1} ${p.t2}`}>
-                        <span aria-hidden="true">
-                          {p.t1}
-                          <br />
-                          {p.t2}
-                        </span>
-                      </h3>
-                      <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/65">{p.desc}</p>
-                    </div>
-                  </div>
-                </div>
+            <div className="tq-process__center" aria-hidden="true">
+              <div className="tq-process__track">
+                <div ref={springLine} className="tq-process__fill" style={{ height: 0 }} />
               </div>
-            ))}
+            </div>
+            <div className="tq-process__col tq-process__col--right">
+              {[PROCESS[1], PROCESS[3]].map((p) => (
+                <ProcessStep key={p.n} p={p} />
+              ))}
+            </div>
           </div>
         </div>
       </section>

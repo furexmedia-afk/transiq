@@ -1526,20 +1526,6 @@ body.has-mobile-call { padding-bottom: 72px; }
 }
 .tq-marquee__item b { color: var(--lg-lime, #bfff00); font-weight: 800; }
 
-/* Pale square icon tile overlaid on service photography */
-.tq-icon-tile {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 10px;
-  background: var(--lg-pale);
-}
-
 /* Cards & borders per reference: white cards, ~10% black borders */
 .tq-card {
   background: #ffffff;
@@ -1597,40 +1583,41 @@ body.has-mobile-call { padding-bottom: 72px; }
 
 /* Scroll-stacking service rows: sticky at 30px, opaque bg covers the
    previous row as the next one rises (reference behavior). */
+/* Service rows — reference geometry (framer export): each row is a sticky
+   cream bar at top:30px on EVERY breakpoint (no static fallback), later rows
+   covering earlier ones as they scroll in. */
 .tq-stack { position: relative; }
 .tq-stack-row {
   position: sticky;
   top: 30px;
+  z-index: 1;
   background: var(--lg-surface);
-  border-top: 1px solid rgba(33, 33, 33, 0.12);
-  padding: 56px 0 72px;
+  padding: 30px 0;
 }
-/* Phone: the same covering stack, pinned nearer the top. Rows stay shorter
-   than a phone viewport (image capped below) so title, CTA and image remain
-   reachable while a row is pinned. */
 @media (max-width: 809px) {
-  .tq-stack-row {
-    top: 10px;
-    padding: 32px 0 40px;
-    border-radius: 18px 18px 0 0;
-    box-shadow: 0 -18px 40px -30px rgba(33, 33, 33, 0.5);
-  }
+  .tq-stack-row { padding: 30px 10px; }
 }
-/* Responsive service photography: wide panels on desktop (reference crop),
-   taller crops on small screens, capped so sticky rows fit the viewport. */
+/* Service photography: the reference renders the source photo at its natural
+   crop (1296x1342) with an 8px radius — no forced aspect ratios. */
 .tq-panel {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: auto;
+  aspect-ratio: 1296 / 1342;
   object-fit: cover;
+  border-radius: 8px;
 }
-@media (min-width: 810px) {
-  .tq-panel { aspect-ratio: 16 / 9; }
-}
-@media (min-width: 1024px) {
-  .tq-panel { aspect-ratio: 2 / 1; }
-}
-@media (max-width: 809px) {
-  .tq-panel { max-height: 44vh; }
+/* Pale icon tile overlaid at the photo's upper-left (80px, 8px radius) */
+.tq-icon-tile {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  background: var(--lg-pale);
 }
 
 /* Simple Process — full-bleed charcoal */
@@ -1647,11 +1634,36 @@ body.has-mobile-call { padding-bottom: 72px; }
   left: 50%;
   top: 0;
   bottom: 0;
-  width: 2px;
+  width: 1px;
   background: rgba(245, 241, 235, 0.22);
   transform: translateX(-50%);
 }
 .tq-process__fill { width: 100%; background: var(--lg-red); }
+/* Three-column process (left 01/03 · 14% center · right 02/04) per the
+   reference export: 460px step gaps, right column offset 322px (263px tablet,
+   stacking to one column with 20px gaps on phones). */
+.tq-process__wrap { display: flex; align-items: flex-start; gap: 1px; }
+.tq-process__col { flex: 1 0 0; display: flex; flex-direction: column; gap: 460px; min-width: 0; }
+.tq-process__col--right { padding-top: 322px; }
+.tq-process__center { width: 14%; align-self: stretch; display: flex; justify-content: center; }
+@media (max-width: 1199px) {
+  .tq-process__col { gap: 300px; }
+  .tq-process__col--right { padding-top: 263px; }
+  .tq-process__center { width: 12%; }
+}
+@media (max-width: 809px) {
+  .tq-process__wrap { flex-direction: column; }
+  .tq-process__col { gap: 20px; width: 100%; }
+  .tq-process__col--right { padding-top: 20px; }
+}
+/* Per-step reveal: 0.4s with a small bounce; resets off-screen so it replays
+   when scrolling back (reference behavior). */
+.tq-step-reveal { opacity: 0; transform: translateY(26px); }
+.tq-step-reveal.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
 .tq-process__num { color: rgba(245, 241, 235, 0.35); }
 @media (max-width: 809px) {
   .tq-process__track { display: none; }
