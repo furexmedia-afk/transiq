@@ -279,7 +279,7 @@ function CarrierServicesPage() {
       </section>
 
       {/* 6. STRAIGHTFORWARD PROCESS: 5 SIMPLE STEPS */}
-      <section className="py-24 relative overflow-hidden bg-white/[0.02]">
+      <section className="py-24 relative overflow-hidden bg-white/[0.02]" id="factoring">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16 reveal">
             <div className={sectionLabel}>{plus} Straightforward Process</div>

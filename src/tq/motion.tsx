@@ -112,9 +112,11 @@ export function useSpringLine(timelineRef: { current: HTMLElement | null }) {
     const measure = () => {
       const rect = timeline.getBoundingClientRect()
       const vh = window.innerHeight
-      const total = rect.height + vh * 0.5
-      const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / total))
-      const travel = Math.min(953, rect.height)
+      /* Full travel = the rendered track height. Progress reaches 1 exactly
+         when the track's end (end of step 04) arrives at 85% of the viewport,
+         so the red fill always reaches the bottom. */
+      const travel = rect.height
+      const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / travel))
       target = progress * travel
       wake()
     }

@@ -70,7 +70,7 @@
 
   html,
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     scroll-behavior: smooth;
   }
 
@@ -1593,8 +1593,32 @@ body.has-mobile-call { padding-bottom: 72px; }
   border-top: 1px solid rgba(33, 33, 33, 0.12);
   padding: 56px 0 72px;
 }
+/* Phone: the same covering stack, pinned nearer the top. Rows stay shorter
+   than a phone viewport (image capped below) so title, CTA and image remain
+   reachable while a row is pinned. */
 @media (max-width: 809px) {
-  .tq-stack-row { position: static; padding: 40px 0; }
+  .tq-stack-row {
+    top: 10px;
+    padding: 32px 0 40px;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -18px 40px -30px rgba(33, 33, 33, 0.5);
+  }
+}
+/* Responsive service photography: wide panels on desktop (reference crop),
+   taller crops on small screens, capped so sticky rows fit the viewport. */
+.tq-panel {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+@media (min-width: 810px) {
+  .tq-panel { aspect-ratio: 16 / 9; }
+}
+@media (min-width: 1024px) {
+  .tq-panel { aspect-ratio: 2 / 1; }
+}
+@media (max-width: 809px) {
+  .tq-panel { max-height: 44vh; }
 }
 
 /* Simple Process — full-bleed charcoal */
@@ -1618,7 +1642,17 @@ body.has-mobile-call { padding-bottom: 72px; }
 .tq-process__fill { width: 100%; background: var(--lg-red); }
 .tq-process__num { color: rgba(245, 241, 235, 0.35); }
 @media (max-width: 809px) {
-  .tq-process__track { left: 18px; transform: none; }
+  .tq-process__track { display: none; }
+}
+.tq-process__step { display: flex; align-items: flex-start; gap: 22px; }
+.tq-process__num {
+  font-family: 'Inter Variable', 'Inter', sans-serif;
+  font-variation-settings: 'opsz' 32;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 3.2vw, 3rem);
+  line-height: 0.9;
+  color: rgba(245, 241, 235, 0.32);
+  flex: none;
 }
 
 /* Italic display word (second word of two-word headings) */

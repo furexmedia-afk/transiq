@@ -15,7 +15,7 @@ const SERVICES = [
     desc: 'Secure and efficient freight transportation for regional and nationwide deliveries.',
     features: ['GPS Tracking', 'Full Truckload', 'Route Optimization'],
     img: 'images/service-road.webp',
-    cta: '/carrier-services',
+    cta: '/carrier-services#services-list',
   },
   {
     icon: 'images/tq/svc-2.svg',
@@ -33,7 +33,7 @@ const SERVICES = [
     desc: 'Smart fleet operations with advanced monitoring and route efficiency.',
     features: ['Vehicle Monitoring', 'Fuel Optimization', 'Driver Coordination'],
     img: 'images/service-air.webp',
-    cta: '/carrier-services#rented-trailer',
+    cta: '/carrier-services#onboard',
   },
   {
     icon: 'images/tq/svc-4.svg',
@@ -300,8 +300,8 @@ export default function HomePage() {
           <H2 a="Transportation" b="Services" center />
         </div>
         <div className="tq-stack mt-14">
-          {SERVICES.map((s) => (
-            <article key={s.t2} className="tq-stack-row">
+          {SERVICES.map((s, i) => (
+            <article key={s.t2} className="tq-stack-row" style={{ zIndex: i + 1 }}>
               <div className="mx-auto grid max-w-[1400px] items-start gap-12 px-5 md:px-10 lg:grid-cols-2">
                 <div>
                   <h3 className="tq-service-title text-[clamp(2.2rem,3.3vw,3rem)]" aria-label={`${s.t1} ${s.t2}`}>
@@ -325,7 +325,7 @@ export default function HomePage() {
                   </Link>
                 </div>
                 <div className="relative">
-                  <img src={asset(s.img)} alt={`${s.t1} ${s.t2}`} className="h-[520px] w-full rounded-[10px] object-cover" loading="lazy" />
+                  <img src={asset(s.img)} alt={`${s.t1} ${s.t2}`} className="tq-panel rounded-[10px]" loading="lazy" />
                   <span className="tq-icon-tile">
                     <img src={asset(s.icon)} alt="" className="h-7 w-auto" />
                   </span>
@@ -348,15 +348,19 @@ export default function HomePage() {
             {PROCESS.map((p, i) => (
               <div key={p.n} className={`relative mb-24 grid gap-8 md:grid-cols-2 ${i % 2 ? '' : ''}`}>
                 <div className={i % 2 ? 'md:col-start-2 md:pl-16' : 'md:pr-16'}>
-                  <p className="tq-process__num text-[18px] font-semibold">{p.n}</p>
-                  <h3 className="tq-service-title mt-3 text-[clamp(2rem,3vw,2.75rem)] text-white" aria-label={`${p.t1} ${p.t2}`}>
-                    <span aria-hidden="true">
-                      {p.t1}
-                      <br />
-                      {p.t2}
-                    </span>
-                  </h3>
-                  <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/65">{p.desc}</p>
+                  <div className="tq-process__step">
+                    <p className="tq-process__num">{p.n}</p>
+                    <div>
+                      <h3 className="tq-service-title text-[clamp(2rem,3vw,2.75rem)] text-white" aria-label={`${p.t1} ${p.t2}`}>
+                        <span aria-hidden="true">
+                          {p.t1}
+                          <br />
+                          {p.t2}
+                        </span>
+                      </h3>
+                      <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/65">{p.desc}</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             ))}
@@ -369,12 +373,14 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
           <Kicker center>Why Choose us</Kicker>
           <H2 a="Trusted" b="Transport" center />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {WHY.map((w) => (
-              <div key={w.title} className="tq-card rounded-[16px] p-7">
-                <img src={asset(w.icon)} alt="" className="h-7 w-auto" />
-                <h3 className="mt-5 text-[19px] font-semibold text-[var(--lg-ink)]">{w.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[var(--lg-body)]">{w.desc}</p>
+              <div key={w.title} className="tq-card flex min-h-[340px] flex-col rounded-[16px] p-8">
+                <img src={asset(w.icon)} alt="" className="h-8 w-auto" />
+                <h3 className="mt-10 text-[22px] font-extrabold uppercase leading-tight tracking-[-0.01em] text-[var(--lg-ink)]">
+                  {w.title}
+                </h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-[var(--lg-body)]">{w.desc}</p>
               </div>
             ))}
           </div>
@@ -512,10 +518,6 @@ export default function HomePage() {
                   <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-[var(--lg-body)]">
                     Practical perspectives on freight planning, shipment visibility and the changing world of logistics.
                   </p>
-                  <Link to="/" className="tq-btn tq-btn--ghost mt-6">
-                    <span className="tq-btn__dot" aria-hidden="true" />
-                    Learn More
-                  </Link>
                 </div>
               </div>
             ))}
