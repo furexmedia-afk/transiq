@@ -1589,7 +1589,7 @@ body.has-mobile-call { padding-bottom: 72px; }
 }
 
 /* Warm gradient chart bars (delivery performance card) */
-.tq-chart { display: flex; align-items: flex-end; gap: 12px; height: 120px; }
+.tq-chart { display: flex; align-items: flex-end; gap: 12px; height: 180px; }
 .tq-chart__col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
 .tq-chart__bar {
   width: 100%;

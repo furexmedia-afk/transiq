@@ -284,7 +284,7 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-            <p className="mt-auto pt-6 text-center text-[13px] text-[var(--lg-body)]">On-Time Rate: 98.7%</p>
+            <p className="mt-6 text-center text-[13px] text-[var(--lg-body)]">On-Time Rate: 98.7%</p>
           </div>
 
           {/* trust + company copy card */}
@@ -302,7 +302,7 @@ export default function HomePage() {
                 </p>
               </div>
             </div>
-            <div className="mt-auto pt-16">
+            <div className="mt-20">
               <p className="max-w-[640px] text-[clamp(1.25rem,1.6vw,1.5rem)] leading-[1.45] text-[var(--lg-ink)]">
                 We provide reliable and efficient transportation solutions designed to support modern business
                 operations with speed, safety, and consistency.
