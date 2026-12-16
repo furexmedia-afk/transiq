@@ -22,6 +22,8 @@ require_once __DIR__ . '/http.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/mailer.php';
 require_once __DIR__ . '/pdf_dispatch_agreement.php';
+require_once __DIR__ . '/pdf_insurance.php';
+require_once __DIR__ . '/fn_workflows.php';
 
 function fn_dispatch(array $seg): void
 {
@@ -241,6 +243,10 @@ function fn_insurance_submit(array $in): never
             nowIso(),
         ]
     );
+    $company = (array) (row('SELECT * FROM company_profile LIMIT 1') ?? []);
+    $rowI = (array) row('SELECT * FROM carrier_agreement_submissions WHERE id = ?', [$id]);
+    $rel = fn_store('insurance', $id, insurance_pdf($rowI, $company));
+    q('UPDATE carrier_agreement_submissions SET pdf_path = ?, pdf_filename = ? WHERE id = ?', [$rel, 'InsuranceApplication-' . $id . '.pdf', $id]);
     $cfg = require dirname(__DIR__) . '/config.php';
     $ownerCopy = env('INSURANCE_OWNER_EMAIL') !== '' ? env('INSURANCE_OWNER_EMAIL') : ($cfg['smtp']['from_onboarding'] ?: '');
 

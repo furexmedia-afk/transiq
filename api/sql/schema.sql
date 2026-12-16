@@ -606,3 +606,11 @@ CREATE TABLE IF NOT EXISTS `dispatch_agreements` (
 );
 CREATE INDEX `dispatch_agreements_status_idx` ON `dispatch_agreements` (`status`, `created_at` DESC);
 CREATE INDEX `dispatch_agreements_sign_token_idx` ON `dispatch_agreements` (`sign_token`);
+
+-- ── RateCon pipeline additions ──────────────────────────────────────────────
+ALTER TABLE `ratecons` ADD COLUMN `render_payload` LONGTEXT DEFAULT NULL;
+ALTER TABLE `ratecons` ADD COLUMN `pdf_status` varchar(20) DEFAULT NULL;
+ALTER TABLE `ratecons` ADD COLUMN `signed_pdf_status` varchar(20) DEFAULT NULL;
+ALTER TABLE `ratecons` ADD COLUMN `recipient_email` varchar(255) DEFAULT NULL;
+ALTER TABLE `ratecons` ADD COLUMN `signed_title` varchar(255) DEFAULT NULL;
+ALTER TABLE `ratecons` ADD COLUMN `signed_sha256` varchar(64) DEFAULT NULL;

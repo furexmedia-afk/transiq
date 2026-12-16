@@ -41,9 +41,9 @@ return [
         'pass' => env('SMTP_PASS', ''),
         'pass_onboarding' => env('SMTP_PASS_ONBOARDING', ''),
         'pass_billing' => env('SMTP_PASS_BILLING', ''),
-        'from_onboarding' => env('MAIL_FROM_ONBOARDING', ''),
-        'from_billing' => env('MAIL_FROM_BILLING', ''),
-        'from_notifications' => env('MAIL_FROM_NOTIFICATIONS', ''),
+        'from_onboarding' => env('MAIL_FROM_ONBOARDING', 'onboarding@shipwithkhlogistics.com'),
+        'from_billing' => env('MAIL_FROM_BILLING', 'billing@shipwithkhlogistics.com'),
+        'from_notifications' => env('MAIL_FROM_NOTIFICATIONS', 'notifications@shipwithkhlogistics.com'),
     ],
 
     'public_site_url' => rtrim(env('PUBLIC_SITE_URL', ''), '/'),
