@@ -117,7 +117,7 @@ function Stat({ v, l }: { v: string; l: string }) {
   return (
     <div>
       <p className="tq-display text-[clamp(2.2rem,3.4vw,3.25rem)] leading-none text-[var(--lg-ink)]">{v}</p>
-      <p className="mt-2 text-[14px] text-[var(--lg-body)]">{l}</p>
+      <p className="mt-2 text-[14px] text-[var(--lg-ink)]">{l}</p>
     </div>
   )
 }
@@ -190,12 +190,12 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-[1400px] gap-12 px-5 pb-24 md:px-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="flex flex-col">
             <div>
-              <p className="max-w-sm text-[15px] font-medium leading-relaxed text-[var(--lg-body)]">
+              <p className="max-w-sm text-[18px] font-bold leading-snug text-[var(--lg-ink)]">
                 Smart transportation for modern business operations
               </p>
               <Link to="/contact" className="tq-btn mt-6">
                 <span className="tq-btn__dot" aria-hidden="true" />
-                BookShipment
+                Book Shipment
               </Link>
             </div>
 
@@ -204,9 +204,9 @@ export default function HomePage() {
               <Stat v="99%" l="On-Time Satisfaction" />
             </div>
 
-            <h1 className="tq-display tq-h1 mt-auto pt-12 text-[var(--lg-ink)]" aria-label="Reliable freight">
+            <h1 className="tq-display tq-h1 mt-auto pt-12 text-[var(--lg-ink)]" aria-label="Smart freight">
               <span aria-hidden="true">
-                Reliable
+                Smart
                 <br />
                 <span className="tq-ital">freight</span>
               </span>
@@ -519,7 +519,7 @@ export default function HomePage() {
               </p>
               <Link to="/contact" className="tq-btn mt-7">
                 <span className="tq-btn__dot" aria-hidden="true" />
-                BookShipment
+                Book Shipment
               </Link>
               <img src={asset('images/cta.webp')} alt="Freight at the terminal" className="mt-8 h-[280px] w-full rounded-[14px] object-cover" loading="lazy" />
             </div>

@@ -64,7 +64,7 @@ function Header() {
                 to={n.to}
                 end={n.end}
                 className={({ isActive }) =>
-                  `text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors ${isActive ? 'text-[var(--lg-red)]' : 'text-[var(--lg-ink)] hover:text-[var(--lg-red)]'}`
+                  `text-[13px] font-semibold uppercase italic tracking-[0.14em] transition-colors ${isActive ? 'text-[var(--lg-red)]' : 'text-[var(--lg-ink)] hover:text-[var(--lg-red)]'}`
                 }
               >
                 {n.label}

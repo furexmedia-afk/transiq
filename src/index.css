@@ -1574,6 +1574,8 @@ body.has-mobile-call { padding-bottom: 72px; }
   background: var(--lg-red);
   flex: none;
 }
+/* Reference buttons: italic uppercase label */
+.tq-btn { font-style: italic; }
 .tq-btn--ghost { background: transparent; color: var(--lg-ink); border: 1px solid rgba(33, 33, 33, 0.22); box-shadow: none; }
 .tq-btn--ghost:hover { background: rgba(33, 33, 33, 0.05); }
 /* Dark CTA variant used on service rows */
