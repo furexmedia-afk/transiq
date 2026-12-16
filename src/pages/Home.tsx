@@ -105,7 +105,7 @@ function Kicker({ children, dark, center }: { children: string; dark?: boolean; 
 /** Two-word display heading: word 1 upright, word 2 italic (reference style). */
 function H2({ a, b, dark, center, id }: { a: string; b: string; dark?: boolean; center?: boolean; id?: string }) {
   return (
-    <h2 id={id} className={`tq-display tq-h2 mt-5 ${dark ? 'text-white' : ''} ${center ? 'text-center' : ''}`} aria-label={`${a} ${b}`}>
+    <h2 id={id} className={`tq-display tq-h2 mt-5 ${dark ? 'text-white' : 'text-[var(--lg-ink)]'} ${center ? 'text-center' : ''}`} aria-label={`${a} ${b}`}>
       <span aria-hidden="true">
         {a} <span className="tq-ital">{b}</span>
       </span>
@@ -116,7 +116,7 @@ function H2({ a, b, dark, center, id }: { a: string; b: string; dark?: boolean; 
 function Stat({ v, l }: { v: string; l: string }) {
   return (
     <div>
-      <p className="tq-display text-[clamp(2.2rem,3.4vw,3.25rem)] leading-none">{v}</p>
+      <p className="tq-display text-[clamp(2.2rem,3.4vw,3.25rem)] leading-none text-[var(--lg-ink)]">{v}</p>
       <p className="mt-2 text-[14px] text-[var(--lg-body)]">{l}</p>
     </div>
   )
@@ -183,7 +183,7 @@ export default function HomePage() {
               <Stat v="99%" l="On-Time Satisfaction" />
             </div>
 
-            <h1 className="tq-display tq-h1 mt-auto pt-12" aria-label="Reliable freight">
+            <h1 className="tq-display tq-h1 mt-auto pt-12 text-[var(--lg-ink)]" aria-label="Reliable freight">
               <span aria-hidden="true">
                 Reliable
                 <br />
@@ -304,7 +304,7 @@ export default function HomePage() {
             <article key={s.t2} className="tq-stack-row" style={{ zIndex: i + 1 }}>
               <div className="mx-auto grid max-w-[1400px] items-start gap-12 px-5 md:px-10 lg:grid-cols-2">
                 <div>
-                  <h3 className="tq-service-title text-[clamp(2.2rem,3.3vw,3rem)]" aria-label={`${s.t1} ${s.t2}`}>
+                  <h3 className="tq-service-title text-[clamp(2.2rem,3.3vw,3rem)] text-[var(--lg-ink)]" aria-label={`${s.t1} ${s.t2}`}>
                     <span aria-hidden="true">
                       {s.t1}
                       <br />
@@ -374,15 +374,25 @@ export default function HomePage() {
           <Kicker center>Why Choose us</Kicker>
           <H2 a="Trusted" b="Transport" center />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {WHY.map((w) => (
-              <div key={w.title} className="tq-card flex min-h-[340px] flex-col rounded-[16px] p-8">
-                <img src={asset(w.icon)} alt="" className="h-8 w-auto" />
-                <h3 className="mt-10 text-[22px] font-extrabold uppercase leading-tight tracking-[-0.01em] text-[var(--lg-ink)]">
-                  {w.title}
-                </h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-[var(--lg-body)]">{w.desc}</p>
-              </div>
-            ))}
+            {WHY.map((w) => {
+              const [w1, w2] = w.title.split(' ')
+              return (
+                <div key={w.title} className="tq-card flex min-h-[360px] flex-col rounded-[22px] p-8">
+                  <img src={asset(w.icon)} alt="" className="h-8 w-auto flex-none self-start" />
+                  <h3
+                    className="tq-display mt-12 text-[clamp(1.55rem,2vw,1.95rem)] text-[var(--lg-ink)]"
+                    aria-label={w.title}
+                  >
+                    <span aria-hidden="true">
+                      {w1}
+                      <br />
+                      <span className="tq-ital">{w2}</span>
+                    </span>
+                  </h3>
+                  <p className="mt-4 text-[15px] leading-relaxed text-[var(--lg-body)]">{w.desc}</p>
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -479,7 +489,7 @@ export default function HomePage() {
             <Stat v="99%" l="On-Time Satisfaction" />
           </div>
           <div className="mt-12 grid items-center gap-10 lg:grid-cols-2">
-            <h2 className="tq-display tq-h2" aria-label="Let’s get your shipment moving">
+            <h2 className="tq-display tq-h2 text-[var(--lg-ink)]" aria-label="Let’s get your shipment moving">
               <span aria-hidden="true">
                 Let’s get your <span className="tq-ital">shipment</span> moving
               </span>
@@ -514,7 +524,7 @@ export default function HomePage() {
                   <p className="tq-kicker">
                     {p.date} &nbsp;•&nbsp; {p.cat}
                   </p>
-                  <h3 className="tq-service-title mt-4 text-[clamp(1.5rem,2.2vw,2rem)]">{p.title}</h3>
+                  <h3 className="tq-service-title mt-4 text-[clamp(1.5rem,2.2vw,2rem)] text-[var(--lg-ink)]">{p.title}</h3>
                   <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-[var(--lg-body)]">
                     Practical perspectives on freight planning, shipment visibility and the changing world of logistics.
                   </p>

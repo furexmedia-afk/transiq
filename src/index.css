@@ -1465,7 +1465,6 @@ body.has-mobile-call { padding-bottom: 72px; }
   line-height: 0.92;
   letter-spacing: -0.022em;
   text-transform: uppercase;
-  color: var(--lg-ink);
 }
 .tq-h1 { font-size: clamp(3.5rem, 11vw, 10rem); }      /* 160px @1440 */
 .tq-h2 { font-size: clamp(2.5rem, 6.7vw, 6rem); }      /* 96px @1440 */

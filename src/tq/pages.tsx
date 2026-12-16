@@ -15,7 +15,7 @@ function Kicker({ children, dark }: { children: string; dark?: boolean }) {
 
 function D2({ a, b, dark }: { a: string; b: string; dark?: boolean }) {
   return (
-    <h2 className={`tq-display tq-h2 ${dark ? 'text-white' : ''}`}>
+    <h2 className={`tq-display tq-h2 ${dark ? 'text-white' : 'text-[var(--lg-ink)]'}`}>
       <Cap>{a}</Cap> <Cap>{b}</Cap>
     </h2>
   )
@@ -31,7 +31,7 @@ function PageOpen({ crumb, title, children }: { crumb: string; title: string; ch
           </Link>{' '}
           / <span className="text-[var(--lg-ink)]">{crumb}</span>
         </p>
-        <h1 className="tq-display tq-h1 mt-6">
+        <h1 className="tq-display tq-h1 mt-6 text-[var(--lg-ink)]">
           {title.split(' ').map((w, i) => (
             <span key={i}>
               {i > 0 && ' '}
@@ -92,7 +92,7 @@ export function AboutTq() {
               ['10+', 'Years Of Experience'],
             ].map(([v, l]) => (
               <div key={l}>
-                <p className="tq-display text-[clamp(2.2rem,4vw,3.6rem)] leading-none">{v}</p>
+                <p className="tq-display text-[clamp(2.2rem,4vw,3.6rem)] leading-none text-[var(--lg-ink)]">{v}</p>
                 <p className="mt-2 text-[14px] text-[var(--lg-body)]">{l}</p>
               </div>
             ))}
@@ -209,7 +209,7 @@ export function BlogTq() {
                 <p className="tq-kicker">
                   {p.date} &nbsp;•&nbsp; {p.cat}
                 </p>
-                <h3 className="tq-display tq-h3 mt-4">{p.title}</h3>
+                <h3 className="tq-display tq-h3 mt-4 text-[var(--lg-ink)]">{p.title}</h3>
                 <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-[var(--lg-body)]">
                   Practical perspectives on freight planning, shipment visibility and the changing world of logistics.
                 </p>
@@ -451,7 +451,7 @@ export function LegalTq({ which, title }: { which: string; title: string }) {
         <div className="mx-auto max-w-[900px] px-5 md:px-10">
           {blocks.map((b, i) =>
             b.tag[0] === 'h' ? (
-              <h2 key={i} className="tq-display tq-h3 mt-9">
+              <h2 key={i} className="tq-display tq-h3 mt-9 text-[var(--lg-ink)]">
                 {b.text}
               </h2>
             ) : b.tag === 'li' ? (
@@ -479,7 +479,7 @@ export function NotFoundTq() {
       <section className="relative overflow-hidden pt-[130px]">
         <div className="mx-auto max-w-[1400px] px-5 pb-24 md:px-10">
           <p className="tq-kicker">[ 404 ]</p>
-          <h1 className="tq-display tq-h1 mt-6">
+          <h1 className="tq-display tq-h1 mt-6 text-[var(--lg-ink)]">
             <Cap>Page</Cap> <Cap>not</Cap> <Cap>found</Cap>
           </h1>
           <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-[var(--lg-body)]">
