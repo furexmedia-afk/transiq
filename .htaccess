@@ -1,13 +1,6 @@
 RewriteEngine On
 RewriteBase /
 
-# Block direct access to sensitive files
-RewriteRule ^(api/config\.local\.php|api/.*\.sql|api/.*\.key)$ - [F,L]
-
-# API router: non-file /api/* goes to the PHP front controller
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^api/(.*)$ api/index.php [L,QSA]
-
 # SPA fallback: direct links & refreshes for client routes
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
