@@ -17,6 +17,7 @@ import {
   Truck,
 } from 'lucide-react'
 import { isSupabaseConfigured } from '@/lib/supabaseEnv'
+import { PREVIEW_ENABLED, SAMPLE_TRACKING } from '@/lib/previewData'
 import type { PublicTrackingPayload } from '@/lib/database.types'
 import { asset } from '@/components/site/ui'
 import { Button } from '@/components/site/Button'
@@ -51,7 +52,7 @@ const TRACK_STEPS = [
 type LookupState =
   | { kind: 'idle' }
   | { kind: 'loading' }
-  | { kind: 'found'; payload: PublicTrackingPayload }
+  | { kind: 'found'; payload: PublicTrackingPayload; sample?: boolean }
   | { kind: 'not_found'; id: string }
   | { kind: 'invalid'; id: string }
   | { kind: 'rate_limited' }
@@ -685,6 +686,10 @@ function TrackPage() {
         return
       }
       if (response.status === 404) {
+        if (PREVIEW_ENABLED) {
+          setState({ kind: 'found', payload: SAMPLE_TRACKING, sample: true })
+          return
+        }
         setState({ kind: 'not_found', id: value })
         return
       }
@@ -696,9 +701,17 @@ function TrackPage() {
         setState({ kind: 'rate_limited' })
         return
       }
+      if (PREVIEW_ENABLED) {
+        setState({ kind: 'found', payload: SAMPLE_TRACKING, sample: true })
+        return
+      }
       console.error('[track] lookup failed:', response.status, body.error)
       setState({ kind: 'unavailable', id: value })
     } catch (err) {
+      if (PREVIEW_ENABLED) {
+        setState({ kind: 'found', payload: SAMPLE_TRACKING, sample: true })
+        return
+      }
       console.error('[track] lookup failed:', err)
       setState({ kind: 'unavailable', id: value })
     }
@@ -828,6 +841,14 @@ function TrackPage() {
       </section>
 
       {/* LOOKUP RESULT — full width load detail */}
+      {import.meta.env.VITE_PREVIEW_FEATURES !== 'false' && state.kind === 'found' && state.sample && (
+        <p
+          className="mb-6 rounded-[10px] bg-[var(--lg-lime)] px-4 py-2.5 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--lg-ink)]"
+          role="status"
+        >
+          Sample tracking preview — demo data. Removed on the production deploy.
+        </p>
+      )}
       {state.kind === 'found' && (
         <section className="relative w-full px-4 pb-4 sm:px-6 lg:px-8">
           <TrackingResult payload={state.payload} />

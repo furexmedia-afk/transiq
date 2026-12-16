@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from '@/lib/auth'
 import { enterPreviewAdmin } from '@/lib/supabase'
+import { PREVIEW_ENABLED } from '@/lib/previewData'
 import { isSupabaseConfigured } from '@/lib/supabaseEnv'
 import { wordmarkUpper } from '@/config/company'
 import { LogoMark } from '@/components/brand/Logo'
@@ -210,15 +211,17 @@ export default function AdminLogin() {
 
         {/* Preview entry — lets the owner look inside before the API is live.
             Clearly labeled; the real sign-in above is unchanged. */}
-        <button
-          type="button"
-          onClick={() => {
-            enterPreviewAdmin()
-          }}
-          className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-[10px] border border-ink/15 bg-white text-[12px] font-bold uppercase tracking-[0.22em] text-ink transition hover:bg-ink/[0.04]"
-        >
-          Enter admin preview (sample data)
-        </button>
+        {PREVIEW_ENABLED && (
+          <button
+            type="button"
+            onClick={() => {
+              enterPreviewAdmin()
+            }}
+            className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-[10px] border border-ink/15 bg-white text-[12px] font-bold uppercase tracking-[0.22em] text-ink transition hover:bg-ink/[0.04]"
+          >
+            Enter admin preview (sample data)
+          </button>
+        )}
 
         {/* Divider + trust row (exactly as the reference) */}
         <div className="mt-6 flex items-center gap-4" aria-hidden="true">

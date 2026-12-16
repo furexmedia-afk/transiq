@@ -7,7 +7,16 @@
  * untouched and takes over as soon as the backend exists.
  */
 
-export const PREVIEW_USER_ID = 'preview-owner'
+const ON = import.meta.env.VITE_PREVIEW_FEATURES !== 'false'
+
+export const PREVIEW_USER_ID = ON ? 'preview-owner' : ''
+
+/**
+ * Preview features (admin preview + sample tracking) ship ONLY in the GitHub
+ * Pages build. The Hostinger production build sets VITE_PREVIEW_FEATURES=false
+ * and this whole surface is compiled out of the entry points that gate on it.
+ */
+export const PREVIEW_ENABLED = ON
 
 export function isPreviewSession(): boolean {
   if (typeof window === 'undefined') return false
@@ -33,11 +42,61 @@ export function previewUser() {
   }
 }
 
+/* ── sample tracking preview (clearly labeled in the UI) ──────────────────── */
+/* Every preview literal sits behind the compile-time flag so the production
+   (Hostinger) build strips it from the bundle entirely. */
+
+export const SAMPLE_TRACKING = (ON ? {
+  tracking_id: 'UWE-8K3M92X',
+  status: 'in_transit',
+  start_date: '2026-12-10',
+  miles_total: 302,
+  equipment_type: "53' Dry Van",
+  bol_on_file: true,
+  carrier_name: 'Simmons Logistics LLC',
+  dot_number: '1000001',
+  truck_number: 'T-101',
+  outbound_route: 'Las Vegas, NV → Phoenix, AZ',
+  return_route: 'Phoenix, AZ → Las Vegas, NV',
+  pickup_address: '4850 N Rancho Dr, Las Vegas, NV 89130',
+  delivery_address: '2501 W Buckeye Rd, Phoenix, AZ 85009',
+  miles_per_side: '151',
+  round_trip_miles: '302',
+  cargo_description: 'Palletized beverage freight, 18 pallets',
+  cargo_weight: 28500,
+  outbound_weight: '28,500 lbs',
+  backhaul_weight: '12,000 lbs',
+  contract_type: 'Dedicated Lane',
+  contract_details: 'Dedicated Lane — weekly round trip',
+  contract_purpose: 'Retail replenishment',
+  refundable_status: 'Not applicable',
+  applies_toward_contract: 'Yes',
+  slot_fee_status: 'Paid',
+  slot_fee_cents: 15000,
+  trips_per_week_text: '2',
+  round_trip_rate_cents: 245000,
+  round_trip_rate_text: '$2,450.00',
+  pickup_coords: { lat: 36.2438, lng: -115.266 },
+  delivery_coords: { lat: 33.4373, lng: -112.1458 },
+  stops: [
+    { leg: 'outbound', stop_order: 1, stop_type: 'pickup', address: '4850 N Rancho Dr', city: 'Las Vegas', state: 'NV', zip: '89130', appointment_start: '2026-12-10T08:00:00+00:00', appointment_end: '2026-12-10T12:00:00+00:00', mileage: 0 },
+    { leg: 'outbound', stop_order: 2, stop_type: 'delivery', address: '2501 W Buckeye Rd', city: 'Phoenix', state: 'AZ', zip: '85009', appointment_start: '2026-12-11T09:00:00+00:00', appointment_end: '2026-12-11T13:00:00+00:00', mileage: 151 },
+    { leg: 'return', stop_order: 1, stop_type: 'pickup', address: '2501 W Buckeye Rd', city: 'Phoenix', state: 'AZ', zip: '85009', appointment_start: '2026-12-11T15:00:00+00:00', appointment_end: null, mileage: 151 },
+    { leg: 'return', stop_order: 2, stop_type: 'delivery', address: '4850 N Rancho Dr', city: 'Las Vegas', state: 'NV', zip: '89130', appointment_start: '2026-12-12T10:00:00+00:00', appointment_end: null, mileage: 302 },
+  ],
+  events: [
+    { event_type: 'status', status: 'Booked', location_text: 'Las Vegas, NV', occurred_at: '2026-12-08T14:00:00+00:00' },
+    { event_type: 'status', status: 'Picked up', location_text: 'Las Vegas, NV', occurred_at: '2026-12-10T09:15:00+00:00' },
+    { event_type: 'status', status: 'In transit', location_text: 'Kingman, AZ', occurred_at: '2026-12-10T22:40:00+00:00' },
+    { event_type: 'status', status: 'In transit', location_text: 'Wickenburg, AZ', occurred_at: '2026-12-11T02:10:00+00:00' },
+  ],
+} : {}) as unknown as import('@/lib/database.types').PublicTrackingPayload
+
 /* ── sample rows (marked as sample in the UI banner) ──────────────────────── */
 
 const iso = (d: string) => `${d}T09:00:00+00:00`
 
-export const MOCK_TABLES: Record<string, Array<Record<string, unknown>>> = {
+export const MOCK_TABLES: Record<string, Array<Record<string, unknown>>> = ON ? {
   user_roles: [
     { id: 1, user_id: PREVIEW_USER_ID, role: 'owner', created_at: iso('2026-01-01') },
     { id: 2, user_id: PREVIEW_USER_ID, role: 'dispatch', created_at: iso('2026-01-01') },
@@ -137,7 +196,7 @@ export const MOCK_TABLES: Record<string, Array<Record<string, unknown>>> = {
   carrier_upload_tokens: [],
   load_pro_aliases: [],
   tracking_id_aliases: [],
-}
+} : {}
 
 /* ── query support ────────────────────────────────────────────────────────── */
 

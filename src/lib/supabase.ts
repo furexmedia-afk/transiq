@@ -11,7 +11,7 @@
  */
 
 import type { ApiError, ApiResponse, Session, User } from '@/lib/supabaseTypes'
-import { isPreviewSession, previewQuery, previewUser, PREVIEW_USER_ID } from '@/lib/previewData'
+import { isPreviewSession, previewQuery, previewUser, PREVIEW_ENABLED, PREVIEW_USER_ID } from '@/lib/previewData'
 
 export type {
   ApiError,
@@ -508,6 +508,7 @@ export const supabase = {
  * static hosting. Real sign-in is unchanged and takes over once the API runs.
  */
 export function enterPreviewAdmin(): void {
+  if (!PREVIEW_ENABLED) return
   const user = previewUser()
   writeStored({
     access_token: 'preview-token',
