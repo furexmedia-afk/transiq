@@ -429,7 +429,7 @@ function PermitsCertificatesPage() {
 
                 <div className="space-y-4">
                   <div className="glass p-5 rounded-2xl">
-                    <h3 className="font-bold text-white text-base mb-1.5 flex items-center gap-2">
+                    <h3 className="font-bold text-ink text-base mb-1.5 flex items-center gap-2">
                       <Anchor className="w-4 h-4 text-warning" aria-hidden="true" /> Port &amp; Maritime Access
                     </h3>
                     <p className="text-muted text-xs leading-relaxed">
@@ -438,7 +438,7 @@ function PermitsCertificatesPage() {
                   </div>
 
                   <div className="glass p-5 rounded-2xl">
-                    <h3 className="font-bold text-white text-base mb-1.5 flex items-center gap-2">
+                    <h3 className="font-bold text-ink text-base mb-1.5 flex items-center gap-2">
                       <Wine className="w-4 h-4 text-warning" aria-hidden="true" /> State Liquor Authorities
                     </h3>
                     <p className="text-muted text-xs leading-relaxed">

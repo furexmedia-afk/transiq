@@ -89,7 +89,7 @@ function Header() {
       {open && (
         <div className="fixed inset-0 z-[60] bg-[var(--lg-ink-deep)] text-white" role="dialog" aria-label="Menu">
           <div className="mx-auto flex h-[76px] max-w-[1400px] items-center justify-between px-5 md:px-10">
-            <img src={asset('images/logo-kh.png')} alt="KH Logistics" className="h-[44px] w-auto rounded-md bg-white p-1" />
+            <img src={asset('images/logo-kh.png')} alt="KH Logistics" className="h-[44px] w-auto" />
             <button
               type="button"
               onClick={() => setOpen(false)}

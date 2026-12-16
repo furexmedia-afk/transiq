@@ -57,7 +57,7 @@ function ContactPage() {
         </div>
         <div className="lg-hero__crumb">
           <div className="lg-container flex items-center gap-2 text-[13px] text-white/70">
-            <Link to="/" className="transition-colors hover:text-white">Home</Link>
+            <Link to="/" className="transition-colors hover:text-ink">Home</Link>
             <span aria-hidden="true">›</span>
             <span className="text-white">Contact</span>
           </div>
@@ -92,7 +92,7 @@ function ContactPage() {
               <div className="glass-card rounded-3xl p-8 reveal">
                 <div className="flex items-center gap-3 mb-8">
                   <div className="w-10 h-10 rounded-xl glass flex items-center justify-center">
-                    <Info className="w-5 h-5 text-white" aria-hidden="true" />
+                    <Info className="w-5 h-5 text-ink" aria-hidden="true" />
                   </div>
                   <h2 className="text-2xl font-bold">Contact Information</h2>
                 </div>
@@ -104,7 +104,7 @@ function ContactPage() {
                       <MapPin className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="font-bold text-white text-base">Corporate Headquarters</p>
+                      <p className="font-bold text-ink text-base">Corporate Headquarters</p>
                       <p className="text-muted text-sm mt-1 leading-relaxed">
                         {addressLine1()}<br />
                         {cityLine()}
@@ -119,11 +119,11 @@ function ContactPage() {
                       <Mail className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="font-bold text-white text-base">Email Desks</p>
+                      <p className="font-bold text-ink text-base">Email Desks</p>
                       <div className="space-y-1 mt-1 text-sm">
                         <div>
                           <span className="text-body text-xs uppercase tracking-wider block">Carrier Onboarding &amp; Support:</span>
-                          <a href={`mailto:${COMPANY_EMAIL}`} className="inline-flex min-h-11 items-center break-all text-muted transition-colors hover:text-white">{COMPANY_EMAIL}</a>
+                          <a href={`mailto:${COMPANY_EMAIL}`} className="inline-flex min-h-11 items-center break-all text-muted transition-colors hover:text-ink">{COMPANY_EMAIL}</a>
                         </div>
                       </div>
                     </div>
@@ -136,13 +136,13 @@ function ContactPage() {
                       <Phone className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="font-bold text-white text-base">Direct Phone Lines</p>
+                      <p className="font-bold text-ink text-base">Direct Phone Lines</p>
                       <div className="flex flex-col gap-1 mt-1 text-sm">
                         {COMPANY_PHONES.map((number, index) => (
                           <a
                             key={number}
                             href={telHref(number)}
-                            className="text-muted hover:text-white transition-colors font-semibold flex min-h-11 items-center gap-2"
+                            className="text-muted hover:text-ink transition-colors font-semibold flex min-h-11 items-center gap-2"
                           >
                             <span>{number}</span>
                             {index === 0 && <span className="text-xs text-body font-normal">(Primary Desk)</span>}
@@ -159,7 +159,7 @@ function ContactPage() {
                       <Clock className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="font-bold text-white text-base">Operations Schedule</p>
+                      <p className="font-bold text-ink text-base">Operations Schedule</p>
                       <p className="text-muted text-sm mt-1">
                         Dispatch &amp; Driver Support: 24/7/365<br />
                         Administration &amp; Onboarding: Mon - Fri, 8:00 AM - 6:00 PM CST
@@ -194,7 +194,7 @@ function ContactPage() {
             {/* Right: Contact Form */}
             <div className="glass-card rounded-3xl p-8 md:p-10 reveal" style={{ transitionDelay: '0.2s' }}>
               <h2 className="text-2xl font-bold mb-2 flex items-center gap-2">
-                <MessageSquare className="w-6 h-6 text-white" aria-hidden="true" /> Send Us a Message
+                <MessageSquare className="w-6 h-6 text-ink" aria-hidden="true" /> Send Us a Message
               </h2>
               <p className="text-muted text-sm mb-8">
                 Leave your message below and a representative will get back to you promptly.
@@ -217,7 +217,7 @@ function ContactPage() {
             {WHY_CARDS.map((card) => (
               <div key={card.title} className="glass-card rounded-2xl p-8 text-center group reveal" style={{ transitionDelay: `${card.delay}s` }}>
                 <div className="w-16 h-16 rounded-full glass flex items-center justify-center mx-auto mb-4 pulse-glow">
-                  <card.icon className="w-8 h-8 text-white" aria-hidden="true" />
+                  <card.icon className="w-8 h-8 text-ink" aria-hidden="true" />
                 </div>
                 <h3 className="text-xl font-bold mb-2">{card.title}</h3>
                 <p className="text-muted text-sm leading-relaxed">{card.body}</p>

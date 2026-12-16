@@ -1209,7 +1209,7 @@ export default function CarrierAgreement({
                     </div>
                   </div>
                   <div className="text-left text-xs text-muted sm:text-right">
-                    <strong className="block font-bold text-white">SERVICE DATE: May 21, 2022</strong>
+                    <strong className="block font-bold text-white">SERVICE DATE: 10/31/2008</strong>
                     <span>1200 New Jersey Ave., S.E., Washington, DC 20590</span>
                   </div>
                 </div>

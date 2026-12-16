@@ -1729,3 +1729,24 @@ select.dark-field-input, textarea.dark-field-input {
   background: var(--lg-surface) !important;
   color: var(--lg-ink) !important;
 }
+
+
+/* FMCSA executive certificate — light document style (ditto of the reference) */
+.cert-executive-box {
+  background: #f6f5f2 !important;
+  border: 1px solid var(--lg-line) !important;
+  border-radius: 18px !important;
+}
+.cert-executive-box .text-white { color: var(--lg-ink) !important; }
+.cert-executive-box .text-muted { color: var(--lg-body) !important; }
+.cert-executive-box .border-white\/10,
+.cert-executive-box .border-white\/20 { border-color: var(--lg-line) !important; }
+.cert-executive-box .bg-white\/5 { background: #ffffff !important; border-color: var(--lg-line) !important; }
+.cert-executive-box .glass { background: #ffffff !important; border-color: var(--lg-line) !important; box-shadow: none !important; }
+
+/* Owner request: larger type on the agreement forms and the staff portal */
+.agreement-php .text-xs, .ins-grid-bg .text-xs, .skin-admin .text-xs { font-size: 0.85rem !important; }
+.agreement-php .text-sm, .ins-grid-bg .text-sm, .skin-admin .text-sm { font-size: 1rem !important; }
+.agreement-php .text-base, .ins-grid-bg .text-base, .skin-admin .text-base { font-size: 1.15rem !important; }
+.agreement-php .text-lg, .ins-grid-bg .text-lg, .skin-admin .text-lg { font-size: 1.35rem !important; }
+.agreement-php .text-xl, .ins-grid-bg .text-xl, .skin-admin .text-xl { font-size: 1.55rem !important; }
