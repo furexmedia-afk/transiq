@@ -366,7 +366,7 @@ function TrackingResult({ payload }: { payload: PublicTrackingPayload }) {
         <div className="tk-load-summary-bar">
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-['Space_Grotesk'] text-xl font-bold tracking-tight text-white md:text-2xl">LOAD # {payload.tracking_id}</span>
+              <span className="font-['Space_Grotesk'] text-xl font-bold tracking-tight text-[var(--lg-ink)] md:text-2xl">LOAD # {payload.tracking_id}</span>
               <button type="button" onClick={() => void copyId()} className="tk-btn-copy-id">
                 <Copy className="h-3.5 w-3.5" aria-hidden="true" /> {copied ? 'Copied!' : 'Copy ID'}
               </button>
@@ -376,9 +376,9 @@ function TrackingResult({ payload }: { payload: PublicTrackingPayload }) {
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-6 text-sm text-muted">
-            <span>Carrier: <strong className="text-white">{text(payload.carrier_name)}</strong></span>
-            <span>DOT #: <strong className="text-white">{text(payload.dot_number)}</strong></span>
-            <span>Truck #: <strong className="text-white">{text(payload.truck_number)}</strong></span>
+            <span>Carrier: <strong className="text-[var(--lg-ink)]">{text(payload.carrier_name)}</strong></span>
+            <span>DOT #: <strong className="text-[var(--lg-ink)]">{text(payload.dot_number)}</strong></span>
+            <span>Truck #: <strong className="text-[var(--lg-ink)]">{text(payload.truck_number)}</strong></span>
           </div>
         </div>
       </section>
@@ -388,10 +388,10 @@ function TrackingResult({ payload }: { payload: PublicTrackingPayload }) {
         <div className="tk-load-stepper-card">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
             <div className="flex items-center gap-2 font-['Space_Grotesk'] text-sm font-bold uppercase tracking-wide text-muted">
-              <span className="text-white">+</span> <span>Shipment Journey Milestones</span>
+              <span className="text-[var(--lg-ink)]">+</span> <span>Shipment Journey Milestones</span>
             </div>
             <div className="text-xs font-medium text-muted">
-              Status: <strong className="text-white">{meta.label}</strong> &bull; Telematics Active
+              Status: <strong className="text-[var(--lg-ink)]">{meta.label}</strong> &bull; Telematics Active
             </div>
           </div>
           <Milestones status={payload.status} carrier={payload.carrier_name} startDate={payload.start_date} />
@@ -404,7 +404,7 @@ function TrackingResult({ payload }: { payload: PublicTrackingPayload }) {
           <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-white/[0.03] blur-3xl" aria-hidden="true" />
           <div className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-white/[0.02] blur-3xl" aria-hidden="true" />
           <div className="mb-2 font-['Space_Grotesk'] text-xs font-bold uppercase tracking-widest text-muted md:text-sm">Total Outbound Rate (Round Trip)</div>
-          <div className="my-3 font-['Space_Grotesk'] text-5xl font-extrabold tracking-tight text-white md:text-7xl">{fmtUsd(daily)}</div>
+          <div className="my-3 font-['Space_Grotesk'] text-5xl font-extrabold tracking-tight text-[var(--lg-ink)] md:text-7xl">{fmtUsd(daily)}</div>
           <p className="mx-auto max-w-md text-sm text-muted">Guaranteed outbound rate for this dedicated lane &bull; Transparent payment settlements</p>
         </div>
       </section>
@@ -420,7 +420,7 @@ function TrackingResult({ payload }: { payload: PublicTrackingPayload }) {
             <div key={card.label} className="tk-glass-card p-6 text-center" style={{ transitionDelay: card.delay }}>
               <div className="mb-2 font-['Space_Grotesk'] text-[11px] font-bold uppercase tracking-widest text-muted">{card.trips}</div>
               <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">{card.label}</h4>
-              <div className="font-['Space_Grotesk'] text-3xl font-bold text-white">{card.value}</div>
+              <div className="font-['Space_Grotesk'] text-3xl font-bold text-[var(--lg-ink)]">{card.value}</div>
             </div>
           ))}
         </div>
@@ -431,9 +431,9 @@ function TrackingResult({ payload }: { payload: PublicTrackingPayload }) {
         <div className="grid gap-8 lg:grid-cols-2">
           <div className="tk-glass-card p-7">
             <div className="mb-2 flex items-center gap-2 font-['Space_Grotesk'] text-xs font-bold uppercase tracking-wider text-muted">
-              <span className="text-white">+</span><span>Load Overview</span>
+              <span className="text-[var(--lg-ink)]">+</span><span>Load Overview</span>
             </div>
-            <h3 className="mb-6 text-xl font-bold text-white">Operational Specifications</h3>
+            <h3 className="mb-6 text-xl font-bold text-[var(--lg-ink)]">Operational Specifications</h3>
 
             <div className="tk-data-row">
               <span className="tk-data-label"><Hash className="h-4 w-4 text-muted" aria-hidden="true" /> PRO Number</span>
@@ -463,9 +463,9 @@ function TrackingResult({ payload }: { payload: PublicTrackingPayload }) {
 
           <div className="tk-glass-card p-7" style={{ transitionDelay: '50ms' }}>
             <div className="mb-2 flex items-center gap-2 font-['Space_Grotesk'] text-xs font-bold uppercase tracking-wider text-muted">
-              <span className="text-white">+</span><span>Recurring Schedule</span>
+              <span className="text-[var(--lg-ink)]">+</span><span>Recurring Schedule</span>
             </div>
-            <h3 className="mb-6 text-xl font-bold text-white">Dispatch &amp; Delivery Windows</h3>
+            <h3 className="mb-6 text-xl font-bold text-[var(--lg-ink)]">Dispatch &amp; Delivery Windows</h3>
 
             <table className="tk-schedule-table" aria-label="Weekly dispatch and delivery windows">
               <tbody>
@@ -497,9 +497,9 @@ function TrackingResult({ payload }: { payload: PublicTrackingPayload }) {
         <div className="grid gap-8 lg:grid-cols-2">
           <div className="tk-glass-card p-7">
             <div className="mb-2 flex items-center gap-2 font-['Space_Grotesk'] text-xs font-bold uppercase tracking-wider text-muted">
-              <span className="text-white">+</span><span>Route Details</span>
+              <span className="text-[var(--lg-ink)]">+</span><span>Route Details</span>
             </div>
-            <h3 className="mb-6 text-xl font-bold text-white">Origin, Destination &amp; Cargo</h3>
+            <h3 className="mb-6 text-xl font-bold text-[var(--lg-ink)]">Origin, Destination &amp; Cargo</h3>
 
             <div className="mb-6 space-y-5">
               <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
@@ -542,13 +542,13 @@ function TrackingResult({ payload }: { payload: PublicTrackingPayload }) {
           <div className="tk-glass-card flex flex-col p-7" style={{ transitionDelay: '50ms' }}>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 font-['Space_Grotesk'] text-xs font-bold uppercase tracking-wider text-muted">
-                <span className="text-white">+</span><span>Live Telematics</span>
+                <span className="text-[var(--lg-ink)]">+</span><span>Live Telematics</span>
               </div>
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-muted">
-                <span className="tk-pulse-dot text-white" aria-hidden="true" /> OpenStreetMap Geocoded
+                <span className="tk-pulse-dot text-[var(--lg-ink)]" aria-hidden="true" /> OpenStreetMap Geocoded
               </span>
             </div>
-            <h3 className="mb-4 text-xl font-bold text-white">Route Map &amp; Waypoints</h3>
+            <h3 className="mb-4 text-xl font-bold text-[var(--lg-ink)]">Route Map &amp; Waypoints</h3>
             <div className="min-h-[380px] flex-1">
               <DeferredMap
                 pickup={storedPoint(payload, 'pickup')}
@@ -566,9 +566,9 @@ function TrackingResult({ payload }: { payload: PublicTrackingPayload }) {
           <div className="tk-glass-card flex flex-col justify-between p-7">
             <div>
               <div className="mb-2 flex items-center gap-2 font-['Space_Grotesk'] text-xs font-bold uppercase tracking-wider text-muted">
-                <span className="text-white">+</span><span>Capacity Commitment</span>
+                <span className="text-[var(--lg-ink)]">+</span><span>Capacity Commitment</span>
               </div>
-              <h3 className="mb-6 text-xl font-bold text-white">Slot Fee Breakdown &amp; Documentation</h3>
+              <h3 className="mb-6 text-xl font-bold text-[var(--lg-ink)]">Slot Fee Breakdown &amp; Documentation</h3>
 
               <div className="tk-data-row">
                 <span className="tk-data-label">Dedicated Reservation Fee</span>
@@ -598,17 +598,17 @@ function TrackingResult({ payload }: { payload: PublicTrackingPayload }) {
           <div className="tk-glass-card relative flex flex-col justify-between overflow-hidden p-8" style={{ transitionDelay: '50ms' }}>
             <div className="relative z-10">
               <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-muted">
-                <ShieldCheck className="h-4 w-4 text-white" aria-hidden="true" />
+                <ShieldCheck className="h-4 w-4 text-[var(--lg-ink)]" aria-hidden="true" />
                 <span>Verified Dispatch</span>
               </div>
-              <h3 className="mb-3 font-['Space_Grotesk'] text-2xl font-bold text-white">{cityState()} Operations &amp; Nationwide Corridors</h3>
+              <h3 className="mb-3 font-['Space_Grotesk'] text-2xl font-bold text-[var(--lg-ink)]">{cityState()} Operations &amp; Nationwide Corridors</h3>
               <p className="mb-6 text-sm leading-relaxed text-muted">
                 Every carrier onboarded with our team operates under strict FMCSA authority standards with 24/7 active telemetry, dedicated lane reservation guarantees, and rapid document reconciliation.
               </p>
               <ul className="space-y-2.5 text-xs text-muted">
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 flex-shrink-0 text-white" aria-hidden="true" />Guaranteed Round-Trip Backhaul Matching</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 flex-shrink-0 text-white" aria-hidden="true" />Automated Bill of Lading &amp; Rate Confirmation Vault</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 flex-shrink-0 text-white" aria-hidden="true" />Daily 24/7 Dispatch Desk &amp; Dedicated Lane Support</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 flex-shrink-0 text-[var(--lg-ink)]" aria-hidden="true" />Guaranteed Round-Trip Backhaul Matching</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 flex-shrink-0 text-[var(--lg-ink)]" aria-hidden="true" />Automated Bill of Lading &amp; Rate Confirmation Vault</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 flex-shrink-0 text-[var(--lg-ink)]" aria-hidden="true" />Daily 24/7 Dispatch Desk &amp; Dedicated Lane Support</li>
               </ul>
             </div>
 
@@ -859,7 +859,7 @@ function TrackPage() {
       <section className="max-w-6xl mx-auto px-6 py-12 mb-16">
         <div className="text-center max-w-2xl mx-auto mb-14 reveal">
           <div className="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-muted mb-3 font-display">
-            <span className="text-white">+</span><span>Seamless Telematics</span>
+            <span className="text-[var(--lg-ink)]">+</span><span>Seamless Telematics</span>
           </div>
           <h2 className="text-3xl md:text-4xl font-bold mb-4 font-display">
             How Live Tracking Works

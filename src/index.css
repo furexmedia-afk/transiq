@@ -1074,6 +1074,19 @@ textarea,
 .tk-stepper-track { background: rgba(16,16,16,0.08) !important; }
 .tk-stepper-step.tk-completed::after { background: var(--lg-red) !important; }
 .tk-pulse-dot { background: var(--lg-red) !important; }
+/* Result-card text that shipped white-on-dark originally: ink on the light cards */
+.tk-schedule-day-badge { color: var(--lg-ink) !important; background: var(--lg-surface-2) !important; border-color: var(--lg-line) !important; }
+.tk-schedule-time-val { color: var(--lg-ink) !important; }
+.tk-schedule-table tr { border-bottom-color: var(--lg-line-soft) !important; }
+.tk-journey-badge { color: var(--lg-body) !important; background: var(--lg-surface-2) !important; border-color: var(--lg-line) !important; }
+.tk-journey-badge strong { color: var(--lg-ink) !important; }
+.tk-journey-badges { border-top-color: var(--lg-line-soft) !important; }
+.tk-bol-status-row { border-top-color: var(--lg-line-soft) !important; }
+.tk-route-label { color: var(--lg-muted) !important; }
+.tk-route-value { color: var(--lg-ink) !important; }
+.tk-verified-meta { color: var(--lg-body) !important; }
+.tk-data-row { border-bottom-color: var(--lg-line-soft) !important; }
+.tk-section-label { color: var(--lg-muted) !important; }
 
 /* Staff portal: new palette only (red accents, softer cards). No layout change. */
 .ad-admin .ad-accent { background: var(--lg-red); }
