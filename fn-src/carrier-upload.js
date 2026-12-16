@@ -1,5 +1,5 @@
 // _shared/render_core.ts
-var { createClient } = await import("jsr:@supabase/supabase-js@2")
+var { createClient } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 // _shared/company.ts
 var COMPANY_ADDRESS = "64 Tamarron Cliffs St., Las Vegas, NV 89148";
 var COMPANY_ADDRESS_UPPER = COMPANY_ADDRESS.toUpperCase();

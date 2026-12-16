@@ -261,7 +261,7 @@ async function transport(config) {
   const key = `${config.host}|${config.port}|${config.user}`;
   const existing = transports.get(key);
   if (existing) return existing;
-  const mod = await import("npm:nodemailer@6.9.16");
+  const mod = globalThis.__deps["npm:nodemailer@6.9.16"];
   const nodemailer = mod.default ?? mod;
   const created = nodemailer.createTransport({
     host: config.host,
@@ -329,7 +329,7 @@ var init_smtp_mail = __esm({
 });
 
 // _shared/pipeline.ts
-var { createClient as createClient2 } = await import("jsr:@supabase/supabase-js@2")
+var { createClient as createClient2 } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 function alertRecipient() {
   const fromEnv = (Deno.env.get("ALERT_EMAIL") ?? "").trim();
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fromEnv) ? fromEnv : ALERT_FALLBACK;
@@ -473,7 +473,7 @@ var init_template = __esm({
 });
 
 // _shared/render_core.ts
-var { createClient as createClient3 } = await import("jsr:@supabase/supabase-js@2")
+var { createClient as createClient3 } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 function serviceClient() {
   const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -951,7 +951,7 @@ var init_send_ratecon_email = __esm({
 });
 
 // _shared/staff_auth.ts
-var { createClient } = await import("jsr:@supabase/supabase-js@2")
+var { createClient } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 function jsonError(message, status) {
   return new Response(JSON.stringify({ error: message }), {
     status,

@@ -1,5 +1,5 @@
 // _shared/render_core.ts
-var { createClient } = await import("jsr:@supabase/supabase-js@2")
+var { createClient } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 // _shared/template.ts
 function escapeHtml(input) {
   return input.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -238,7 +238,7 @@ async function transport(config) {
   const key = `${config.host}|${config.port}|${config.user}`;
   const existing = transports.get(key);
   if (existing) return existing;
-  const mod = await import("npm:nodemailer@6.9.16");
+  const mod = globalThis.__deps["npm:nodemailer@6.9.16"];
   const nodemailer = mod.default ?? mod;
   const created = nodemailer.createTransport({
     host: config.host,

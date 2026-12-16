@@ -1,5 +1,5 @@
 // _shared/render_core.ts
-var { createClient } = await import("jsr:@supabase/supabase-js@2")
+var { createClient } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 // _shared/template.ts
 function escapeHtml(input) {
   return input.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -116,7 +116,7 @@ function serviceClient() {
 }
 
 // _shared/staff_auth.ts
-var { createClient as createClient2 } = await import("jsr:@supabase/supabase-js@2")
+var { createClient as createClient2 } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 async function requireStaffRole(req, roles = ["owner", "dispatch"]) {
   const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
   if (!token) return jsonError("Missing Authorization header", 401);
@@ -150,7 +150,7 @@ function jsonError(message, status) {
 }
 
 // _shared/pipeline.ts
-var { createClient as createClient3 } = await import("jsr:@supabase/supabase-js@2")
+var { createClient as createClient3 } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 // _shared/mail_message.ts
 function htmlToText(html) {
   let text = String(html ?? "");
@@ -287,7 +287,7 @@ async function transport(config) {
   const key = `${config.host}|${config.port}|${config.user}`;
   const existing = transports.get(key);
   if (existing) return existing;
-  const mod = await import("npm:nodemailer@6.9.16");
+  const mod = globalThis.__deps["npm:nodemailer@6.9.16"];
   const nodemailer = mod.default ?? mod;
   const created = nodemailer.createTransport({
     host: config.host,
@@ -960,8 +960,8 @@ async function sendAgreementEmail(args) {
 }
 
 // _shared/ratecon_pdf.ts
-var { PDFDocument, rgb } = await import("npm:pdf-lib@1.17.1")
-var fontkit = (await import("npm:@pdf-lib/fontkit@1.1.1")).default
+var { PDFDocument, rgb } = globalThis.__deps["npm:pdf-lib@1.17.1"]
+var fontkit = (globalThis.__deps["npm:@pdf-lib/fontkit@1.1.1"]).default
 var PAGE_W = 612;
 var PAGE_H = 792;
 var MARGIN = 29;

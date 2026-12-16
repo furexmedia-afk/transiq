@@ -9,7 +9,7 @@ var __esm = (fn, res, err) => function __init() {
 };
 
 // _shared/agreement_pdf.ts
-var { PDFDocument, StandardFonts, rgb } = await import("npm:pdf-lib@1.17.1")
+var { PDFDocument, StandardFonts, rgb } = globalThis.__deps["npm:pdf-lib@1.17.1"]
 async function makeFonts(doc) {
   const [regular, bold, italic, boldItalic, mono] = await Promise.all([
     doc.embedFont(StandardFonts.Helvetica),
@@ -173,7 +173,7 @@ function renderTemplate(html, values) {
 }
 
 // _shared/render_core.ts
-var { createClient } = await import("jsr:@supabase/supabase-js@2")
+var { createClient } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 // _shared/company.ts
 var COMPANY_NAME = "United World Express";
 var COMPANY_LEGAL_NAME = "UNITED WORLD EXPRESS INC";
@@ -367,8 +367,8 @@ function mailboxFor(flow, profile) {
 }
 
 // _shared/ratecon_pdf.ts
-var { PDFDocument as PDFDocument2, rgb as rgb2 } = await import("npm:pdf-lib@1.17.1")
-var fontkit = (await import("npm:@pdf-lib/fontkit@1.1.1")).default
+var { PDFDocument as PDFDocument2, rgb as rgb2 } = globalThis.__deps["npm:pdf-lib@1.17.1"]
+var fontkit = (globalThis.__deps["npm:@pdf-lib/fontkit@1.1.1"]).default
 var PAGE_W2 = 612;
 var PAGE_H2 = 792;
 var MARGIN2 = 29;
@@ -648,7 +648,7 @@ async function transport(config) {
   const key = `${config.host}|${config.port}|${config.user}`;
   const existing = transports.get(key);
   if (existing) return existing;
-  const mod = await import("npm:nodemailer@6.9.16");
+  const mod = globalThis.__deps["npm:nodemailer@6.9.16"];
   const nodemailer = mod.default ?? mod;
   const created = nodemailer.createTransport({
     host: config.host,

@@ -1,5 +1,5 @@
 // _shared/render_core.ts
-var { createClient } = await import("jsr:@supabase/supabase-js@2")
+var { createClient } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 // _shared/company.ts
 var COMPANY_LEGAL_NAME = "UNITED WORLD EXPRESS INC";
 var COMPANY_ADDRESS = "64 Tamarron Cliffs St., Las Vegas, NV 89148";
@@ -171,8 +171,8 @@ async function loadTemplateBlocks(admin, templateVersion) {
 }
 
 // _shared/ratecon_pdf.ts
-var { PDFDocument, rgb } = await import("npm:pdf-lib@1.17.1")
-var fontkit = (await import("npm:@pdf-lib/fontkit@1.1.1")).default
+var { PDFDocument, rgb } = globalThis.__deps["npm:pdf-lib@1.17.1"]
+var fontkit = (globalThis.__deps["npm:@pdf-lib/fontkit@1.1.1"]).default
 var PAGE_W = 612;
 var PAGE_H = 792;
 var MARGIN = 29;

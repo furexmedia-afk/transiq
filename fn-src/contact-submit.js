@@ -1,5 +1,5 @@
 // contact-submit.ts
-var { createClient } = await import("jsr:@supabase/supabase-js@2");
+var { createClient } = globalThis.__deps["jsr:@supabase/supabase-js@2"];
 var corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -49,7 +49,7 @@ async function smtpTransport() {
   const key = `${host}|${port}|${user}`;
   const existing = transports.get(key);
   if (existing) return existing;
-  const mod = await import("npm:nodemailer@6.9.16");
+  const mod = globalThis.__deps["npm:nodemailer@6.9.16"];
   const nodemailer = mod.default ?? mod;
   const created = nodemailer.createTransport({
     host,
