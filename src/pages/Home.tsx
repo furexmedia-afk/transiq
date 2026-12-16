@@ -265,7 +265,7 @@ export default function HomePage() {
 
       {/* ── DELIVERY PERFORMANCE & TRUST (three panels) ───────────────────── */}
       <section className="tq-section">
-        <div className="mx-auto grid max-w-[1400px] items-stretch gap-6 px-5 md:px-10 lg:grid-cols-[minmax(240px,0.85fr)_1.55fr_1fr]">
+        <div className="mx-auto grid w-full max-w-[1560px] items-stretch gap-4 px-3 md:px-6 lg:grid-cols-[minmax(280px,0.85fr)_1.55fr_1fr]">
           {/* chart card */}
           <div className="tq-card flex flex-col rounded-[16px] p-7">
             <p className="text-[22px] font-bold leading-tight text-[var(--lg-ink)]">Weekly Delivery Performance</p>
