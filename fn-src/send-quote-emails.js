@@ -1,23 +1,30 @@
 // _shared/render_core.ts
-var { createClient } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 // _shared/template.ts
 function escapeHtml(input) {
   return input.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
 // _shared/company.ts
-var COMPANY_NAME = "United World Express";
-var COMPANY_LEGAL_NAME = "UNITED WORLD EXPRESS INC";
-var COMPANY_ADDRESS = "64 Tamarron Cliffs St., Las Vegas, NV 89148";
+var COMPANY_NAME = "KH Logistics LLC";
+var COMPANY_LEGAL_NAME = "KH LOGISTICS LLC";
+var COMPANY_ADDRESS = "PO Box 476, Willard, UT 84340";
 var COMPANY_ADDRESS_UPPER = COMPANY_ADDRESS.toUpperCase();
-var COMPANY_MC = "MC-627440";
-var COMPANY_USDOT = "2240914";
+var COMPANY_MC = "MC-660560";
+var COMPANY_USDOT = "2243251";
+var COMPANY_FILE_NAME = COMPANY_NAME.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
 var AUTHORITY_LINE = `${COMPANY_MC} \u2022 U.S. DOT No. ${COMPANY_USDOT}`;
-var COMPANY_PHONES = ["(702) 495-6260", "(702) 508-6178", "(702) 495-6204", "(702) 508-9784"];
+var COMPANY_PHONES = ["(801) 251-6254", "(801) 215-9702"];
 var COMPANY_PHONE_PRIMARY = COMPANY_PHONES[0];
 var AUTHORITY_PHONE_LINE = `${AUTHORITY_LINE} \u2022 ${COMPANY_PHONE_PRIMARY}`;
+var telHref = (phone) => {
+  const digits = String(phone ?? "").replace(/[^\d]/g, "");
+  if (digits.length === 11 && digits.startsWith("1")) return `tel:+${digits}`;
+  if (digits.length === 10) return `tel:+1${digits}`;
+  return `tel:${digits}`;
+};
 var COMPANY_PHONES_LINE = COMPANY_PHONES.join(" \xB7 ");
-var QUOTE_OWNER_EMAIL = "onboarding@unitedworldexpressinc.com";
+var QUOTE_OWNER_EMAIL = "onboarding@shipwithkhlogistics.com";
 function quoteOwnerEmail(profile) {
   const looksLikeEmail2 = (v) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
   const fromEnv = (Deno.env.get("QUOTE_OWNER_EMAIL") ?? "").trim();
@@ -160,9 +167,9 @@ function scrubSecrets(message, secrets) {
 
 // _shared/mail_routing.ts
 var FLOW_MAILBOX = {
-  billing: "billing@unitedworldexpressinc.com",
-  onboarding: "onboarding@unitedworldexpressinc.com",
-  support: "support@unitedworldexpressinc.com",
+  billing: "billing@shipwithkhlogistics.com",
+  onboarding: "onboarding@shipwithkhlogistics.com",
+  support: "support@shipwithkhlogistics.com",
   /**
    * notifications@ — the SENDER for owner copies (round 15). Owner mail used to
    * leave the same mailbox it was delivered to (onboarding@ → onboarding@),
@@ -171,7 +178,7 @@ var FLOW_MAILBOX = {
    * Reply-To = client. Needs SMTP_PASS_NOTIFICATIONS in Supabase once the
    * mailbox exists in hPanel.
    */
-  notifications: "notifications@unitedworldexpressinc.com"
+  notifications: "notifications@shipwithkhlogistics.com"
 };
 var MAIL_FROM_NAME = COMPANY_NAME;
 var read = (key) => (Deno.env.get(key) ?? "").trim();
@@ -433,23 +440,23 @@ async function runEmailJobsInParallel(requests) {
 // _shared/quote_email.ts
 function formatSubmittedAt(date) {
   const datePart = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Los_Angeles",
+    timeZone: "America/Denver",
     month: "long",
     day: "numeric",
     year: "numeric"
   }).format(date);
   const timePart = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Los_Angeles",
+    timeZone: "America/Denver",
     hour: "numeric",
     minute: "2-digit"
   }).format(date);
-  return `${datePart} at ${timePart} (Las Vegas)`;
+  return `${datePart} at ${timePart} (Willard)`;
 }
 var shell = (title, inner) => `
 <div style="margin:0;padding:24px 12px;background:#f4f4f5;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
   <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e6e6e8;border-radius:14px;overflow:hidden;">
     <div style="background:#b41211;padding:18px 24px;">
-      <p style="margin:0;color:#ffffff;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;">United World Express</p>
+      <p style="margin:0;color:#ffffff;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;">KH Logistics LLC</p>
       <h1 style="margin:6px 0 0;color:#ffffff;font-size:19px;line-height:1.3;font-weight:700;">${escapeHtml(title)}</h1>
     </div>
     <div style="padding:24px;color:#1e1e1e;font-size:14px;line-height:1.65;">${inner}</div>
@@ -482,10 +489,10 @@ function ownerEmail(q, submittedAt) {
   return { subject, html: shell(`New quote request \u2014 ${q.name}`, inner) };
 }
 function customerEmail(q, submittedAt) {
-  const subject = "We received your request \u2013 United World Express";
+  const subject = "We received your request \u2013 KH Logistics LLC";
   const inner = `
     <p style="margin:0 0 12px;">Hi ${escapeHtml(q.name.split(" ")[0] || q.name)},</p>
-    <p style="margin:0 0 16px;">Thanks for reaching out to United World Express. Your request is in \u2014 a specialist will get back to you <strong>within 24 hours</strong>.</p>
+    <p style="margin:0 0 16px;">Thanks for reaching out to KH Logistics LLC. Your request is in \u2014 a specialist will get back to you <strong>within 24 hours</strong>.</p>
     <p style="margin:0 0 6px;color:#6b6b6b;font-size:12px;text-transform:uppercase;letter-spacing:.08em;">What you sent us</p>
     <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border:1px solid #eeeef0;border-radius:10px;overflow:hidden;">
       ${row("Full name", q.name)}
@@ -495,7 +502,7 @@ function customerEmail(q, submittedAt) {
       ${row("Submitted", submittedAt)}
     </table>
     <div style="white-space:pre-wrap;background:#fafafa;border:1px solid #eeeef0;border-radius:10px;padding:14px;margin-top:14px;color:#1e1e1e;font-size:14px;line-height:1.6;">${escapeHtml(q.message)}</div>
-    <p style="margin:18px 0 0;">Need us sooner? Call <a href="tel:+17024956260" style="color:#b41211;font-weight:700;text-decoration:none;">${escapeHtml(COMPANY_PHONE_PRIMARY)}</a> \u2014 dispatchers answer during business hours.</p>
+    <p style="margin:18px 0 0;">Need us sooner? Call <a href="${telHref(COMPANY_PHONE_PRIMARY)}" style="color:#b41211;font-weight:700;text-decoration:none;">${escapeHtml(COMPANY_PHONE_PRIMARY)}</a> \u2014 dispatchers answer during business hours.</p>
     <p style="margin:12px 0 0;color:#6b6b6b;font-size:13px;">${escapeHtml(COMPANY_LEGAL_NAME)} \xB7 ${escapeHtml(COMPANY_ADDRESS)}</p>`;
   return { subject, html: shell("We received your request", inner) };
 }

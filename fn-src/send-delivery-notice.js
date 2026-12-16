@@ -1,19 +1,20 @@
 // _shared/render_core.ts
-var { createClient } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 // _shared/template.ts
 function escapeHtml(input) {
   return input.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
 // _shared/company.ts
-var COMPANY_NAME = "United World Express";
-var COMPANY_LEGAL_NAME = "UNITED WORLD EXPRESS INC";
-var COMPANY_ADDRESS = "64 Tamarron Cliffs St., Las Vegas, NV 89148";
+var COMPANY_NAME = "KH Logistics LLC";
+var COMPANY_LEGAL_NAME = "KH LOGISTICS LLC";
+var COMPANY_ADDRESS = "PO Box 476, Willard, UT 84340";
 var COMPANY_ADDRESS_UPPER = COMPANY_ADDRESS.toUpperCase();
-var COMPANY_MC = "MC-627440";
-var COMPANY_USDOT = "2240914";
+var COMPANY_MC = "MC-660560";
+var COMPANY_USDOT = "2243251";
+var COMPANY_FILE_NAME = COMPANY_NAME.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
 var AUTHORITY_LINE = `${COMPANY_MC} \u2022 U.S. DOT No. ${COMPANY_USDOT}`;
-var COMPANY_PHONES = ["(702) 495-6260", "(702) 508-6178", "(702) 495-6204", "(702) 508-9784"];
+var COMPANY_PHONES = ["(801) 251-6254", "(801) 215-9702"];
 var COMPANY_PHONE_PRIMARY = COMPANY_PHONES[0];
 var AUTHORITY_PHONE_LINE = `${AUTHORITY_LINE} \u2022 ${COMPANY_PHONE_PRIMARY}`;
 var COMPANY_PHONES_LINE = COMPANY_PHONES.join(" \xB7 ");
@@ -116,7 +117,7 @@ function serviceClient() {
 }
 
 // _shared/staff_auth.ts
-var { createClient as createClient2 } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient as createClient2  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 async function requireStaffRole(req, roles = ["owner", "dispatch"]) {
   const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
   if (!token) return jsonError("Missing Authorization header", 401);
@@ -151,9 +152,9 @@ function jsonError(message, status) {
 
 // _shared/mail_routing.ts
 var FLOW_MAILBOX = {
-  billing: "billing@unitedworldexpressinc.com",
-  onboarding: "onboarding@unitedworldexpressinc.com",
-  support: "support@unitedworldexpressinc.com",
+  billing: "billing@shipwithkhlogistics.com",
+  onboarding: "onboarding@shipwithkhlogistics.com",
+  support: "support@shipwithkhlogistics.com",
   /**
    * notifications@ — the SENDER for owner copies (round 15). Owner mail used to
    * leave the same mailbox it was delivered to (onboarding@ → onboarding@),
@@ -162,7 +163,7 @@ var FLOW_MAILBOX = {
    * Reply-To = client. Needs SMTP_PASS_NOTIFICATIONS in Supabase once the
    * mailbox exists in hPanel.
    */
-  notifications: "notifications@unitedworldexpressinc.com"
+  notifications: "notifications@shipwithkhlogistics.com"
 };
 var MAIL_FROM_NAME = COMPANY_NAME;
 var read = (key) => (Deno.env.get(key) ?? "").trim();
@@ -502,7 +503,7 @@ async function sendDeliveryEmail(args) {
   const company = await loadCompanyProfile(admin);
   const pro = s(load.pro_number) || null;
   const deliveredAt = load.updated_at ? new Date(String(load.updated_at)) : /* @__PURE__ */ new Date();
-  const deliveryZone = "America/Chicago";
+  const deliveryZone = "America/Denver";
   const deliveryZoneTag = new Intl.DateTimeFormat("en-US", { timeZone: deliveryZone, timeZoneName: "short" }).formatToParts(deliveredAt).find((part) => part.type === "timeZoneName")?.value ?? "CT";
   const deliveredAtFull = `${deliveredAt.toLocaleDateString("en-US", { month: "2-digit", day: "2-digit", year: "numeric", timeZone: deliveryZone })} ${deliveredAt.toLocaleTimeString("en-US", { hour12: false, timeZone: deliveryZone })} (${deliveryZoneTag})`;
   const loadName = s(load.tracking_id) || String(load.id);

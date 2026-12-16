@@ -1,12 +1,14 @@
 // _shared/render_core.ts
-var { createClient } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 // _shared/company.ts
-var COMPANY_ADDRESS = "64 Tamarron Cliffs St., Las Vegas, NV 89148";
+var COMPANY_NAME = "KH Logistics LLC";
+var COMPANY_ADDRESS = "PO Box 476, Willard, UT 84340";
 var COMPANY_ADDRESS_UPPER = COMPANY_ADDRESS.toUpperCase();
-var COMPANY_MC = "MC-627440";
-var COMPANY_USDOT = "2240914";
+var COMPANY_MC = "MC-660560";
+var COMPANY_USDOT = "2243251";
+var COMPANY_FILE_NAME = COMPANY_NAME.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
 var AUTHORITY_LINE = `${COMPANY_MC} \u2022 U.S. DOT No. ${COMPANY_USDOT}`;
-var COMPANY_PHONES = ["(702) 495-6260", "(702) 508-6178", "(702) 495-6204", "(702) 508-9784"];
+var COMPANY_PHONES = ["(801) 251-6254", "(801) 215-9702"];
 var COMPANY_PHONE_PRIMARY = COMPANY_PHONES[0];
 var AUTHORITY_PHONE_LINE = `${AUTHORITY_LINE} \u2022 ${COMPANY_PHONE_PRIMARY}`;
 var COMPANY_PHONES_LINE = COMPANY_PHONES.join(" \xB7 ");

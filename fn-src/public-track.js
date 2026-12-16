@@ -1,5 +1,5 @@
 // public-track/index.ts
-var { createClient } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 var corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -59,47 +59,79 @@ async function geocodeAndStore(admin, address) {
   await admin.from("geocode_cache").upsert({ q, lat: point.lat, lng: point.lng }, { onConflict: "q" });
 }
 async function geocode(address) {
-  const parts = address.split(",").map((p) => p.trim()).filter(Boolean);
-  const stateCode = (parts[parts.length - 1] ?? "").match(/\b([A-Z]{2})\b/)?.[1] ?? "";
-  const cityCandidates = parts.map((p) => p.replace(/\b\d{5}(-\d{4})?\b/g, "").replace(/\b[A-Z]{2}\b/g, "").trim()).filter((p) => /^[A-Za-z][A-Za-z .'-]{2,}$/.test(p)).reverse();
-  for (const city of cityCandidates.slice(0, 2)) {
+  const query = address.replace(/\s+/g, " ").trim();
+  if (query.length < 4) return null;
+  const parts = query.split(",").map((p) => p.trim()).filter(Boolean);
+  const stateCode = query.match(/\b([A-Z]{2})\b(?:\s+\d{5})?/)?.[1] ?? "";
+  const timed = async (url, ms, headers = {}) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), ms);
     try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 4e3);
-      const res = await fetch(
-        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=5&language=en&format=json&countryCode=US`,
-        { signal: controller.signal }
-      );
+      return await fetch(url, { headers, signal: controller.signal });
+    } finally {
       clearTimeout(timer);
-      if (res.ok) {
-        const body = await res.json();
-        const hits = (body.results ?? []).filter((h) => h.country_code === "US" && h.latitude != null && h.longitude != null);
-        const match = stateCode ? hits.find((h) => (h.admin1 ?? "").length > 0 && (h.admin1 ?? "") === stateName(stateCode)) ?? hits[0] : hits[0];
-        if (match?.latitude != null && match?.longitude != null) {
-          return { lat: match.latitude, lng: match.longitude };
-        }
+    }
+  };
+  const ok = (lat, lng) => Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? { lat, lng } : null;
+  try {
+    const res = await timed(
+      `https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=${encodeURIComponent(query)}&benchmark=Public_AR_Current&format=json`,
+      5e3
+    );
+    if (res.ok) {
+      const body = await res.json();
+      const c = body.result?.addressMatches?.[0]?.coordinates;
+      if (c?.x != null && c?.y != null) {
+        const hit = ok(c.y, c.x);
+        if (hit) return hit;
+      }
+    }
+  } catch {
+  }
+  for (const variant of query.length > 0 ? [query] : []) {
+    try {
+      const res = await timed(
+        `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(variant)}`,
+        6e3,
+        { "Accept-Language": "en", "User-Agent": "shipwithkhlogistics.com tracking" }
+      );
+      if (!res.ok) break;
+      const hits = await res.json();
+      const hit = hits[0];
+      if (hit?.lat && hit?.lon) {
+        const point = ok(Number(hit.lat), Number(hit.lon));
+        if (point) return point;
       }
     } catch {
     }
   }
-  const variants = [address];
-  if (parts.length >= 3) variants.push(parts.slice(1).join(", "));
-  for (const variant of variants) {
+  try {
+    const res = await timed(`https://photon.komoot.io/api/?limit=1&q=${encodeURIComponent(query)}`, 6e3);
+    if (res.ok) {
+      const body = await res.json();
+      const c = body.features?.[0]?.geometry?.coordinates;
+      if (c && c.length === 2) {
+        const point = ok(c[1], c[0]);
+        if (point) return point;
+      }
+    }
+  } catch {
+  }
+  const cityCandidates = parts.map((p) => p.replace(/\b\d{5}(-\d{4})?\b/g, "").replace(/\b[A-Z]{2}\b/g, "").trim()).filter((p) => /^[A-Za-z][A-Za-z .'-]{2,}$/.test(p) && !/^\d/.test(p)).reverse();
+  for (const city of cityCandidates.slice(0, 2)) {
     try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 6e3);
-      const res = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(variant)}`,
-        {
-          headers: { "Accept-Language": "en", "User-Agent": "unitedworldexpressinc.com tracking" },
-          signal: controller.signal
-        }
+      const res = await timed(
+        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=5&language=en&format=json&countryCode=US`,
+        4e3
       );
-      clearTimeout(timer);
       if (!res.ok) continue;
-      const hits = await res.json();
-      const hit = hits[0];
-      if (hit?.lat && hit?.lon) return { lat: Number(hit.lat), lng: Number(hit.lon) };
+      const body = await res.json();
+      const hits = (body.results ?? []).filter((h) => h.country_code === "US" && h.latitude != null && h.longitude != null);
+      const match = stateCode ? hits.find((h) => (h.admin1 ?? "") === stateName(stateCode)) ?? hits[0] : hits[0];
+      if (match?.latitude != null && match?.longitude != null) {
+        const point = ok(match.latitude, match.longitude);
+        if (point) return point;
+      }
     } catch {
     }
   }
@@ -183,12 +215,12 @@ globalThis.__fnHandler = (async (req) => {
       const body = await req.json();
       identifier = body?.identifier ?? body?.id ?? null;
     } catch {
-      return json({ error: 'Request body must be JSON: { "identifier": "UWE-\u2026" }' }, 400);
+      return json({ error: 'Request body must be JSON: { "identifier": "KH-\u2026" }' }, 400);
     }
   }
   const trimmed = typeof identifier === "string" ? identifier.trim() : "";
   if (!isValidIdentifier(trimmed)) {
-    return json({ error: "Enter a tracking ID (e.g. UWE-2026-0001) or a PRO number." }, 400);
+    return json({ error: "Enter a tracking ID (e.g. KH-2026-0001) or a PRO number." }, 400);
   }
   const { data, error } = await admin.rpc("public_track_lookup", {
     p_identifier: trimmed,
@@ -209,14 +241,9 @@ globalThis.__fnHandler = (async (req) => {
   if (!payload) {
     return json({ error: "We could not find that tracking ID or PRO number." }, 404);
   }
-  const { tracking, missing } = await withCoordinates(admin, payload);
-  if (missing.length > 0) {
-    const warm = async () => {
-      for (const address of missing) await geocodeAndStore(admin, address);
-    };
-    const edgeRuntime = globalThis.EdgeRuntime;
-    if (edgeRuntime?.waitUntil) edgeRuntime.waitUntil(warm());
-    else await warm();
-  }
-  return json({ tracking });
+  const first = await withCoordinates(admin, payload);
+  if (first.missing.length === 0) return json({ tracking: first.tracking });
+  await Promise.all(first.missing.map((address) => geocodeAndStore(admin, address)));
+  const resolved = await withCoordinates(admin, payload);
+  return json({ tracking: resolved.tracking });
 });

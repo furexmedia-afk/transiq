@@ -9,7 +9,7 @@ var __esm = (fn, res, err) => function __init() {
 };
 
 // _shared/agreement_pdf.ts
-var { PDFDocument, StandardFonts, rgb } = globalThis.__deps["npm:pdf-lib@1.17.1"]
+var {  PDFDocument, StandardFonts, rgb  } = globalThis.__deps["npm:pdf-lib@1.17.1"]
 async function makeFonts(doc) {
   const [regular, bold, italic, boldItalic, mono] = await Promise.all([
     doc.embedFont(StandardFonts.Helvetica),
@@ -173,16 +173,17 @@ function renderTemplate(html, values) {
 }
 
 // _shared/render_core.ts
-var { createClient } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 // _shared/company.ts
-var COMPANY_NAME = "United World Express";
-var COMPANY_LEGAL_NAME = "UNITED WORLD EXPRESS INC";
-var COMPANY_ADDRESS = "64 Tamarron Cliffs St., Las Vegas, NV 89148";
+var COMPANY_NAME = "KH Logistics LLC";
+var COMPANY_LEGAL_NAME = "KH LOGISTICS LLC";
+var COMPANY_ADDRESS = "PO Box 476, Willard, UT 84340";
 var COMPANY_ADDRESS_UPPER = COMPANY_ADDRESS.toUpperCase();
-var COMPANY_MC = "MC-627440";
-var COMPANY_USDOT = "2240914";
+var COMPANY_MC = "MC-660560";
+var COMPANY_USDOT = "2243251";
+var COMPANY_FILE_NAME = COMPANY_NAME.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
 var AUTHORITY_LINE = `${COMPANY_MC} \u2022 U.S. DOT No. ${COMPANY_USDOT}`;
-var COMPANY_PHONES = ["(702) 495-6260", "(702) 508-6178", "(702) 495-6204", "(702) 508-9784"];
+var COMPANY_PHONES = ["(801) 251-6254", "(801) 215-9702"];
 var COMPANY_PHONE_PRIMARY = COMPANY_PHONES[0];
 var AUTHORITY_PHONE_LINE = `${AUTHORITY_LINE} \u2022 ${COMPANY_PHONE_PRIMARY}`;
 var COMPANY_PHONES_LINE = COMPANY_PHONES.join(" \xB7 ");
@@ -338,9 +339,9 @@ async function withinRateLimit(ip) {
 
 // _shared/mail_routing.ts
 var FLOW_MAILBOX = {
-  billing: "billing@unitedworldexpressinc.com",
-  onboarding: "onboarding@unitedworldexpressinc.com",
-  support: "support@unitedworldexpressinc.com",
+  billing: "billing@shipwithkhlogistics.com",
+  onboarding: "onboarding@shipwithkhlogistics.com",
+  support: "support@shipwithkhlogistics.com",
   /**
    * notifications@ — the SENDER for owner copies (round 15). Owner mail used to
    * leave the same mailbox it was delivered to (onboarding@ → onboarding@),
@@ -349,7 +350,7 @@ var FLOW_MAILBOX = {
    * Reply-To = client. Needs SMTP_PASS_NOTIFICATIONS in Supabase once the
    * mailbox exists in hPanel.
    */
-  notifications: "notifications@unitedworldexpressinc.com"
+  notifications: "notifications@shipwithkhlogistics.com"
 };
 var MAIL_FROM_NAME = COMPANY_NAME;
 var read = (key) => (Deno.env.get(key) ?? "").trim();
@@ -367,8 +368,8 @@ function mailboxFor(flow, profile) {
 }
 
 // _shared/ratecon_pdf.ts
-var { PDFDocument as PDFDocument2, rgb as rgb2 } = globalThis.__deps["npm:pdf-lib@1.17.1"]
-var fontkit = (globalThis.__deps["npm:@pdf-lib/fontkit@1.1.1"]).default
+var {  PDFDocument as PDFDocument2, rgb as rgb2  } = globalThis.__deps["npm:pdf-lib@1.17.1"]
+var fontkit = globalThis.__deps["npm:@pdf-lib/fontkit@1.1.1"].default
 var PAGE_W2 = 612;
 var PAGE_H2 = 792;
 var MARGIN2 = 29;
@@ -392,7 +393,7 @@ function sanitizeText(input) {
   if (input == null) return "";
   return String(input).replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, "").replace(/\u00AD/g, "");
 }
-var RATECON_TIME_ZONE = "America/Chicago";
+var RATECON_TIME_ZONE = "America/Denver";
 var zoneLabel = (date) => new Intl.DateTimeFormat("en-US", { timeZone: RATECON_TIME_ZONE, timeZoneName: "short" }).formatToParts(date).find((p) => p.type === "timeZoneName")?.value ?? "CT";
 function confirmationParts(date) {
   const fmt = (opts) => new Intl.DateTimeFormat("en-US", { timeZone: RATECON_TIME_ZONE, hour12: false, ...opts });

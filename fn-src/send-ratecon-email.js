@@ -124,17 +124,18 @@ async function loadCompanyProfile(admin) {
     return FALLBACK_COMPANY;
   }
 }
-var COMPANY_NAME, COMPANY_LEGAL_NAME, COMPANY_ADDRESS, COMPANY_ADDRESS_UPPER, COMPANY_MC, COMPANY_USDOT, AUTHORITY_LINE, COMPANY_PHONES, COMPANY_PHONE_PRIMARY, AUTHORITY_PHONE_LINE, COMPANY_PHONES_LINE, LEGACY_IDENTITY_RE, FALLBACK_COMPANY, TTL_MIN, TTL_MAX, clampTtl, CHROME_COLUMNS, EMAIL_COLUMNS;
+var COMPANY_NAME, COMPANY_LEGAL_NAME, COMPANY_ADDRESS, COMPANY_ADDRESS_UPPER, COMPANY_MC, COMPANY_USDOT, COMPANY_FILE_NAME, AUTHORITY_LINE, COMPANY_PHONES, COMPANY_PHONE_PRIMARY, AUTHORITY_PHONE_LINE, COMPANY_PHONES_LINE, LEGACY_IDENTITY_RE, FALLBACK_COMPANY, TTL_MIN, TTL_MAX, clampTtl, CHROME_COLUMNS, EMAIL_COLUMNS;
 var init_company = __esm({
   "_shared/company.ts"() {
-    COMPANY_NAME = "United World Express";
-    COMPANY_LEGAL_NAME = "UNITED WORLD EXPRESS INC";
-    COMPANY_ADDRESS = "64 Tamarron Cliffs St., Las Vegas, NV 89148";
+    COMPANY_NAME = "KH Logistics LLC";
+    COMPANY_LEGAL_NAME = "KH LOGISTICS LLC";
+    COMPANY_ADDRESS = "PO Box 476, Willard, UT 84340";
     COMPANY_ADDRESS_UPPER = COMPANY_ADDRESS.toUpperCase();
-    COMPANY_MC = "MC-627440";
-    COMPANY_USDOT = "2240914";
+    COMPANY_MC = "MC-660560";
+    COMPANY_USDOT = "2243251";
+    COMPANY_FILE_NAME = COMPANY_NAME.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
     AUTHORITY_LINE = `${COMPANY_MC} \u2022 U.S. DOT No. ${COMPANY_USDOT}`;
-    COMPANY_PHONES = ["(702) 495-6260", "(702) 508-6178", "(702) 495-6204", "(702) 508-9784"];
+    COMPANY_PHONES = ["(801) 251-6254", "(801) 215-9702"];
     COMPANY_PHONE_PRIMARY = COMPANY_PHONES[0];
     AUTHORITY_PHONE_LINE = `${AUTHORITY_LINE} \u2022 ${COMPANY_PHONE_PRIMARY}`;
     COMPANY_PHONES_LINE = COMPANY_PHONES.join(" \xB7 ");
@@ -195,9 +196,9 @@ var init_mail_routing = __esm({
   "_shared/mail_routing.ts"() {
     init_company();
     FLOW_MAILBOX = {
-      billing: "billing@unitedworldexpressinc.com",
-      onboarding: "onboarding@unitedworldexpressinc.com",
-      support: "support@unitedworldexpressinc.com",
+      billing: "billing@shipwithkhlogistics.com",
+      onboarding: "onboarding@shipwithkhlogistics.com",
+      support: "support@shipwithkhlogistics.com",
       /**
        * notifications@ — the SENDER for owner copies (round 15). Owner mail used to
        * leave the same mailbox it was delivered to (onboarding@ → onboarding@),
@@ -206,7 +207,7 @@ var init_mail_routing = __esm({
        * Reply-To = client. Needs SMTP_PASS_NOTIFICATIONS in Supabase once the
        * mailbox exists in hPanel.
        */
-      notifications: "notifications@unitedworldexpressinc.com"
+      notifications: "notifications@shipwithkhlogistics.com"
     };
     MAIL_FROM_NAME = COMPANY_NAME;
     read = (key) => (Deno.env.get(key) ?? "").trim();
@@ -329,7 +330,7 @@ var init_smtp_mail = __esm({
 });
 
 // _shared/pipeline.ts
-var { createClient as createClient2 } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient as createClient2  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 function alertRecipient() {
   const fromEnv = (Deno.env.get("ALERT_EMAIL") ?? "").trim();
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fromEnv) ? fromEnv : ALERT_FALLBACK;
@@ -380,7 +381,7 @@ async function alertPipelineFailure(admin, args) {
     const result = await sendSmtpMail(
       {
         to: [to],
-        subject: `\u26A0\uFE0F ${company?.legalName ?? "United World Express"} pipeline failure \u2014 ${args.stage}`,
+        subject: `\u26A0\uFE0F ${company?.legalName ?? "KH Logistics LLC"} pipeline failure \u2014 ${args.stage}`,
         html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:22px;color:#111">
   <p style="margin:0 0 12px"><strong>A background step failed and ran out of retries.</strong></p>
   <table cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:13px">${rows}</table>
@@ -459,7 +460,7 @@ var init_pipeline = __esm({
     init_smtp_mail();
     init_company();
     EMAIL_TYPES = ["ratecon_email", "signed_copy_email", "quote_email", "agreement_email", "delivery_email", "pipeline_alert"];
-    ALERT_FALLBACK = "onboarding@unitedworldexpressinc.com";
+    ALERT_FALLBACK = "onboarding@shipwithkhlogistics.com";
   }
 });
 
@@ -473,7 +474,7 @@ var init_template = __esm({
 });
 
 // _shared/render_core.ts
-var { createClient as createClient3 } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient as createClient3  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 function serviceClient() {
   const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -800,7 +801,7 @@ async function sendRateconEmail(args) {
   let token = s2(row.sign_token);
   let expiresAt = row.token_expires_at ? new Date(String(row.token_expires_at)) : null;
   const tokenReusable = token !== "" && expiresAt !== null && !Number.isNaN(expiresAt.getTime()) && expiresAt.getTime() > now && Number(row.sign_token_revision ?? -1) === revision;
-  const siteUrl = (Deno.env.get("PUBLIC_SITE_URL") ?? "https://unitedworldexpressinc.com").replace(/\/+$/, "");
+  const siteUrl = (Deno.env.get("PUBLIC_SITE_URL") ?? "https://shipwithkhlogistics.com").replace(/\/+$/, "");
   if (!tokenReusable) {
     token = randomHex(32);
     expiresAt = new Date(now + ttlDays * 864e5);
@@ -865,7 +866,7 @@ async function sendRateconEmail(args) {
     bypassIdempotency = Array.isArray(prior) && prior.length > 0;
   }
   const pdfPath = String(row.pdf_path ?? "");
-  const attachmentFallback = `UWE-RateConfirmation-${pro || "document"}.pdf`;
+  const attachmentFallback = `KH-RateConfirmation-${pro || "document"}.pdf`;
   const meta = {
     pro_number: pro,
     recipient,
@@ -951,7 +952,7 @@ var init_send_ratecon_email = __esm({
 });
 
 // _shared/staff_auth.ts
-var { createClient } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 function jsonError(message, status) {
   return new Response(JSON.stringify({ error: message }), {
     status,

@@ -1,12 +1,14 @@
 // _shared/render_core.ts
-var { createClient } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 // _shared/company.ts
-var COMPANY_ADDRESS = "64 Tamarron Cliffs St., Las Vegas, NV 89148";
+var COMPANY_NAME = "KH Logistics LLC";
+var COMPANY_ADDRESS = "PO Box 476, Willard, UT 84340";
 var COMPANY_ADDRESS_UPPER = COMPANY_ADDRESS.toUpperCase();
-var COMPANY_MC = "MC-627440";
-var COMPANY_USDOT = "2240914";
+var COMPANY_MC = "MC-660560";
+var COMPANY_USDOT = "2243251";
+var COMPANY_FILE_NAME = COMPANY_NAME.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
 var AUTHORITY_LINE = `${COMPANY_MC} \u2022 U.S. DOT No. ${COMPANY_USDOT}`;
-var COMPANY_PHONES = ["(702) 495-6260", "(702) 508-6178", "(702) 495-6204", "(702) 508-9784"];
+var COMPANY_PHONES = ["(801) 251-6254", "(801) 215-9702"];
 var COMPANY_PHONE_PRIMARY = COMPANY_PHONES[0];
 var AUTHORITY_PHONE_LINE = `${AUTHORITY_LINE} \u2022 ${COMPANY_PHONE_PRIMARY}`;
 var COMPANY_PHONES_LINE = COMPANY_PHONES.join(" \xB7 ");
@@ -108,8 +110,27 @@ globalThis.__fnHandler = (async (req) => {
     } catch {
       return json({ ok: false, error: "Invalid request." }, 400);
     }
-    if (String(payload.company_website ?? "").trim().length > 0) {
-      return json({ ok: true, ms: Date.now() - receivedAt.getTime() });
+    const honeypotHit = String(payload.company_website ?? "").trim().length > 0;
+    if (honeypotHit) {
+      try {
+        const auditAdmin = serviceClient();
+        await auditAdmin.from("audit_events").insert({
+          entity_type: "quote_request",
+          entity_id: `quote:${Date.now()}`,
+          action: "honeypot_flagged",
+          details: {
+            name: String(payload.name ?? "").slice(0, 160),
+            email: String(payload.email ?? "").slice(0, 254),
+            phone: String(payload.phone ?? "").slice(0, 40),
+            service: String(payload.service ?? "").slice(0, 120),
+            message: String(payload.message ?? "").slice(0, 1e3),
+            ip: clientIp(req),
+            at: (/* @__PURE__ */ new Date()).toISOString()
+          }
+        });
+      } catch (err) {
+        console.error("submit-quote honeypot audit failed", String(err));
+      }
     }
     const name = clean(payload.name, MAX.name);
     const email = clean(payload.email, MAX.email).toLowerCase();
@@ -118,7 +139,7 @@ globalThis.__fnHandler = (async (req) => {
     const serviceRaw = clean(payload.service ?? payload.subject, MAX.service);
     const service = SERVICES.includes(serviceRaw) ? serviceRaw : "Other Support";
     const message = String(payload.message ?? "").replace(/\r\n/g, "\n").trim().slice(0, MAX.message);
-    const source = clean(payload.site, 200) || "https://unitedworldexpressinc.com";
+    const source = clean(payload.site, 200) || "https://shipwithkhlogistics.com";
     if (name.length < 2) return json({ ok: false, error: "Please enter your full name." }, 400);
     if (!EMAIL_RE.test(email)) return json({ ok: false, error: "Please enter a valid email address, e.g. john@company.com." }, 400);
     if (phone.length < 10 || phone.length > 15) return json({ ok: false, error: "Please enter a phone number with area code \u2014 10 digits." }, 400);

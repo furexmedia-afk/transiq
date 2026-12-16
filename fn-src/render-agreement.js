@@ -20,7 +20,7 @@ __export(agreement_pdf_exports, {
   buildUnsignedAgreementPdf: () => buildUnsignedAgreementPdf,
   stampAndCertify: () => stampAndCertify
 });
-var { PDFDocument, StandardFonts, rgb } = globalThis.__deps["npm:pdf-lib@1.17.1"]
+var {  PDFDocument, StandardFonts, rgb  } = globalThis.__deps["npm:pdf-lib@1.17.1"]
 function parseInline(html) {
   const segments = [];
   const re = /<(strong|b|em|i|br)\b[^>]*>|<\/(strong|b|em|i)>/gi;
@@ -453,7 +453,7 @@ var init_agreement_pdf = __esm({
 });
 
 // _shared/staff_auth.ts
-var { createClient } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 async function requireStaffRole(req, roles = ["owner", "dispatch"]) {
   const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
   if (!token) return jsonError("Missing Authorization header", 401);
@@ -487,7 +487,7 @@ function jsonError(message, status) {
 }
 
 // _shared/render_core.ts
-var { createClient as createClient2 } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient as createClient2  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 // _shared/template.ts
 function escapeHtml(input) {
   return input.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -501,13 +501,15 @@ function renderTemplate(html, values) {
 }
 
 // _shared/company.ts
-var COMPANY_LEGAL_NAME = "UNITED WORLD EXPRESS INC";
-var COMPANY_ADDRESS = "64 Tamarron Cliffs St., Las Vegas, NV 89148";
+var COMPANY_NAME = "KH Logistics LLC";
+var COMPANY_LEGAL_NAME = "KH LOGISTICS LLC";
+var COMPANY_ADDRESS = "PO Box 476, Willard, UT 84340";
 var COMPANY_ADDRESS_UPPER = COMPANY_ADDRESS.toUpperCase();
-var COMPANY_MC = "MC-627440";
-var COMPANY_USDOT = "2240914";
+var COMPANY_MC = "MC-660560";
+var COMPANY_USDOT = "2243251";
+var COMPANY_FILE_NAME = COMPANY_NAME.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
 var AUTHORITY_LINE = `${COMPANY_MC} \u2022 U.S. DOT No. ${COMPANY_USDOT}`;
-var COMPANY_PHONES = ["(702) 495-6260", "(702) 508-6178", "(702) 495-6204", "(702) 508-9784"];
+var COMPANY_PHONES = ["(801) 251-6254", "(801) 215-9702"];
 var COMPANY_PHONE_PRIMARY = COMPANY_PHONES[0];
 var AUTHORITY_PHONE_LINE = `${AUTHORITY_LINE} \u2022 ${COMPANY_PHONE_PRIMARY}`;
 var COMPANY_PHONES_LINE = COMPANY_PHONES.join(" \xB7 ");
