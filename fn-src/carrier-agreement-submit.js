@@ -1,5 +1,5 @@
 // carrier-agreement-submit/index.ts
-var {  rgb as rgb2  } = globalThis.__deps["npm:pdf-lib@1.17.1"]
+var {  rgb: rgb2  } = globalThis.__deps["npm:pdf-lib@1.17.1"]
 // _shared/render_core.ts
 var {  createClient  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 // _shared/template.ts

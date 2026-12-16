@@ -117,7 +117,7 @@ function serviceClient() {
 }
 
 // _shared/staff_auth.ts
-var {  createClient as createClient2  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient: createClient2  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 async function requireStaffRole(req, roles = ["owner", "dispatch"]) {
   const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
   if (!token) return jsonError("Missing Authorization header", 401);
@@ -151,7 +151,7 @@ function jsonError(message, status) {
 }
 
 // _shared/pipeline.ts
-var {  createClient as createClient3  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient: createClient3  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 // _shared/mail_message.ts
 function htmlToText(html) {
   let text = String(html ?? "");

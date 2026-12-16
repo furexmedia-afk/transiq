@@ -330,7 +330,7 @@ var init_smtp_mail = __esm({
 });
 
 // _shared/pipeline.ts
-var {  createClient as createClient2  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient: createClient2  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 function alertRecipient() {
   const fromEnv = (Deno.env.get("ALERT_EMAIL") ?? "").trim();
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fromEnv) ? fromEnv : ALERT_FALLBACK;
@@ -474,7 +474,7 @@ var init_template = __esm({
 });
 
 // _shared/render_core.ts
-var {  createClient as createClient3  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient: createClient3  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 function serviceClient() {
   const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";

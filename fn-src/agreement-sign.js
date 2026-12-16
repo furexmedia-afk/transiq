@@ -368,7 +368,7 @@ function mailboxFor(flow, profile) {
 }
 
 // _shared/ratecon_pdf.ts
-var {  PDFDocument as PDFDocument2, rgb as rgb2  } = globalThis.__deps["npm:pdf-lib@1.17.1"]
+var {  PDFDocument: PDFDocument2, rgb: rgb2  } = globalThis.__deps["npm:pdf-lib@1.17.1"]
 var fontkit = globalThis.__deps["npm:@pdf-lib/fontkit@1.1.1"].default
 var PAGE_W2 = 612;
 var PAGE_H2 = 792;

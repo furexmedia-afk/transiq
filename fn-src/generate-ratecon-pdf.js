@@ -1123,7 +1123,7 @@ function jsonError(message, status) {
 }
 
 // _shared/render_core.ts
-var {  createClient as createClient2  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient: createClient2  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 init_company();
 function serviceClient() {
   const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
@@ -1160,7 +1160,7 @@ var laneTitleFor = (snapshot) => {
 };
 
 // _shared/pipeline.ts
-var {  createClient as createClient3  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient: createClient3  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 // _shared/mail_message.ts
 function htmlToText(html) {
   let text = String(html ?? "");

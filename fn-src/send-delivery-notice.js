@@ -117,7 +117,7 @@ function serviceClient() {
 }
 
 // _shared/staff_auth.ts
-var {  createClient as createClient2  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient: createClient2  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 async function requireStaffRole(req, roles = ["owner", "dispatch"]) {
   const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
   if (!token) return jsonError("Missing Authorization header", 401);

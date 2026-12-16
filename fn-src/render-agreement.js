@@ -487,7 +487,7 @@ function jsonError(message, status) {
 }
 
 // _shared/render_core.ts
-var {  createClient as createClient2  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient: createClient2  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 // _shared/template.ts
 function escapeHtml(input) {
   return input.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");

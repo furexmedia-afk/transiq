@@ -1230,7 +1230,7 @@ function clientIp(req) {
 }
 
 // _shared/pipeline.ts
-var {  createClient as createClient2  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
+var {  createClient: createClient2  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 // _shared/mail_message.ts
 function htmlToText(html) {
   let text = String(html ?? "");
