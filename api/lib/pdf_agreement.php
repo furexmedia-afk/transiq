@@ -16,6 +16,20 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/pdf.php';
 
+/** Resolve certificate images in the deployed layout (web root /images/)
+ *  and the development layout (public/images/). */
+function cert_asset_bytes(string $name): string
+{
+    foreach ([
+        dirname(__DIR__, 2) . '/images/' . $name,        // public_html/images (deployed)
+        dirname(__DIR__, 2) . '/public/images/' . $name, // dev checkout
+        dirname(__DIR__, 3) . '/public/images/' . $name,
+    ] as $path) {
+        if (is_file($path)) return (string) file_get_contents($path);
+    }
+    return '';
+}
+
 function agreement_certificate_page(PdfWriter $p, array $company): void
 {
     $ink = '0.13 0.13 0.13';
@@ -24,8 +38,9 @@ function agreement_certificate_page(PdfWriter $p, array $company): void
     $p->rect(24, 32, 564, 728, '0.965 0.96 0.95', '0.82 0.82 0.80');
     // header row
     $p->rect(44, 686, 56, 56, '1 1 1', '0.85 0.85 0.85');
-    if (is_file(__DIR__ . '/../../public/images/dot-seal.png')) {
-        $p->image(50, 692, 44, file_get_contents(__DIR__ . '/../../public/images/dot-seal.png'));
+    $seal = cert_asset_bytes('dot-seal.png');
+    if ($seal !== '') {
+        $p->image(50, 692, 44, $seal);
     }
     $p->text(112, 722, 'U.S. Department of Transportation', 13, true, $ink);
     $p->text(112, 704, 'FEDERAL MOTOR CARRIER SAFETY ADMINISTRATION', 9, false, $muted);
@@ -51,8 +66,9 @@ function agreement_certificate_page(PdfWriter $p, array $company): void
     $p->line(44, 468, 568, 468, 0.7, '0.82 0.82 0.80');
 
     // signature row
-    if (is_file(__DIR__ . '/../../public/images/chief-signature.png')) {
-        $p->image(52, 388, 110, file_get_contents(__DIR__ . '/../../public/images/chief-signature.png'));
+    $sig = cert_asset_bytes('chief-signature.png');
+    if ($sig !== '') {
+        $p->image(52, 388, 110, $sig);
     }
     $p->text(44, 366, 'Jeffrey L. Secrist, Chief', 10, true, $ink);
     $p->text(44, 350, 'Information Technology Operations Division', 8, false, $muted);

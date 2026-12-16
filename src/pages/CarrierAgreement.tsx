@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
+import { CHIEF_SIGNATURE_DATA_URI, DOT_SEAL_DATA_URI } from '@/tq/certAssets'
 import { ConsentNote } from '@/components/site/ConsentNote'
 import { trackEvent } from '@/lib/analytics'
 import {
@@ -711,7 +712,6 @@ export default function CarrierAgreement({
     void mirrorToCarrier().then(handOffToPhp)
   }
 
-  const asset = (name: string) => `${import.meta.env.BASE_URL}php-assets/${name}`
 
   if (submitted) {
     return (
@@ -1201,7 +1201,7 @@ export default function CarrierAgreement({
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5 sm:mb-6 sm:pb-6">
                   <div className="flex items-center gap-3 sm:gap-4">
                     <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/5 p-2 sm:h-14 sm:w-14">
-                      <img src={asset('images/dot-seal.png')} alt="US DOT Official Seal" className="max-h-full object-contain" width={61} height={70} />
+                      <img src={DOT_SEAL_DATA_URI} alt="US DOT Official Seal" className="max-h-full object-contain" width={61} height={70} />
                     </div>
                     <div>
                       <h3 className="text-sm font-bold tracking-wide text-white sm:text-base">U.S. Department of Transportation</h3>
@@ -1227,7 +1227,7 @@ export default function CarrierAgreement({
                 <div className="flex flex-wrap items-end justify-between gap-4 border-t border-white/10 pt-4">
                   <div>
                     <div className="mb-2 inline-block rounded-lg bg-white/90 p-1.5">
-                      <img src={asset('images/chief-signature.png')} alt="Jeffrey L. Secrist Official Signature" className="max-h-10 object-contain" width={151} height={55} />
+                      <img src={CHIEF_SIGNATURE_DATA_URI} alt="Jeffrey L. Secrist Official Signature" className="max-h-10 object-contain" width={151} height={55} />
                     </div>
                     <div className="text-xs font-bold text-white">Jeffrey L. Secrist, Chief</div>
                     <div className="text-[11px] text-muted">Information Technology Operations Division</div>
