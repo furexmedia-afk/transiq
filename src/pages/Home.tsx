@@ -93,8 +93,8 @@ const POSTS = [
   { img: 'images/tq/blog-2.jpg', date: 'Sep 7, 2026', cat: 'Tracking, Technology', title: 'Importance of real-time tracking in logistics' },
 ]
 
-const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-const BARS = [30, 45, 58, 70, 84, 96]
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+const BARS = [26, 38, 50, 62, 74, 86, 96]
 
 /* ── helpers ──────────────────────────────────────────────────────────────── */
 
@@ -263,20 +263,27 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── DELIVERY PERFORMANCE & TRUST (three panels) ───────────────────── */}
+      {/* ── DELIVERY PERFORMANCE & TRUST (reference: compact 3-panel) ───── */}
       <section className="tq-section">
-        <div className="mx-auto grid w-full max-w-[1560px] items-stretch gap-4 px-3 md:px-6 lg:grid-cols-[minmax(280px,0.85fr)_1.55fr_1fr]">
-          {/* chart card */}
-          <div className="tq-card flex flex-col rounded-[16px] p-7">
-            <p className="text-[22px] font-bold leading-tight text-[var(--lg-ink)]">Weekly Delivery Performance</p>
-            <p className="mt-2 flex items-center gap-1.5 text-[13px] text-[var(--lg-body)]">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <div
+          className="mx-auto grid w-full max-w-[1560px] items-stretch gap-[5px] px-3 md:px-6"
+          style={{ gridTemplateColumns: '148fr 285fr 148fr' }}
+        >
+          {/* LEFT — weekly delivery performance (~148) */}
+          <div className="flex flex-col rounded-[4px] border border-ink/10 bg-white p-5">
+            <h3 className="text-[21px] font-medium leading-[1.15] text-[var(--lg-ink)]">
+              Weekly Delivery
+              <br />
+              Performance
+            </h3>
+            <p className="mt-2 flex items-center gap-1.5 text-[12px] text-[var(--lg-body)]">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 10L6 6L8.5 8.5L12 4.5" stroke="#3ea34a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="M8.5 4.5H12V8" stroke="#3ea34a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
               +4.2% from last week
             </p>
-            <div className="tq-chart mt-6">
+            <div className="tq-chart tq-chart--grid mt-4">
               {DAYS.map((d, i) => (
                 <div key={d} className="tq-chart__col">
                   <div className="tq-chart__bar" style={{ height: `${BARS[i]}%` }} />
@@ -284,44 +291,44 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-            <p className="mt-6 text-center text-[13px] text-[var(--lg-body)]">On-Time Rate: 98.7%</p>
+            <p className="mt-3 text-center text-[12px] text-[var(--lg-body)]">On-Time Rate: 98.7%</p>
           </div>
 
-          {/* trust + company copy card */}
-          <div className="tq-card flex flex-col rounded-[16px] p-9">
-            <div className="flex items-center gap-4">
-              <div className="flex -space-x-3">
-                <img src={asset('images/avatar-1.webp')} alt="" className="h-12 w-12 rounded-full border-2 border-white object-cover" />
-                <img src={asset('images/avatar-4.webp')} alt="" className="h-12 w-12 rounded-full border-2 border-white object-cover" />
+          {/* MIDDLE — trust + copy (~285) */}
+          <div className="flex flex-col rounded-[4px] border border-ink/10 bg-white px-10 py-7">
+            <div className="flex items-center gap-3">
+              <div className="flex -space-x-2.5">
+                <img src={asset('images/tq/avatar-a.png')} alt="" className="h-8 w-8 rounded-full border-2 border-white object-cover" />
+                <img src={asset('images/tq/avatar-b.png')} alt="" className="h-8 w-8 rounded-full border-2 border-white object-cover" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[var(--lg-ink)]">Trusted by 1k+ clients (4.8/5)</p>
-                <p className="mt-1 flex items-center gap-1.5 text-[13px] font-semibold text-[var(--lg-ink)]">
+                <p className="text-[13px] text-[var(--lg-ink)]">Trusted by 1k+ clients (4.8/5)</p>
+                <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--lg-ink)]">
                   <span className="text-[var(--lg-red)]" aria-hidden="true">★</span>
                   RATED 4.9 OUT OF 5.0
                 </p>
               </div>
             </div>
-            <div className="mt-20">
-              <p className="max-w-[640px] text-[clamp(1.25rem,1.6vw,1.5rem)] leading-[1.45] text-[var(--lg-ink)]">
+            {/* generous blank space, then the copy in the lower half */}
+            <div className="mt-auto pt-10">
+              <p className="text-[clamp(15px,1.85vw,28px)] leading-[1.32] text-[var(--lg-ink)]">
                 We provide reliable and efficient transportation solutions designed to support modern business
                 operations with speed, safety, and consistency.
               </p>
-              <p className="mt-7 max-w-[600px] text-[15px] leading-relaxed text-[var(--lg-body)]">
+              <p className="mt-4 text-[clamp(12px,1vw,16px)] leading-[1.45] text-[var(--lg-body)]">
                 From local deliveries to nationwide logistics, we ensure every shipment is handled with care and
                 delivered on time.
               </p>
             </div>
-            <div className="mt-8 flex items-center gap-6 opacity-80">
-              {['partner-1', 'partner-2', 'partner-3'].map((p) => (
-                <img key={p} src={asset(`images/tq/${p}.svg`)} alt="" className="h-7 w-auto" />
-              ))}
-            </div>
           </div>
 
-          {/* tall photo panel */}
-          <div className="relative overflow-hidden rounded-[16px]">
-            <img src={asset('images/about.webp')} alt="Delivery professional with a package" className="h-full min-h-[420px] w-full object-cover" />
+          {/* RIGHT — photo panel with partner logos (~148) */}
+          <div className="relative overflow-hidden rounded-[4px]">
+            <img src={asset('images/about.webp')} alt="Delivery professional with a package" className="h-full min-h-[360px] w-full object-cover" />
+            <div className="absolute bottom-3 left-4 flex items-center gap-4">
+              <img src={asset('images/tq/partner-1.svg')} alt="" className="h-4 w-auto" style={{ filter: 'brightness(0) invert(1)' }} />
+              <img src={asset('images/tq/partner-2.svg')} alt="" className="h-4 w-auto" style={{ filter: 'brightness(0) invert(1)' }} />
+            </div>
           </div>
         </div>
       </section>
