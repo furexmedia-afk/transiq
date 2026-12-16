@@ -190,7 +190,7 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-[1400px] gap-12 px-5 pb-24 md:px-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="flex flex-col">
             <div>
-              <p className="max-w-sm text-[18px] font-bold leading-snug text-[var(--lg-ink)]">
+              <p className="max-w-[280px] text-[20px] font-bold leading-[1.35] text-[var(--lg-ink)]">
                 Smart transportation for modern business operations
               </p>
               <Link to="/contact" className="tq-btn mt-6">
@@ -264,8 +264,14 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-[1400px] items-stretch gap-6 px-5 md:px-10 lg:grid-cols-[minmax(240px,0.85fr)_1.55fr_1fr]">
           {/* chart card */}
           <div className="tq-card rounded-[16px] p-7">
-            <p className="text-[17px] font-semibold text-[var(--lg-ink)]">Weekly Delivery Performance</p>
-            <p className="mt-1 text-[13px] text-[var(--lg-body)]">1,500+ loads managed annually</p>
+            <p className="text-[22px] font-bold leading-tight text-[var(--lg-ink)]">Weekly Delivery Performance</p>
+            <p className="mt-2 flex items-center gap-1.5 text-[13px] text-[var(--lg-body)]">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M2 10L6 6L8.5 8.5L12 4.5" stroke="#3ea34a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M8.5 4.5H12V8" stroke="#3ea34a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              1,500+ loads managed annually
+            </p>
             <div className="tq-chart mt-6">
               {DAYS.map((d, i) => (
                 <div key={d} className="tq-chart__col">
@@ -292,11 +298,11 @@ export default function HomePage() {
                 </p>
               </div>
             </div>
-            <p className="mt-10 text-[19px] leading-relaxed text-[var(--lg-ink)]">
+            <p className="mt-10 max-w-[640px] text-[clamp(1.25rem,1.6vw,1.5rem)] leading-[1.45] text-[var(--lg-ink)]">
               We are a trusted trucking and carrier support company dedicated to helping carriers and logistics
               operators grow with confidence.
             </p>
-            <p className="mt-5 text-[15px] leading-relaxed text-[var(--lg-body)]">
+            <p className="mt-6 max-w-[600px] text-[15px] leading-relaxed text-[var(--lg-body)]">
               Whether you’re an independent owner-operator or managing an expanding fleet, our dispatch and compliance
               team is dedicated to keeping your trucks moving and your payments on schedule.
             </p>
