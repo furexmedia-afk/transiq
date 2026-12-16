@@ -55,6 +55,7 @@ export default function Dashboard() {
   })
   const [rateConCount, setRateConCount] = useState<number | null>(null)
   const [agreementCounts, setAgreementCounts] = useState<{ total: number; v2: number } | null>(null)
+  const [dispatchCounts, setDispatchCounts] = useState<{ total: number; signed: number } | null>(null)
   const [quoteCounts, setQuoteCounts] = useState<{ total: number; fresh: number } | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -118,6 +119,23 @@ export default function Dashboard() {
       ])
       if (cancelled) return
       setQuoteCounts({ total: all.count ?? 0, fresh: fresh.count ?? 0 })
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  // Dispatch service agreements (staff-created, client signs online)
+  useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) return
+    let cancelled = false
+    void (async () => {
+      const [all, signed] = await Promise.all([
+        supabase.from('dispatch_agreements').select('id', { count: 'exact', head: true }),
+        supabase.from('dispatch_agreements').select('id', { count: 'exact', head: true }).eq('status', 'signed'),
+      ])
+      if (cancelled) return
+      setDispatchCounts({ total: all.count ?? 0, signed: signed.count ?? 0 })
     })()
     return () => {
       cancelled = true
@@ -196,6 +214,25 @@ export default function Dashboard() {
           <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-muted transition group-hover:text-ink">
             <Pill tone="gray">Standard – $500</Pill>
             <Pill tone="red">V2 – $1,000</Pill>
+          </p>
+        </Link>
+
+        <Link
+          to="/admin/dispatch-agreements"
+          className="group rounded-2xl border border-ink/[0.06] bg-white p-5 shadow-[0_18px_50px_-24px_rgba(15,23,42,0.35)] outline-none transition hover:border-ink/15 focus-visible:ring-2 focus-visible:ring-ink/60 sm:p-6"
+        >
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-ink/[0.05] transition group-hover:bg-ink/[0.08]">
+            <FileSignature className="h-6 w-6 text-ink" strokeWidth={1.8} aria-hidden="true" />
+          </div>
+          <p className="mt-4 text-[10px] font-extrabold uppercase tracking-[0.25em] text-body">
+            Dispatch Agreements
+          </p>
+          <p className="mt-1 text-4xl font-extrabold tabular-nums tracking-tight text-ink">
+            {dispatchCounts?.total ?? '—'}
+          </p>
+          <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-muted transition group-hover:text-ink">
+            <Pill tone="gray">Sent</Pill>
+            <Pill tone="green">{dispatchCounts ? `${dispatchCounts.signed} signed` : 'Signed'}</Pill>
           </p>
         </Link>
 

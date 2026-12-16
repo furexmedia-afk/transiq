@@ -570,3 +570,39 @@ CREATE UNIQUE INDEX `load_pro_aliases_alias_idx` ON `load_pro_aliases` (alias);
 CREATE INDEX `load_pro_aliases_load_idx` ON `load_pro_aliases` (load_id);
 CREATE INDEX `ratecons_pdf_status_idx` ON `ratecons` (pdf_status)
   where pdf_status in ('generating', 'failed');
+-- ── Dispatch Service Agreement (staff-filled, client signs) ─────────────────
+CREATE TABLE IF NOT EXISTS `dispatch_agreements` (
+  `id` char(36) PRIMARY KEY,
+  `carrier_name` varchar(255) NOT NULL,
+  `load_example_amount` decimal(12,2) NOT NULL DEFAULT 0,
+  `period_label` varchar(120) NOT NULL DEFAULT '4 months ≈ 120 days',
+  `selected_option` varchar(20) NOT NULL DEFAULT '3',
+  `option1_description` varchar(255) NOT NULL DEFAULT '5% per load',
+  `option1_total` varchar(60) NOT NULL DEFAULT '$13,440',
+  `option1_fee` varchar(60) NOT NULL DEFAULT '$800',
+  `option2_description` varchar(255) NOT NULL DEFAULT '$250/week (17 weeks)',
+  `option2_total` varchar(60) NOT NULL DEFAULT '$4,250',
+  `option2_fee` varchar(60) NOT NULL DEFAULT '$1,000',
+  `option3_description` varchar(255) NOT NULL DEFAULT 'One-time fee',
+  `option3_total` varchar(60) NOT NULL DEFAULT '$2,000',
+  `option3_fee` varchar(60) NOT NULL DEFAULT '$1,500',
+  `notes` text,
+  `status` varchar(20) NOT NULL DEFAULT 'draft',
+  `recipient_email` varchar(255) DEFAULT NULL,
+  `sign_token` char(64) UNIQUE DEFAULT NULL,
+  `token_expires_at` datetime DEFAULT NULL,
+  `pdf_path` varchar(512) DEFAULT NULL,
+  `signed_pdf_path` varchar(512) DEFAULT NULL,
+  `signed_name` varchar(255) DEFAULT NULL,
+  `signed_title` varchar(255) DEFAULT NULL,
+  `signature_image_path` varchar(512) DEFAULT NULL,
+  `signed_at` datetime DEFAULT NULL,
+  `signed_ip` varchar(64) DEFAULT NULL,
+  `signed_user_agent` varchar(512) DEFAULT NULL,
+  `email_status` varchar(20) DEFAULT NULL,
+  `created_by` char(36) DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp,
+  `updated_at` datetime NOT NULL DEFAULT current_timestamp
+);
+CREATE INDEX `dispatch_agreements_status_idx` ON `dispatch_agreements` (`status`, `created_at` DESC);
+CREATE INDEX `dispatch_agreements_sign_token_idx` ON `dispatch_agreements` (`sign_token`);

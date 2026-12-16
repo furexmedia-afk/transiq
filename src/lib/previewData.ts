@@ -189,6 +189,10 @@ export const MOCK_TABLES: Record<string, Array<Record<string, unknown>>> = ON ? 
   contact_messages: [
     { id: 1, name: 'Alex Rivera', phone: '(702) 555-0141', message: 'Question about trailer rental.', status: 'new', created_at: iso('2026-12-15') },
   ],
+  dispatch_agreements: [
+    { id: 'da-1', carrier_name: 'Simmons Logistics LLC', selected_option: '3', status: 'signed', recipient_email: 'dispatch@preview.local', sign_token: null, signed_name: 'Darrell Simmons', created_at: iso('2026-12-01') },
+    { id: 'da-2', carrier_name: 'Thornton Transport Inc', selected_option: '1', status: 'sent', recipient_email: 'ops@preview.local', sign_token: 'preview-token-123', signed_name: null, created_at: iso('2026-12-12') },
+  ],
   document_templates: [
     { id: 't-1', type: 'master_agreement', name: 'Carrier Master Agreement', is_active: true, created_at: iso('2026-01-01') },
   ],

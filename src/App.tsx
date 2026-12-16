@@ -32,6 +32,8 @@ const TqBlog = lazy(() => import('@/tq/pages').then((m) => ({ default: m.BlogTq 
 const TqService = lazy(() => import('@/tq/pages').then((m) => ({ default: m.ServiceDetailTq })))
 const TqTeam = lazy(() => import('@/tq/pages').then((m) => ({ default: m.TeamDetailTq })))
 const TqNotFound = lazy(() => import('@/tq/pages').then((m) => ({ default: m.NotFoundTq })))
+const DispatchSign = lazy(() => import('@/pages/DispatchSign'))
+const DispatchAgreements = lazy(() => import('@/pages/admin/DispatchAgreements'))
 
 function LegalPage({ which, title }: { which: string; title: string }) {
   const Comp = lazy(() => import('@/tq/pages').then((m) => ({ default: () => <m.LegalTq which={which} title={title} /> })))
@@ -171,6 +173,7 @@ export default function App() {
 
           {/* ── Staff portal ────────────────────────────────────────── */}
           <Route path="/sign/agreement/:token" element={<Suspense fallback={<RouteFallback />}><SignAgreement /></Suspense>} />
+          <Route path="/sign/dispatch/:token" element={<Suspense fallback={<RouteFallback />}><DispatchSign /></Suspense>} />
           <Route path="/sign/ratecon/:token" element={<Suspense fallback={<RouteFallback />}><RateConSign /></Suspense>} />
           <Route path="/carrier/upload/:token" element={<Suspense fallback={<RouteFallback />}><CarrierUpload /></Suspense>} />
           {/* Carrier onboarding agreement — standalone page, mirrors the legacy PHP wizard */}
@@ -210,6 +213,7 @@ export default function App() {
             {/* Executed public carrier agreements (Standard $500 / V2 $1,000) */}
             <Route path="agreements" element={<CarrierAgreements />} />
             <Route path="agreements/:id" element={<CarrierAgreementDetail />} />
+            <Route path="dispatch-agreements" element={<DispatchAgreements />} />
             <Route
               path="ratecons/new"
               element={<RateconNewEntry />}

@@ -86,6 +86,12 @@ export function AdminLayout() {
       icon: History,
       variant: path.startsWith('/admin/ratecons') ? 'black' : 'outline',
     },
+    {
+      label: 'Dispatch Agmts',
+      to: '/admin/dispatch-agreements',
+      icon: FileText,
+      variant: path.startsWith('/admin/dispatch-agreements') ? 'black' : 'outline',
+    },
     { label: 'Logout', to: '', icon: LogOut, variant: 'outline', onClick: () => void handleLogout() },
   ]
 
