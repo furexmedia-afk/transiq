@@ -304,7 +304,7 @@ export default function RateConHistory() {
         <StatCard icon={FileSignature} value={String(totals.signed)} label="Signed by Carrier" />
         <Link
           to="/admin/ratecon"
-          className="flex items-center justify-center gap-2 rounded-2xl bg-brand p-5 text-sm font-extrabold uppercase tracking-[0.18em] text-white shadow-[0_10px_30px_-12px_rgba(180,18,17,0.8)] transition hover:bg-brand-dark"
+          className="flex items-center justify-center gap-2 rounded-2xl bg-brand p-5 text-sm font-extrabold uppercase tracking-[0.18em] text-white shadow-[0_10px_30px_-12px_rgba(33,33,33,0.8)] transition hover:bg-brand-dark"
         >
           <Plus className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" /> Create New Ratecon
         </Link>

@@ -151,4 +151,4 @@ export const headerButtonOutline =
 
 // Restyled to the public brand palette (colour/radius only — no layout change).
 export const headerButtonBlack =
-  'border border-body bg-body text-white shadow-[0_10px_24px_-10px_rgba(180,18,17,0.6)] hover:bg-ink focus-visible:ring-offset-2'
+  'border border-body bg-body text-white shadow-[0_10px_24px_-10px_rgba(33,33,33,0.6)] hover:bg-ink focus-visible:ring-offset-2'

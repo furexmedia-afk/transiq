@@ -705,7 +705,7 @@ export default function RateCon() {
           <button
             type="submit"
             disabled={busy !== 'idle'}
-            className="mt-8 flex h-16 w-full items-center justify-center gap-3 rounded-2xl bg-brand text-[12px] font-extrabold uppercase tracking-[0.25em] text-white shadow-[0_20px_44px_-18px_rgba(180,18,17,0.9)] transition hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-8 flex h-16 w-full items-center justify-center gap-3 rounded-2xl bg-brand text-[12px] font-extrabold uppercase tracking-[0.25em] text-white shadow-[0_20px_44px_-18px_rgba(33,33,33,0.9)] transition hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {busy === 'generate' ? (
               <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />

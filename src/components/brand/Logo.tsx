@@ -7,7 +7,7 @@ import { COMPANY_LOGO, COMPANY_SHORT, wordmarkUpper } from '@/config/company'
  *
  *  Mark: a rounded square holding a thinner inner rounded-square outline with
  *  the initials centred inside it. A rounded square with a thinner inner outline, retuned
- *  to the theme palette (brand red #B41211 / white / charcoal #1E1E1E).
+ *  to the theme palette (brand red dark tile / white #1E1E1E).
  *
  *    variant="red"      red square · white inner outline · white letters
  *                       (light backgrounds and dark backgrounds alike)
@@ -98,8 +98,8 @@ export function LogoFull({
  * take an <img src> (favicons, print sheets). Not used by the app chrome.
  */
 export function logoDataUri(variant: LogoVariant = 'red'): string {
-  const square = variant === 'red' ? '%23B41211' : '%23FFFFFF'
-  const detail = variant === 'red' ? '%23FFFFFF' : '%23B41211'
+  const square = variant === 'red' ? '%231C1C1C' : '%23FFFFFF'
+  const detail = variant === 'red' ? '%23FFFFFF' : '%231C1C1C'
   const svg =
     `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>` +
     `<rect width='64' height='64' rx='14' fill='${square}'/>` +

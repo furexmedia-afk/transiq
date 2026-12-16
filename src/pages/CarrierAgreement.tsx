@@ -326,7 +326,7 @@ const PHP_CSS = `
 }
 /* ══════════════════════════════════════════════════════════════════════════
    §5 · Round-5 light theme — approved palette only (white · #1E1E1E ·
-   #B41211 · #555555 · #F6F6F6 · #E5E5E5). Layout/behaviour untouched.
+   #F23621 · #555555 · #F6F6F6 · #E5E5E5). Layout/behaviour untouched.
    ═════════════════════════════════════════════════════════════════════════ */
 .agreement-php { background: #ffffff !important; color: #1e1e1e !important; }
 .agreement-php.grid-bg { background-image: none !important; background-color: #ffffff !important; }
@@ -370,7 +370,7 @@ const PHP_CSS = `
 .agreement-php .stepper-tab.active {
   background: #212121 !important;
   border-color: #f23621 !important;
-  box-shadow: 0 8px 22px -14px rgba(180, 18, 17, 0.7) !important;
+  box-shadow: 0 8px 22px -14px rgba(33, 33, 33, 0.7) !important;
 }
 .agreement-php .stepper-tab.active,
 .agreement-php .stepper-tab.active span,
@@ -399,7 +399,7 @@ const PHP_CSS = `
 .agreement-php .dark-field-input:hover { border-color: #c9c9c9 !important; }
 .agreement-php .dark-field-input:focus {
   border-color: #f23621 !important;
-  box-shadow: 0 0 0 3px rgba(180, 18, 17, 0.16) !important;
+  box-shadow: 0 0 0 3px rgba(33, 33, 33, 0.16) !important;
   background: #ffffff !important;
 }
 .agreement-php .signature-field {

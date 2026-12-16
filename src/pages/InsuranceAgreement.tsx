@@ -237,7 +237,7 @@ const LIGHT_CSS = `
   .light-field-input:hover { border-color: #c9c9c9; }
   .light-field-input:focus {
     border-color: #f23621;
-    box-shadow: 0 0 0 3px rgba(180, 18, 17, 0.16);
+    box-shadow: 0 0 0 3px rgba(33, 33, 33, 0.16);
     outline: none;
   }
   select.light-field-input {
@@ -289,7 +289,7 @@ const LIGHT_CSS = `
     background: #212121 !important;
     border-color: #f23621 !important;
     color: #ffffff !important;
-    box-shadow: 0 6px 18px -10px rgba(180, 18, 17, 0.6);
+    box-shadow: 0 6px 18px -10px rgba(33, 33, 33, 0.6);
   }
   .stepper-tab.active span { color: #ffffff !important; }
   .stepper-tab.completed { background: #f6f6f6; border-color: #e5e5e5; color: #1e1e1e; }

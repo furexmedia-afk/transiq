@@ -232,7 +232,7 @@ function RouteMap({ pickup, delivery, labels, className = '' }: { pickup: [numbe
         }
         if (ok.length >= 2) {
           // Brand red reads on the light OSM basemap (white dashes disappeared).
-          L.polyline(ok, { color: '#B41211', weight: 3, dashArray: '10, 8', opacity: 0.95, lineCap: 'round' }).addTo(map)
+          L.polyline(ok, { color: '#f23621', weight: 3, dashArray: '10, 8', opacity: 0.95, lineCap: 'round' }).addTo(map)
           map.fitBounds(ok, { padding: [50, 50] })
         }
         mapRef.current = map

@@ -362,7 +362,7 @@ export default function Dashboard() {
                   {!searching && canWrite && (
                     <Link
                       to="/admin/loads/new"
-                      className="mt-5 inline-flex h-11 items-center rounded-xl bg-brand px-5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-white shadow-[0_14px_30px_-18px_rgba(180,18,17,0.9)] transition hover:bg-brand-dark"
+                      className="mt-5 inline-flex h-11 items-center rounded-xl bg-brand px-5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-white shadow-[0_14px_30px_-18px_rgba(33,33,33,0.9)] transition hover:bg-brand-dark"
                     >
                       + Add New Load
                     </Link>

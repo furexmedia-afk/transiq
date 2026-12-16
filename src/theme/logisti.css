@@ -583,7 +583,7 @@ html { scroll-behavior: smooth; }
 .lg-input:focus, .lg-select:focus, .lg-textarea:focus {
   outline: none;
   border-color: var(--lg-red);
-  box-shadow: 0 0 0 3px rgba(180, 18, 17, 0.16);
+  box-shadow: 0 0 0 3px rgba(33, 33, 33, 0.16);
 }
 .lg-input::placeholder, .lg-textarea::placeholder { color: #9a9a9a; }
 .lg-label { display: block; font-size: 13px; font-weight: 600; color: var(--lg-ink); margin-bottom: 8px; }
@@ -1098,7 +1098,7 @@ main .text-\[11px\] { color: #4f4f4f !important; }
 }
 .ins-banner__zip-field input::placeholder { color: #7a7a7a; }
 .ins-banner__zip-field input:focus { outline: 2px solid var(--lg-red); outline-offset: 2px; }
-.ins-banner__zip-field.is-invalid { border-color: var(--lg-red); box-shadow: 0 0 0 2px rgba(180, 18, 17, 0.35); }
+.ins-banner__zip-field.is-invalid { border-color: var(--lg-red); box-shadow: 0 0 0 2px rgba(33, 33, 33, 0.35); }
 .ins-banner__error {
   margin-top: 10px;
   font-size: 13px;
