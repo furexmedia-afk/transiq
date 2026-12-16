@@ -236,7 +236,7 @@ const LIGHT_CSS = `
   .light-field-input::placeholder { color: #6b6b6b; font-weight: 400; }
   .light-field-input:hover { border-color: #c9c9c9; }
   .light-field-input:focus {
-    border-color: #b41211;
+    border-color: #f23621;
     box-shadow: 0 0 0 3px rgba(180, 18, 17, 0.16);
     outline: none;
   }
@@ -254,7 +254,7 @@ const LIGHT_CSS = `
   .option-tile:hover { border-color: #c9c9c9; background: #f6f6f6; }
   .option-tile.selected, .option-tile.checked {
     background: #fbedec;
-    border-color: #b41211;
+    border-color: #f23621;
     color: #1e1e1e !important;
     box-shadow: none;
   }
@@ -267,15 +267,15 @@ const LIGHT_CSS = `
   }
   .option-tile.selected .check-box-custom,
   .option-tile.checked .check-box-custom {
-    background: #b41211;
-    border-color: #b41211;
+    background: #212121;
+    border-color: #f23621;
     color: #ffffff;
   }
   .radio-dot-custom { border: 2px solid #c9c9c9; background: #ffffff; }
   .option-tile.selected .radio-dot-custom,
-  .option-tile.checked .radio-dot-custom { border-color: #b41211; }
+  .option-tile.checked .radio-dot-custom { border-color: #f23621; }
   .option-tile.selected .radio-dot-custom::after,
-  .option-tile.checked .radio-dot-custom::after { background: #b41211; }
+  .option-tile.checked .radio-dot-custom::after { background: #212121; }
 
   .stepper-tab {
     background: #ffffff;
@@ -286,8 +286,8 @@ const LIGHT_CSS = `
   }
   .stepper-tab:hover { border-color: #c9c9c9; background: #f6f6f6; }
   .stepper-tab.active {
-    background: #b41211 !important;
-    border-color: #b41211 !important;
+    background: #212121 !important;
+    border-color: #f23621 !important;
     color: #ffffff !important;
     box-shadow: 0 6px 18px -10px rgba(180, 18, 17, 0.6);
   }
@@ -295,14 +295,14 @@ const LIGHT_CSS = `
   .stepper-tab.completed { background: #f6f6f6; border-color: #e5e5e5; color: #1e1e1e; }
   .stepper-num {
     background: #fbedec;
-    color: #b41211;
+    color: #f23621;
     border: 1px solid #f5c4c1;
     border-radius: 8px;
     font-family: var(--lg-font-display, 'Stack Sans Notch', sans-serif);
     font-weight: 700;
   }
-  .stepper-tab.active .stepper-num { background: #ffffff; color: #b41211; border-color: #ffffff; }
-  .stepper-tab.completed .stepper-num { background: #b41211; color: #ffffff; border-color: #b41211; }
+  .stepper-tab.active .stepper-num { background: #ffffff; color: #212121; border-color: #ffffff; }
+  .stepper-tab.completed .stepper-num { background: #212121; color: #ffffff; border-color: #212121; }
 
   .repeater-card { background: #f6f6f6; border: 1px solid #e5e5e5; border-radius: 12px; }
   .signature-field {
@@ -311,7 +311,7 @@ const LIGHT_CSS = `
     border-radius: 12px;
     color: #1e1e1e;
   }
-  .signature-field:focus-within, .signature-field.active { border-color: #b41211; }
+  .signature-field:focus-within, .signature-field.active { border-color: #f23621; }
   .btn-3d { transition: none; }
   @media (prefers-reduced-motion: reduce) {
     .form-step { animation: none; }

@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { asset } from '@/components/site/ui'
 import { useMarquee } from '@/tq/motion'
+import { COMPANY_ADDRESS, COMPANY_EMAIL, COMPANY_PHONES, telHref } from '@/config/company'
+
+const PHONES = COMPANY_PHONES.filter(Boolean).map((label) => ({ label, href: telHref(label) }))
 
 /** Italic initial + upright remainder (visual only). Headings that use it
  *  must carry aria-label with the full phrase for assistive technology. */
@@ -189,14 +192,16 @@ function Footer() {
           <div>
             <p className="tq-kicker tq-kicker--dark">Get in touch</p>
             <ul className="mt-5 space-y-3">
+              {PHONES.map((p) => (
+                <li key={p.label}>
+                  <a href={p.href} className="text-[15px] text-white/70 transition-colors hover:text-white">
+                    {p.label}
+                  </a>
+                </li>
+              ))}
               <li>
-                <a href="tel:+442079460958" className="text-[15px] text-white/70 transition-colors hover:text-white">
-                  +44 20 7946 0958
-                </a>
-              </li>
-              <li>
-                <a href="mailto:contact@support.com" className="text-[15px] text-white/70 transition-colors hover:text-white">
-                  contact@support.com
+                <a href={`mailto:${COMPANY_EMAIL}`} className="text-[15px] text-white/70 transition-colors hover:text-white">
+                  {COMPANY_EMAIL}
                 </a>
               </li>
             </ul>
@@ -205,7 +210,7 @@ function Footer() {
 
         <div className="flex flex-col items-start justify-between gap-4 py-8 text-sm text-white/55 md:flex-row md:items-center">
           <p>© 2026 All rights reserved.</p>
-          <p>45/5 drain city, Boston, NY</p>
+          <p>{COMPANY_ADDRESS}</p>
         </div>
 
         <p className="w-full select-none pb-6 text-center text-[clamp(3rem,11vw,10rem)] font-extrabold uppercase leading-none tracking-[-0.02em] text-white/10">KH Logistics</p>

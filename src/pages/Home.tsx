@@ -361,7 +361,7 @@ export default function HomePage() {
                   </ul>
                   <Link to={s.cta} className="tq-btn tq-btn--dark mt-8">
                     <span className="tq-btn__dot" aria-hidden="true" />
-                    getThisService
+                    Get This Service
                   </Link>
                 </div>
                 <div className="relative">

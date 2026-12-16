@@ -368,8 +368,8 @@ const PHP_CSS = `
 }
 .agreement-php .stepper-tab:hover { border-color: #c9c9c9 !important; background: #f6f6f6 !important; }
 .agreement-php .stepper-tab.active {
-  background: #b41211 !important;
-  border-color: #b41211 !important;
+  background: #212121 !important;
+  border-color: #f23621 !important;
   box-shadow: 0 8px 22px -14px rgba(180, 18, 17, 0.7) !important;
 }
 .agreement-php .stepper-tab.active,
@@ -379,13 +379,13 @@ const PHP_CSS = `
 .agreement-php .stepper-num {
   background: #fbedec !important;
   border: 1px solid #f5c4c1 !important;
-  color: #b41211 !important;
+  color: #f23621 !important;
   font-family: var(--lg-font-display, 'Stack Sans Notch', sans-serif) !important;
 }
 .agreement-php .stepper-tab.active .stepper-num {
   background: #ffffff !important;
   border-color: #ffffff !important;
-  color: #b41211 !important;
+  color: #f23621 !important;
 }
 
 /* Fields */
@@ -398,7 +398,7 @@ const PHP_CSS = `
 .agreement-php .dark-field-input::placeholder { color: #6b6b6b !important; }
 .agreement-php .dark-field-input:hover { border-color: #c9c9c9 !important; }
 .agreement-php .dark-field-input:focus {
-  border-color: #b41211 !important;
+  border-color: #f23621 !important;
   box-shadow: 0 0 0 3px rgba(180, 18, 17, 0.16) !important;
   background: #ffffff !important;
 }
@@ -427,7 +427,7 @@ const PHP_CSS = `
 .agreement-php .service-tile.checked,
 .agreement-php .pay-card.selected {
   background: #fbedec !important;
-  border-color: #b41211 !important;
+  border-color: #f23621 !important;
   box-shadow: none !important;
   color: #1e1e1e !important;
 }
@@ -438,19 +438,19 @@ const PHP_CSS = `
   border: 2px solid #c9c9c9 !important;
   background: transparent !important;
 }
-.agreement-php .tier-card.selected .tier-radio-custom { border-color: #b41211 !important; background: #ffffff !important; }
-.agreement-php .tier-radio-custom::after { background: #b41211 !important; }
+.agreement-php .tier-card.selected .tier-radio-custom { border-color: #212121 !important; background: #ffffff !important; }
+.agreement-php .tier-radio-custom::after { background: #212121 !important; }
 .agreement-php .service-check-box {
   border: 2px solid #c9c9c9 !important;
   background: #ffffff !important;
   color: transparent !important;
 }
 .agreement-php .service-tile.checked .service-check-box {
-  background: #b41211 !important;
-  border-color: #b41211 !important;
+  background: #212121 !important;
+  border-color: #f23621 !important;
   color: #ffffff !important;
 }
-.agreement-php .pay-card.selected .pay-icon-box { background: #b41211 !important; color: #ffffff !important; }
+.agreement-php .pay-card.selected .pay-icon-box { background: #212121 !important; color: #ffffff !important; }
 .agreement-php .pay-icon-box { background: #f6f6f6 !important; color: #1e1e1e !important; }
 
 /* Executive certificate block */
@@ -483,7 +483,7 @@ const PHP_CSS = `
   border: 1px solid #e5e5e5 !important;
   box-shadow: 0 1px 2px rgba(30, 30, 30, 0.06) !important;
 }
-.agreement-php .lg-btn--light .lg-btn__icon { background: #b41211 !important; color: #ffffff !important; }
+.agreement-php .lg-btn--light .lg-btn__icon { background: #f23621 !important; color: #ffffff !important; }
 .agreement-php .lg-btn--light .lg-btn__label { color: #1e1e1e !important; }
 .agreement-php .lg-btn--light:hover { background: #fafafa !important; border-color: #c9c9c9 !important; }
 .agreement-php .lg-btn--light:disabled,
@@ -496,7 +496,7 @@ const PHP_CSS = `
 /* Phase headings receive programmatic focus after a phase change */
 .agreement-php [data-phase-heading]:focus { outline: none; }
 .agreement-php [data-phase-heading]:focus-visible {
-  outline: 2px solid #b41211;
+  outline: 2px solid #f23621;
   outline-offset: 6px;
   border-radius: 6px;
 }

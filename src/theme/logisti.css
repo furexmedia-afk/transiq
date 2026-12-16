@@ -219,7 +219,7 @@ html { scroll-behavior: smooth; }
 .lg-card--hover:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -32px rgba(30, 30, 30, 0.45); }
 .lg-card--dark { background: var(--lg-ink); border-color: transparent; color: #fff; }
 .lg-card--red { background: var(--lg-red); border-color: transparent; color: #fff; }
-/* Brand red, not orange: white body copy clears 4.5:1 on #b41211 and not on
+/* Site accent red: white body copy clears 4.5:1 on it and not on
    the old #f26a1b (axe color-contrast, Round 11). */
 .lg-card--orange { background: var(--lg-red); border-color: transparent; color: #fff; }
 .lg-card--pale { background: var(--lg-pale); border-color: transparent; }
@@ -1349,4 +1349,4 @@ main .text-\[11px\] { color: #4f4f4f !important; }
 .lg-card--red .lg-quote-success .lg-quote-success__title { color: #1e1e1e !important; font-weight: 700 !important; }
 .lg-card--red .lg-quote-success .lg-quote-success__note { color: #555555 !important; font-weight: 400 !important; }
 .lg-card--red .lg-quote-error,
-.lg-card--red .lg-quote-error * { color: #b41211 !important; }
+.lg-card--red .lg-quote-error * { color: #f23621 !important; }

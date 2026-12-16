@@ -21,13 +21,7 @@ import { COMPANY_LOGO, COMPANY_SHORT, wordmarkUpper } from '@/config/company'
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-const DISPLAY = "'Stack Sans Notch', ui-sans-serif, system-ui, sans-serif"
 
-const COLORS = {
-  brand: 'rgb(var(--token-brand))',
-  surface: 'rgb(var(--token-surface))',
-  ink: 'rgb(var(--token-ink))',
-} as const
 
 export type LogoVariant = 'red' | 'reverse'
 export type LogoTone = 'light' | 'dark'
@@ -44,47 +38,17 @@ export function LogoMark({
   /** Accessible name. Omit when the mark sits next to a visible wordmark. */
   title?: string
 }) {
-  const square = variant === 'red' ? COLORS.brand : COLORS.surface
+  void variant
   if (!COMPANY_LOGO && !COMPANY_SHORT) return null
-  const detail = variant === 'red' ? COLORS.surface : COLORS.brand
 
   return (
-    <svg
-      viewBox="0 0 64 64"
+    <img
+      src={`${(import.meta.env.BASE_URL ?? '/').replace(/\/$/, '')}/images/logo-kh.png`}
+      alt={title ?? ''}
       role={title ? 'img' : undefined}
-      aria-label={title || undefined}
       aria-hidden={title ? undefined : true}
-      className={cn('h-9 w-9 flex-none', className)}
-    >
-      {/* outer square */}
-      <rect width="64" height="64" rx="14" fill={square} />
-      {/* thinner inner rounded-square outline */}
-      <rect
-        x="8.5"
-        y="8.5"
-        width="47"
-        height="47"
-        rx="8"
-        fill="none"
-        stroke={detail}
-        strokeWidth="1.75"
-        opacity={variant === 'red' ? 1 : 0.9}
-      />
-      {/* letters */}
-      <text
-        x="32"
-        y="32"
-        textAnchor="middle"
-        dominantBaseline="central"
-        fill={detail}
-        fontFamily={DISPLAY}
-        fontWeight="700"
-        fontSize="20"
-        letterSpacing="0.5"
-      >
-        {COMPANY_SHORT || 'KH'}
-      </text>
-    </svg>
+      className={cn('h-9 w-9 flex-none rounded-md object-contain', className)}
+    />
   )
 }
 
