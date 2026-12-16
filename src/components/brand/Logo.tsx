@@ -6,7 +6,7 @@ import { COMPANY_LOGO, COMPANY_SHORT, wordmarkUpper } from '@/config/company'
  *  Brand logo lockups.
  *
  *  Mark: a rounded square holding a thinner inner rounded-square outline with
- *  "UWE" centred inside it. A rounded square with a thinner inner outline, retuned
+ *  the initials centred inside it. A rounded square with a thinner inner outline, retuned
  *  to the theme palette (brand red #B41211 / white / charcoal #1E1E1E).
  *
  *    variant="red"      red square · white inner outline · white letters
@@ -82,7 +82,7 @@ export function LogoMark({
         fontSize="20"
         letterSpacing="0.5"
       >
-        {COMPANY_SHORT || 'UWE'}
+        {COMPANY_SHORT || 'KH'}
       </text>
     </svg>
   )
@@ -141,7 +141,7 @@ export function logoDataUri(variant: LogoVariant = 'red'): string {
     `<rect width='64' height='64' rx='14' fill='${square}'/>` +
     `<rect x='8.5' y='8.5' width='47' height='47' rx='8' fill='none' stroke='${detail}' stroke-width='1.75'/>` +
     `<text x='32' y='33' text-anchor='middle' dominant-baseline='central' fill='${detail}' ` +
-    `font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='20'>${COMPANY_SHORT || 'UWE'}</text>` +
+    `font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='20'>${COMPANY_SHORT || 'KH'}</text>` +
     `</svg>`
   return `data:image/svg+xml;charset=utf-8,${svg}`
 }

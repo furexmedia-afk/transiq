@@ -250,7 +250,7 @@ export default function HomePage() {
                   required
                   value={trackId}
                   onChange={(e) => setTrackId(e.target.value)}
-                  placeholder="e.g. UWE-8K3M92X"
+                  placeholder="e.g. KH-8K3M92X"
                   className="mt-2 w-full rounded-[10px] border border-ink/10 bg-surface px-4 py-3 text-[15px] text-[var(--lg-ink)] focus:border-[var(--lg-red)] focus:outline-none"
                 />
                 <button type="submit" className="tq-btn mt-4 w-full justify-center">
@@ -264,13 +264,13 @@ export default function HomePage() {
       </section>
 
       {/* ── DELIVERY PERFORMANCE & TRUST (reference: compact 3-panel) ───── */}
-      <section className="tq-section">
+      <section className="py-8">
         <div
-          className="mx-auto grid w-full max-w-[1560px] items-stretch gap-[5px] px-3 md:px-6"
+          className="mx-auto grid w-full max-w-[1720px] items-stretch gap-[5px] px-2"
           style={{ gridTemplateColumns: '148fr 285fr 148fr' }}
         >
           {/* LEFT — weekly delivery performance (~148) */}
-          <div className="flex flex-col rounded-[4px] border border-ink/10 bg-white p-5">
+          <div className="flex flex-col rounded-[4px] border border-ink/10 bg-white p-4">
             <h3 className="text-[21px] font-medium leading-[1.15] text-[var(--lg-ink)]">
               Weekly Delivery
               <br />
@@ -295,7 +295,7 @@ export default function HomePage() {
           </div>
 
           {/* MIDDLE — trust + copy (~285) */}
-          <div className="flex flex-col rounded-[4px] border border-ink/10 bg-white px-10 py-7">
+          <div className="flex flex-col rounded-[4px] border border-ink/10 bg-white px-8 py-5">
             <div className="flex items-center gap-3">
               <div className="flex -space-x-2.5">
                 <img src={asset('images/tq/avatar-a.png')} alt="" className="h-8 w-8 rounded-full border-2 border-white object-cover" />
@@ -310,8 +310,8 @@ export default function HomePage() {
               </div>
             </div>
             {/* generous blank space, then the copy in the lower half */}
-            <div className="mt-auto pt-10">
-              <p className="text-[clamp(15px,1.85vw,28px)] leading-[1.32] text-[var(--lg-ink)]">
+            <div className="mt-auto pt-6">
+              <p className="text-[clamp(14px,1.6vw,22px)] leading-[1.32] text-[var(--lg-ink)]">
                 We provide reliable and efficient transportation solutions designed to support modern business
                 operations with speed, safety, and consistency.
               </p>
@@ -324,7 +324,7 @@ export default function HomePage() {
 
           {/* RIGHT — photo panel with partner logos (~148) */}
           <div className="relative overflow-hidden rounded-[4px]">
-            <img src={asset('images/about.webp')} alt="Delivery professional with a package" className="h-full min-h-[360px] w-full object-cover" />
+            <img src={asset('images/about.webp')} alt="Delivery professional with a package" className="h-full w-full object-cover" />
             <div className="absolute bottom-3 left-4 flex items-center gap-4">
               <img src={asset('images/tq/partner-1.svg')} alt="" className="h-4 w-auto" style={{ filter: 'brightness(0) invert(1)' }} />
               <img src={asset('images/tq/partner-2.svg')} alt="" className="h-4 w-auto" style={{ filter: 'brightness(0) invert(1)' }} />

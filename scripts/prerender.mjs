@@ -33,7 +33,7 @@ if (!globalThis.WebSocket) {
 const root = process.cwd()
 const dist = join(root, 'dist')
 const ssrDir = join(root, '.ssr')
-const SITE = 'https://unitedworldexpressinc.com'
+const SITE = 'https://shipwithkhlogistics.com'
 
 const run = (cmd, args) =>
   execFileSync(cmd, args, { cwd: root, stdio: 'inherit', env: { ...process.env, NODE_ENV: 'production' } })
@@ -179,7 +179,7 @@ const spaShell = deferBoot(
     // Client-only routes have no prerendered body, so they can afford a much
     // larger slice: the wizard hero paints without waiting for the full sheet.
     let html = inlineCritical(
-      template.replace(/[ \t]*<title>[\s\S]*?<\/title>\n/, '    <title>United World Express</title>\n'),
+      template.replace(/[ \t]*<title>[\s\S]*?<\/title>\n/, '    <title>KH LOGISTICS LLC</title>\n'),
       40000,
     )
     if (FONT_PRELOADS) html = html.replace('</head>', `    ${FONT_PRELOADS}\n  </head>`)

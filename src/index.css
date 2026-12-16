@@ -1701,3 +1701,31 @@ body.has-mobile-call { padding-bottom: 72px; }
 
 /* Italic display word (second word of two-word headings) */
 .tq-ital { font-style: italic; }
+
+/* Carrier agreement + insurance application form fills: website palette
+   (color-only restyle — form logic untouched) */
+.agreement-php .dark-field-input,
+.light-field-input {
+  background: var(--lg-surface) !important;
+  border: 1px solid var(--lg-line) !important;
+  color: var(--lg-ink) !important;
+  caret-color: var(--lg-red) !important;
+}
+.agreement-php .dark-field-input::placeholder,
+.light-field-input::placeholder {
+  color: var(--lg-muted) !important;
+}
+.agreement-php .dark-field-input:hover,
+.light-field-input:hover {
+  border-color: var(--lg-line-strong) !important;
+}
+.agreement-php .dark-field-input:focus,
+.light-field-input:focus {
+  border-color: var(--lg-red) !important;
+  box-shadow: 0 0 0 3px var(--lg-red-soft) !important;
+}
+select.light-field-input, textarea.light-field-input,
+select.dark-field-input, textarea.dark-field-input {
+  background: var(--lg-surface) !important;
+  color: var(--lg-ink) !important;
+}

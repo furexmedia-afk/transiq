@@ -55,7 +55,7 @@ function Header() {
       <header className="absolute inset-x-0 top-0 z-50">
         <div className="mx-auto flex h-[76px] max-w-[1400px] items-center justify-between px-5 md:px-10">
           <Link to="/" aria-label="Home">
-            <img src={asset('images/tq/logo.svg')} alt="Transiq" className="h-[29px] w-auto" />
+            <img src={asset('images/logo-kh.png')} alt="KH Logistics" className="h-[44px] w-auto" />
           </Link>
           <nav className="hidden items-center gap-14 lg:flex" aria-label="Primary">
             {NAV.map((n) => (
@@ -86,7 +86,7 @@ function Header() {
       {open && (
         <div className="fixed inset-0 z-[60] bg-[var(--lg-ink-deep)] text-white" role="dialog" aria-label="Menu">
           <div className="mx-auto flex h-[76px] max-w-[1400px] items-center justify-between px-5 md:px-10">
-            <img src={asset('images/tq/logo.svg')} alt="Transiq" className="h-[29px] w-auto brightness-0 invert" />
+            <img src={asset('images/logo-kh.png')} alt="KH Logistics" className="h-[44px] w-auto rounded-md bg-white p-1" />
             <button
               type="button"
               onClick={() => setOpen(false)}
@@ -200,13 +200,6 @@ function Footer() {
                 </a>
               </li>
             </ul>
-            <div className="mt-8 flex items-center gap-3">
-              {['soc-fb', 'soc-ig', 'soc-pin', 'soc-x'].map((s) => (
-                <span key={s} className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15">
-                  <img src={asset(`images/tq/${s}.svg`)} alt="" className="h-[17px] w-[17px] invert" />
-                </span>
-              ))}
-            </div>
           </div>
         </div>
 
@@ -215,7 +208,7 @@ function Footer() {
           <p>45/5 drain city, Boston, NY</p>
         </div>
 
-        <img src={asset('images/tq/footer-wordmark.png')} alt="" className="w-full opacity-90" />
+        <p className="w-full select-none pb-6 text-center text-[clamp(3rem,11vw,10rem)] font-extrabold uppercase leading-none tracking-[-0.02em] text-white/10">KH Logistics</p>
       </div>
     </footer>
   )

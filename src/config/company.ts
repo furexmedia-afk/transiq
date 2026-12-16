@@ -13,16 +13,16 @@
  */
 
 /** Trading name, e.g. "Acme Logistics". Empty → no name is shown anywhere. */
-export const COMPANY_NAME: string = 'United World Express'
+export const COMPANY_NAME: string = 'KH LOGISTICS LLC'
 
 /** Legal entity for contracts/PDFs, e.g. "Acme Logistics LLC". Falls back to COMPANY_NAME. */
-export const COMPANY_LEGAL_NAME: string = 'UNITED WORLD EXPRESS INC'
+export const COMPANY_LEGAL_NAME: string = 'KH LOGISTICS LLC'
 
 /** Compact identity used for marks, doc IDs and short labels. */
-export const COMPANY_SHORT: string = 'UWE'
+export const COMPANY_SHORT: string = 'KH'
 
 /** Primary contact email, e.g. "dispatch@acme.com". */
-export const COMPANY_EMAIL: string = 'billing@unitedworldexpressinc.com'
+export const COMPANY_EMAIL: string = 'billing@shipwithkhlogistics.com'
 
 /**
  * The four published numbers, in display order. The first is the primary
@@ -30,7 +30,7 @@ export const COMPANY_EMAIL: string = 'billing@unitedworldexpressinc.com'
  * call buttons, sticky mobile bar, email signatures, PDFs) uses it, while
  * multi-number placements (footer Contact Us, Contact page) list all four.
  */
-export const COMPANY_PHONES: readonly string[] = ['(702) 495-6260', '(702) 508-6178', '(702) 495-6204', '(702) 508-9784']
+export const COMPANY_PHONES: readonly string[] = ['(801) 251-6254', '(801) 215-9702']
 
 /** Primary phone. */
 export const COMPANY_PHONE_PRIMARY: string = COMPANY_PHONES[0] ?? ''
@@ -49,16 +49,16 @@ export const FORM_PHONE_PLACEHOLDER: string = '(555) 123-4567'
  * Both the client copy and the owner copy go to onboarding@; the owner copy
  * LEAVES from notifications@ so it is not a self-send (which Spam-filters).
  */
-export const INSURANCE_OWNER_EMAIL: string = 'onboarding@unitedworldexpressinc.com'
+export const INSURANCE_OWNER_EMAIL: string = 'onboarding@shipwithkhlogistics.com'
 
 /** The sender used for every OWNER copy (client copies keep their flow box). */
-export const OWNER_COPY_SENDER_EMAIL: string = 'notifications@unitedworldexpressinc.com'
+export const OWNER_COPY_SENDER_EMAIL: string = ''
 
 /** Owner inbox that receives quote-form requests (also a Company Setting). */
-export const QUOTE_OWNER_EMAIL: string = 'onboarding@unitedworldexpressinc.com'
+export const QUOTE_OWNER_EMAIL: string = 'onboarding@shipwithkhlogistics.com'
 
 /** "+1-555-123-4567" — E.164 form for schema.org / JSON-LD. */
-export const COMPANY_PHONE_E164: string = '+1-702-495-6260'
+export const COMPANY_PHONE_E164: string = '+1-801-251-6254'
 
 /** tel: href for any published number: "tel:+15551234567". */
 export function telHref(phone: string): string {
@@ -69,14 +69,14 @@ export function telHref(phone: string): string {
 }
 
 /** Single-line address, e.g. "123 Main St., Anytown, ST 12345". */
-export const COMPANY_ADDRESS: string = '64 Tamarron Cliffs St., Las Vegas, NV 89148'
+export const COMPANY_ADDRESS: string = 'PO BOX 476, WILLARD, UT 84340'
 
 /** Public website, e.g. "https://acme.com". */
-export const COMPANY_WEBSITE: string = 'https://unitedworldexpressinc.com'
+export const COMPANY_WEBSITE: string = 'https://shipwithkhlogistics.com'
 
 /** FMCSA operating authority numbers. */
-export const COMPANY_MC: string = 'MC-627440'
-export const COMPANY_USDOT: string = '2240914'
+export const COMPANY_MC: string = 'MC660560'
+export const COMPANY_USDOT: string = '2243251'
 
 /**
  * Logo lockup for the whole product. The value identifies the brand mark that
@@ -84,12 +84,12 @@ export const COMPANY_USDOT: string = '2240914'
  * components render the square-and-outline mark with the short initials plus
  * the wordmark. Empty → neutral placeholder mark.
  */
-export const COMPANY_LOGO: string = 'UWE'
+export const COMPANY_LOGO: string = 'KH'
 
 /* ── Launch / SEO / analytics (Round 11) ───────────────────────────────────── */
 
 /** Canonical origin — every canonical URL, sitemap entry and OG URL uses this. */
-export const SITE_URL: string = 'https://unitedworldexpressinc.com'
+export const SITE_URL: string = 'https://shipwithkhlogistics.com'
 
 /**
  * GA4 Measurement ID, e.g. "G-XXXXXXXXXX". Leave empty and nothing loads: the
@@ -108,7 +108,7 @@ export const GOOGLE_SITE_VERIFICATION: string = ''
 export const SOCIAL_PROFILES: readonly string[] = []
 
 /** Governing law for the Terms page and dispute wording. */
-export const GOVERNING_STATE: string = 'Nevada'
+export const GOVERNING_STATE: string = 'Utah'
 
 /** Office hours — drives LocalBusiness openingHoursSpecification. */
 export const OPENING_HOURS: readonly { days: readonly string[]; opens: string; closes: string }[] = []
@@ -214,7 +214,7 @@ export function mapsSearchUrl(): string {
 }
 
 /** Prefix for NEW load / tracking IDs. Existing IDs keep their value (see alias map). */
-export const LOAD_ID_PREFIX: string = 'UWE-'
+export const LOAD_ID_PREFIX: string = 'KH-'
 
 /** Display form of a tracking ID for inputs/placeholders: "8K3M92X". */
 export const LOAD_ID_EXAMPLE: string = `8K3M92X`

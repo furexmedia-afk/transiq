@@ -162,7 +162,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
 }
 
 /**
- * Brand lockup for the public site — the UWE mark plus the
+ * Brand lockup for the public site — the brand mark plus the
  * wordmark (white on the dark navbar/footer).
  * Renders the neutral placeholder only if the logo and the name are both unset.
  */

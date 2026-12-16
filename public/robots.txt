@@ -1,4 +1,4 @@
-# robots.txt — unitedworldexpressinc.com
+# robots.txt — shipwithkhlogistics.com
 # Public marketing pages only. Everything transactional or staff-facing is
 # disallowed: staff portal, one-time token links, signature and upload screens,
 # and the agreement wizards (they carry a deposit step and no indexable copy).
@@ -20,4 +20,4 @@ Disallow: /404
 
 # No crawl-delay: the site is static and small.
 
-Sitemap: https://unitedworldexpressinc.com/sitemap.xml
+Sitemap: https://shipwithkhlogistics.com/sitemap.xml

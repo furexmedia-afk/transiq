@@ -3,7 +3,7 @@ import { COMPANY_ADDRESS, COMPANY_EMAIL, COMPANY_PHONE, legalName } from '@/conf
 /**
  * Static legal boilerplate printed on the Rate Confirmation PDF and shown in
  * the Rate Con form. Transcribed VERBATIM from the canonical sample Rate
- * Confirmation PDF (UWE-RateConfirmation-3928289, PRO # 3928289, generated
+ * Confirmation PDF (RateConfirmation-3928289, PRO # 3928289, generated
  * 2026-11-30), word-for-word including its typos — same source as the
  * document_templates seed in supabase/migrations/20261201020000_ratecons.sql.
  * If any wording here ever changes, the DB template must be versioned to match.

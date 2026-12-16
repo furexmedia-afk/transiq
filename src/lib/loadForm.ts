@@ -17,14 +17,14 @@ export const TRACKING_RE = /^[A-Z0-9-]{3,40}$/
  * PRO / tracking number.
  *
  * Entered by hand when the customer or broker has one, or left BLANK — the
- * server then issues one (`UWE-XXXXXX`), exactly like the old "blank =
+ * server then issues one (`KH-XXXXXX`), exactly like the old "blank =
  * auto-generate" behaviour. When it is typed it must be 3–30 characters of
  * A–Z, 0–9 and dashes.
  */
 export const PRO_RE = /^[A-Z0-9-]{3,30}$/
 
 /** What the server issues when the field is left blank. */
-export const AUTO_PRO_PREFIX = 'UWE-'
+export const AUTO_PRO_PREFIX = 'KH-'
 
 /** Trim + upper-case, the one normalisation every caller uses. */
 export function normalizePro(value: string): string {

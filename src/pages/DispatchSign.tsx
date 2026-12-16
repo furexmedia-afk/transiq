@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useParams } from 'react-router-dom'
-import { asset } from '@/components/site/ui'
+
 import { Seo } from '@/lib/seo'
 import { callPublicFunction } from '@/lib/functions'
 
@@ -129,7 +129,6 @@ export default function DispatchSign() {
 
           <p className="mt-10 text-[13px] text-[var(--lg-body)]">
             Questions? Email{' '}
-            <img src={asset('images/tq/logo.svg')} alt="" className="inline h-4 w-auto align-middle opacity-60" />{' '}
             the dispatch desk using the contact details on our Contact page.
           </p>
         </div>

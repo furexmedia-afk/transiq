@@ -47,7 +47,7 @@ export function previewUser() {
    (Hostinger) build strips it from the bundle entirely. */
 
 export const SAMPLE_TRACKING = (ON ? {
-  tracking_id: 'UWE-8K3M92X',
+  tracking_id: 'KH-8K3M92X',
   status: 'in_transit',
   start_date: '2026-12-10',
   miles_total: 302,
@@ -122,21 +122,21 @@ export const MOCK_TABLES: Record<string, Array<Record<string, unknown>>> = ON ? 
   ],
   loads: [
     {
-      id: 'l-1', tracking_id: 'UWE-8K3M92X', pro_number: 'PRO-3928289', status: 'in_transit',
+      id: 'l-1', tracking_id: 'KH-8K3M92X', pro_number: 'PRO-3928289', status: 'in_transit',
       carrier_id: 'c-1', driver_id: 'd-1', equipment_id: 'e-1', dot_number: '1000001',
       cargo_description: 'Palletized beverage freight', start_date: '2026-12-10',
       round_trip_rate_cents: 245000, created_at: iso('2026-12-08'), updated_at: iso('2026-12-13'),
       carriers: { legal_name: 'Simmons Logistics LLC' }, drivers: { name: 'Darrell Simmons' }, equipment: { truck_number: 'T-101' },
     },
     {
-      id: 'l-2', tracking_id: 'UWE-4RT21PQ', pro_number: 'PRO-3928290', status: 'delivered',
+      id: 'l-2', tracking_id: 'KH-4RT21PQ', pro_number: 'PRO-3928290', status: 'delivered',
       carrier_id: 'c-2', driver_id: 'd-2', equipment_id: 'e-2', dot_number: '1000002',
       cargo_description: 'Retail pallets, 12 pallets', start_date: '2026-12-01',
       round_trip_rate_cents: 189500, created_at: iso('2026-11-28'), updated_at: iso('2026-12-05'),
       carriers: { legal_name: 'Midwest Regional Carriers' }, drivers: { name: 'Rebecca Chen' }, equipment: { truck_number: 'T-102' },
     },
     {
-      id: 'l-3', tracking_id: 'UWE-93KD0XL', pro_number: null, status: 'booked',
+      id: 'l-3', tracking_id: 'KH-93KD0XL', pro_number: null, status: 'booked',
       carrier_id: 'c-3', driver_id: null, equipment_id: null, dot_number: '1000003',
       cargo_description: 'Machinery, 2 crates', start_date: '2026-12-18',
       round_trip_rate_cents: 320000, created_at: iso('2026-12-14'), updated_at: iso('2026-12-14'),
@@ -180,7 +180,7 @@ export const MOCK_TABLES: Record<string, Array<Record<string, unknown>>> = ON ? 
     { id: 3, actor_id: 'preview-staff-1', entity_type: 'documents', entity_id: 'doc-2', action: 'update', created_at: iso('2026-12-05') },
   ],
   company_profile: [
-    { id: 1, legal_name: 'United World Express Inc', address: '64 Tamarron Cliffs St., Las Vegas, NV 89148', phone: '(702) 495-6260', email: 'billing@unitedworldexpressinc.com', updated_at: iso('2026-12-01') },
+    { id: 1, legal_name: 'KH LOGISTICS LLC', address: 'PO BOX 476, WILLARD, UT 84340', phone: '(801) 251-6254', email: 'billing@shipwithkhlogistics.com', updated_at: iso('2026-12-01') },
   ],
   test_checklist_results: [
     { id: 1, step_key: 'public-pages', status: 'passed', notes: '', checked_by: PREVIEW_USER_ID, checked_at: iso('2026-12-15') },

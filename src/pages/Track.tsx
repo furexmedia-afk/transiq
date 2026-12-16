@@ -677,7 +677,7 @@ function TrackPage() {
       const body = (await response.json().catch(() => ({}))) as EdgeTrackResponse
       if (response.ok && body.tracking) {
         setState({ kind: 'found', payload: body.tracking })
-        // Legacy alias (IQF-… → UWE-…): the edge function resolves old IDs to
+        // Legacy alias (IQF-… → KH-…): the edge function resolves old IDs to
         // the same load, so replace the URL with the canonical tracking ID.
         const canonical = body.tracking.tracking_id
         if (canonical && canonical.toUpperCase() !== value.toUpperCase()) {
