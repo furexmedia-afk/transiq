@@ -1087,6 +1087,21 @@ textarea,
 .tk-verified-meta { color: var(--lg-body) !important; }
 .tk-data-row { border-bottom-color: var(--lg-line-soft) !important; }
 .tk-section-label { color: var(--lg-muted) !important; }
+/* Owner request: every tracking-result label/value bold and dark (they were
+   pale gray — and the step labels near-white — on the light cards). */
+.tk-data-label, .tk-route-label, .tk-verified-meta, .tk-bol-status-label,
+.tk-stepper-label, .tk-stepper-time, .tk-empty-dash,
+.tk-schedule-day-badge, .tk-schedule-time-val,
+.tk-journey-badge, .tk-journey-badge strong {
+  color: var(--lg-ink) !important;
+  font-weight: 700 !important;
+}
+.tk-load-summary-bar span:not([class]), .tk-load-summary-bar strong,
+.tk-glass-card span:not([class]), .tk-glass-card strong,
+.tk-glass-card h3, .tk-glass-card h4 {
+  color: var(--lg-ink) !important;
+  font-weight: 700 !important;
+}
 
 /* Staff portal: new palette only (red accents, softer cards). No layout change. */
 .ad-admin .ad-accent { background: var(--lg-red); }
