@@ -116,7 +116,10 @@ export function useSpringLine(timelineRef: { current: HTMLElement | null }) {
       const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / total))
       const travel = Math.min(953, rect.height)
       target = progress * travel
+      wake()
     }
+    /* Only animate while the spring is unsettled — a perpetual rAF loop made
+       the page jitter on some machines. */
     const tick = (now: number) => {
       const dt = Math.min(0.032, (now - last) / 1000)
       last = now
@@ -124,14 +127,25 @@ export function useSpringLine(timelineRef: { current: HTMLElement | null }) {
       v += a * dt
       x += v * dt
       line.style.height = `${Math.max(0, x)}px`
+      if (Math.abs(target - x) < 0.3 && Math.abs(v) < 0.3) {
+        x = target
+        line.style.height = `${Math.max(0, x)}px`
+        raf = 0
+        return
+      }
       raf = requestAnimationFrame(tick)
     }
+    const wake = () => {
+      if (!raf) {
+        last = performance.now()
+        raf = requestAnimationFrame(tick)
+      }
+    }
     measure()
-    raf = requestAnimationFrame(tick)
     window.addEventListener('scroll', measure, { passive: true })
     window.addEventListener('resize', measure)
     return () => {
-      cancelAnimationFrame(raf)
+      if (raf) cancelAnimationFrame(raf)
       window.removeEventListener('scroll', measure)
       window.removeEventListener('resize', measure)
     }

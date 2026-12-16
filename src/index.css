@@ -1370,9 +1370,9 @@ body.has-mobile-call { padding-bottom: 72px; }
   font-family: 'Fragment Mono', ui-monospace, monospace;
   font-size: 0.8125rem;
   letter-spacing: 0.02em;
-  color: var(--lg-muted);
+  color: var(--lg-red);
 }
-.tq-kicker--dark { color: rgba(255, 255, 255, 0.7); }
+.tq-kicker--dark { color: var(--lg-red); }
 
 /* Italic serif accent letters inside headings ("S mart f reight") */
 .tq-cap {
@@ -1572,3 +1572,54 @@ body.has-mobile-call { padding-bottom: 72px; }
   .tq-reveal[data-tq-anim] { opacity: 0; }
   .tq-reveal[data-tq-anim].is-in { opacity: 1; transition-property: opacity, transform; }
 }
+
+/* Warm gradient chart bars (delivery performance card) */
+.tq-chart { display: flex; align-items: flex-end; gap: 12px; height: 120px; }
+.tq-chart__col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
+.tq-chart__bar {
+  width: 100%;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(180deg, #ffe14d 0%, #ff9d2e 45%, #f23621 100%);
+}
+.tq-chart__day { font-size: 11px; color: var(--lg-body); }
+
+/* Scroll-stacking service rows: sticky at 30px, opaque bg covers the
+   previous row as the next one rises (reference behavior). */
+.tq-stack { position: relative; }
+.tq-stack-row {
+  position: sticky;
+  top: 30px;
+  background: var(--lg-surface);
+  border-top: 1px solid rgba(33, 33, 33, 0.12);
+  padding: 56px 0 72px;
+}
+@media (max-width: 809px) {
+  .tq-stack-row { position: static; padding: 40px 0; }
+}
+
+/* Simple Process — full-bleed charcoal */
+.tq-process {
+  background: var(--lg-ink);
+  color: #f5f1eb;
+  padding: 120px 0 140px;
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 809px) { .tq-process { padding: 70px 0 80px; } }
+.tq-process__track {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(245, 241, 235, 0.22);
+  transform: translateX(-50%);
+}
+.tq-process__fill { width: 100%; background: var(--lg-red); }
+.tq-process__num { color: rgba(245, 241, 235, 0.35); }
+@media (max-width: 809px) {
+  .tq-process__track { left: 18px; transform: none; }
+}
+
+/* Italic display word (second word of two-word headings) */
+.tq-ital { font-style: italic; }
