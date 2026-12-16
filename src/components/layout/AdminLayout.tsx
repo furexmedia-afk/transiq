@@ -1,3 +1,4 @@
+import { isPreviewSession } from '@/lib/previewData'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   FileText,
@@ -90,6 +91,14 @@ export function AdminLayout() {
 
   return (
     <div className="skin-admin flex min-h-screen flex-col" style={GRID_BACKGROUND}>
+      {isPreviewSession() && (
+        <p
+          className="sticky top-0 z-30 bg-[var(--lg-lime)] px-4 py-2 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--lg-ink)]"
+          role="status"
+        >
+          Admin preview — sample data. Changes are not saved. Real sign-in activates when the API is deployed.
+        </p>
+      )}
       {/* Top bar */}
       <header className="sticky top-0 z-20 border-b border-ink/[0.06] bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6">

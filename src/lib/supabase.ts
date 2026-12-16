@@ -11,6 +11,7 @@
  */
 
 import type { ApiError, ApiResponse, Session, User } from '@/lib/supabaseTypes'
+import { isPreviewSession, previewQuery, previewUser, PREVIEW_USER_ID } from '@/lib/previewData'
 
 export type {
   ApiError,
@@ -239,6 +240,21 @@ class QueryBuilder<T = any> implements PromiseLike<ApiResponse<T>> {
   }
 
   private async execute(): Promise<ApiResponse<T>> {
+    if (isPreviewSession()) {
+      return previewQuery({
+        table: this.table,
+        method: this.method,
+        filters: this.filters,
+        orders: this.orders,
+        limitN: this.limitN,
+        offsetN: this.offsetN,
+        singleMode: this.singleMode,
+        returning: this.returning,
+        bodyValue: this.bodyValue,
+        isHead: this.isHead,
+        countMode: this.countMode,
+      }) as unknown as ApiResponse<T>
+    }
     const params = new URLSearchParams()
     if (this.wantSelect || this.returning || this.isHead) params.set('select', this.selectCols)
     for (const f of this.filters) {
@@ -469,6 +485,9 @@ export const supabase = {
     return new QueryBuilder<any>(table)
   },
   async rpc<T = any>(fn: string, args?: Record<string, unknown>): Promise<ApiResponse<T>> {
+    if (isPreviewSession()) {
+      return { data: [] as unknown as T, error: null, count: null }
+    }
     const res = await apiFetch(`/api/rpc/${fn}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -483,5 +502,22 @@ export const supabase = {
     },
   },
 }
+
+/**
+ * Admin preview: opens the staff portal with clearly-labeled sample data on
+ * static hosting. Real sign-in is unchanged and takes over once the API runs.
+ */
+export function enterPreviewAdmin(): void {
+  const user = previewUser()
+  writeStored({
+    access_token: 'preview-token',
+    refresh_token: '',
+    expires_at: Math.floor(Date.now() / 1000) + 3600,
+    user: user as unknown as User,
+  })
+  emitAuth('SIGNED_IN', toSession(readStored() as StoredSession))
+}
+
+export { isPreviewSession, PREVIEW_USER_ID }
 
 export type SupabaseClientLike = typeof supabase

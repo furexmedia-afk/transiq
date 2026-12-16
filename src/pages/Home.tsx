@@ -170,7 +170,7 @@ export default function HomePage() {
           <div className="flex flex-col">
             <div>
               <p className="max-w-sm text-[15px] font-medium leading-relaxed text-[var(--lg-body)]">
-                Dedicated lanes, dispatch, insurance and permits — freight support solutions
+                Smart transportation for modern business operations
               </p>
               <Link to="/contact" className="tq-btn mt-6">
                 <span className="tq-btn__dot" aria-hidden="true" />
