@@ -535,7 +535,7 @@ async function renderInsuranceApplicationPdf(input, logoPng) {
       plainCell(t.ownership, { size: 7.8 }),
       plainCell(t.value, { size: 7.8 }),
       plainCell(t.deductible, { size: 7.8 })
-    ]) : [[plainCell("\u2014"), plainCell("No trailers listed"), plainCell("\u2014"), plainCell("\u2014"), plainCell("\u2014")]]
+    ]) : [[plainCell(""), plainCell("No trailers listed"), plainCell(""), plainCell(""), plainCell("")]]
   );
   const driverWord = input.drivers.length === 1 ? "DRIVER" : "DRIVERS";
   L.sectionHeading("4", `Scheduled Commercial Drivers & Operator Screening (${input.drivers.length} ${driverWord})`);
@@ -562,7 +562,7 @@ async function renderInsuranceApplicationPdf(input, logoPng) {
         { text: dash(d.experience), size: 7, color: LABEL }
       ],
       plainCell(d.mvr, { size: 7.4 })
-    ]) : [[plainCell("\u2014"), plainCell("No drivers listed"), plainCell("\u2014"), plainCell("\u2014"), plainCell("\u2014"), plainCell("\u2014")]]
+    ]) : [[plainCell(""), plainCell("No drivers listed"), plainCell(""), plainCell(""), plainCell(""), plainCell("")]]
   );
   L.newPage();
   L.sectionHeading("5", "Requested Underwriting Limits & Operational Radius");
@@ -1167,7 +1167,7 @@ globalThis.__fnHandler = (async (req) => {
     ["Primary Commodity", submission.commodity || "\u2014"],
     ["Operating Radius", submission.operatingRadius || "\u2014"],
     ["Hazmat", submission.hazmat || "\u2014"],
-    ["Endorsements", submission.endorsements.length > 0 ? submission.endorsements.join(", ") : "Standard Policy Endorsements"],
+    ["Endorsements", submission.endorsements.join(", ")],
     ["Contact", `${submission.contactName || "\u2014"} \u2022 ${submission.contactPhone || "\u2014"} \u2022 ${contactEmail}`],
     ["Execution Date", executedShort],
     ["IP Address", clientIp(req) || "\u2014"],
@@ -1223,7 +1223,7 @@ globalThis.__fnHandler = (async (req) => {
       hazmat: submission.hazmat,
       contactName: submission.contactName,
       contactPhone: submission.contactPhone,
-      endorsements: submission.endorsements.join(", ") || "Standard Policy Endorsements",
+      endorsements: submission.endorsements.join(", "),
       signature: submission.signature,
       printName: submission.printName,
       companyName: COMPANY_LEGAL_NAME,
