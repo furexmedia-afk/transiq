@@ -503,7 +503,7 @@ function renderTemplate(html, values) {
 // _shared/company.ts
 var COMPANY_NAME = "KH Logistics LLC";
 var COMPANY_LEGAL_NAME = "KH LOGISTICS LLC";
-var COMPANY_ADDRESS = "PO Box 476, Willard, UT 84340";
+var COMPANY_ADDRESS = "105 Skyline Dr, Brigham City, UT 84302";
 var COMPANY_ADDRESS_UPPER = COMPANY_ADDRESS.toUpperCase();
 var COMPANY_MC = "MC-660560";
 var COMPANY_USDOT = "2243251";

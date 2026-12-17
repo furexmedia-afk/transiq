@@ -82,7 +82,7 @@ var init_company = __esm({
   "_shared/company.ts"() {
     COMPANY_NAME = "KH Logistics LLC";
     COMPANY_LEGAL_NAME = "KH LOGISTICS LLC";
-    COMPANY_ADDRESS = "PO Box 476, Willard, UT 84340";
+    COMPANY_ADDRESS = "105 Skyline Dr, Brigham City, UT 84302";
     COMPANY_ADDRESS_UPPER = COMPANY_ADDRESS.toUpperCase();
     COMPANY_MC = "MC-660560";
     COMPANY_USDOT = "2243251";

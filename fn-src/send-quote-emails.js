@@ -8,7 +8,7 @@ function escapeHtml(input) {
 // _shared/company.ts
 var COMPANY_NAME = "KH Logistics LLC";
 var COMPANY_LEGAL_NAME = "KH LOGISTICS LLC";
-var COMPANY_ADDRESS = "PO Box 476, Willard, UT 84340";
+var COMPANY_ADDRESS = "105 Skyline Dr, Brigham City, UT 84302";
 var COMPANY_ADDRESS_UPPER = COMPANY_ADDRESS.toUpperCase();
 var COMPANY_MC = "MC-660560";
 var COMPANY_USDOT = "2243251";
@@ -450,7 +450,7 @@ function formatSubmittedAt(date) {
     hour: "numeric",
     minute: "2-digit"
   }).format(date);
-  return `${datePart} at ${timePart} (Willard)`;
+  return `${datePart} at ${timePart} (Brigham City)`;
 }
 var shell = (title, inner) => `
 <div style="margin:0;padding:24px 12px;background:#f4f4f5;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
