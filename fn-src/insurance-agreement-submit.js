@@ -198,7 +198,7 @@ var decode = (b64) => {
   return bytes;
 };
 var safe = (value) => String(value ?? "").replace(/[\u0000-\u001f\t]/g, " ").replace(/\s+/g, " ").trim();
-var dash = (value) => safe(value) || "\u2014";
+var dash = (value) => safe(value);
 var fmtDate = (d) => new Intl.DateTimeFormat("en-US", { timeZone: "America/Denver", month: "short", day: "numeric", year: "numeric" }).format(d);
 var Layout = class {
   doc;
@@ -471,7 +471,7 @@ async function renderInsuranceApplicationPdf(input, logoPng) {
   L.sectionHeading("1", "Motor Carrier Profile & Terminal Location");
   drawGrid(L, [
     ["Legal Entity Name", input.legalName],
-    ["USDOT / MC Number", `USDOT ${input.usdot || "\u2014"} / ${input.mc || "\u2014"}`],
+    ["USDOT / MC Number", `USDOT ${input.usdot} / ${input.mc}`],
     ["Garaging / Terminal ZIP", input.garagingZip],
     ["Overnight Yard Security", input.yardSecurity]
   ]);
@@ -573,7 +573,7 @@ async function renderInsuranceApplicationPdf(input, logoPng) {
     ["Operating Radius", input.operatingRadius],
     ["Hazardous Materials Status", input.hazmat],
     ["Authorized Contact", `${input.contactName} (${formatPhone(input.contactPhone)})`],
-    ["Endorsements Requested", input.endorsements || "Standard Policy Endorsements"]
+    ["Endorsements Requested", input.endorsements]
   ], { boldValue: true });
   L.y -= 12;
   const fraudText = `Any person who knowingly and with intent to defraud any insurance company or other person files an application for insurance or statement of claim containing any materially false information, or conceals for the purpose of misleading, information concerning any fact material thereto, commits a fraudulent insurance act, which is a crime and subjects such person to criminal and substantial civil penalties. The applicant warrants that all information supplied in this application is true, accurate, and complete. Submission of this form constitutes explicit authorization for ${input.companyName} and participating underwriters to pull MVRs, SAFER safety ratings, and CAB risk reports.`;
@@ -652,7 +652,7 @@ function formatPhone(raw) {
   const d = String(raw ?? "").replace(/\D/g, "");
   if (d.length === 10) return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
   if (d.length === 11 && d.startsWith("1")) return `(${d.slice(1, 4)}) ${d.slice(4, 7)}-${d.slice(7)}`;
-  return safe(raw) || "\u2014";
+  return safe(raw);
 }
 function digitalId(input) {
   let hash = 2166136261;
