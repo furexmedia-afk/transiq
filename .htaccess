@@ -1,10 +1,14 @@
 RewriteEngine On
 RewriteBase /
 
-# SPA fallback: direct links & refreshes for client routes
+# SPA fallback: direct links & refreshes for client routes.
+# Serves the NEUTRAL app shell (spa.html) — never the homepage. Prerendered
+# public routes are real directories served directly; client-only routes
+# (agreements, admin, signing tokens, tracking deep links) mount into the
+# shell's branded skeleton with no homepage flash or homepage asset downloads.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /index.html [L]
+RewriteRule . /spa.html [L]
 
 <IfModule mod_expires.c>
   ExpiresActive On
