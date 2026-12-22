@@ -203,11 +203,11 @@ function buildLumperFeeEmail(args) {
             </table>
             <!-- Sign button (both copies \u2014 the owner's rule) -->
             ${signLink ? `
-            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;margin:0 0 12px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto 14px;">
               <tr>
-                <td align="center" style="padding:6px 0;">
+                <td align="center" bgcolor="#000000" style="background-color:#000000;border-radius:10px;">
                   <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="${safeLink}" arcsize="15%" stroke="false" fillcolor="#000000" style="height:46px;v-text-anchor:middle;width:340px;"><center style="color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;"><![endif]-->
-                  <a href="${safeLink}" target="_blank" style="display:inline-block;padding:14px 28px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:18px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:10px;">Click here to sign the Lumper Fee Agreement</a>
+                  <a href="${safeLink}" target="_blank" style="display:inline-block;padding:14px 28px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:18px;font-weight:bold;color:#ffffff;background-color:#000000;text-decoration:none;border-radius:10px;">Click here to sign the Lumper Fee Agreement</a>
                   <!--[if mso]></center></v:roundrect><![endif]-->
                 </td>
               </tr>

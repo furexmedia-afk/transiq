@@ -565,7 +565,7 @@ function buildEmailHtml(args) {
               <tr>
                 <td align="center" bgcolor="#000000" style="background-color:#000000;border-radius:10px;">
                   <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="${safeLink}" arcsize="15%" stroke="false" fillcolor="#000000" style="height:46px;v-text-anchor:middle;width:340px;"><center style="color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;"><![endif]-->
-                  <a href="${safeLink}" target="_blank" style="display:inline-block;padding:14px 28px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:18px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:10px;">Click here to sign the Rate Confirmation</a>
+                  <a href="${safeLink}" target="_blank" style="display:inline-block;padding:14px 28px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:18px;font-weight:bold;color:#ffffff;background-color:#000000;text-decoration:none;border-radius:10px;">Click here to sign the Rate Confirmation</a>
                   <!--[if mso]></center></v:roundrect><![endif]-->
                 </td>
               </tr>
