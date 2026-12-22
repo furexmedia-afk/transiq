@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// _shared/agreement_pdf.ts
+// ../kh-supabase/functions/_shared/agreement_pdf.ts
 var agreement_pdf_exports = {};
 __export(agreement_pdf_exports, {
   EXEC_LAYOUT: () => EXEC_LAYOUT,
@@ -302,7 +302,7 @@ async function stampAndCertify(unsignedBytes, meta, sig) {
 }
 var EXEC_LAYOUT, PAGE_W, PAGE_H, MARGIN, CONTENT_TOP, CONTENT_BOTTOM, RULE, INK, MUTED, WINANSI_SAFE, sanitize, ENTITY_MAP, decodeEntities, splitWords, fontFor, DocWriter;
 var init_agreement_pdf = __esm({
-  "_shared/agreement_pdf.ts"() {
+  "../kh-supabase/functions/_shared/agreement_pdf.ts"() {
     EXEC_LAYOUT = {
       sigLineX1: 76,
       sigLineX2: 519,
@@ -452,9 +452,9 @@ var init_agreement_pdf = __esm({
   }
 });
 
-// _shared/render_core.ts
+// ../kh-supabase/functions/_shared/render_core.ts
 var {  createClient  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
-// _shared/template.ts
+// ../kh-supabase/functions/_shared/template.ts
 function escapeHtml(input) {
   return input.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
@@ -466,7 +466,7 @@ function renderTemplate(html, values) {
   });
 }
 
-// _shared/company.ts
+// ../kh-supabase/functions/_shared/company.ts
 var COMPANY_NAME = "KH Logistics LLC";
 var COMPANY_LEGAL_NAME = "KH LOGISTICS LLC";
 var COMPANY_ADDRESS = "105 Skyline Dr, Brigham City, UT 84302";
@@ -567,7 +567,7 @@ async function loadCompanyProfile(admin) {
   }
 }
 
-// _shared/render_core.ts
+// ../kh-supabase/functions/_shared/render_core.ts
 function serviceClient() {
   const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -630,7 +630,7 @@ async function renderAndStore(admin, agreement, { force = false } = {}) {
   return { path, pageCount, already: false };
 }
 
-// _shared/staff_auth.ts
+// ../kh-supabase/functions/_shared/staff_auth.ts
 var {  createClient: createClient2  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 async function requireStaffRole(req, roles = ["owner", "dispatch"]) {
   const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
@@ -664,7 +664,7 @@ function jsonError(message, status) {
   });
 }
 
-// _shared/agreement_link_email.ts
+// ../kh-supabase/functions/_shared/agreement_link_email.ts
 var telHref = (phone) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 function buildAgreementLinkEmail(args) {
   const { company } = args;
@@ -725,7 +725,7 @@ function buildAgreementLinkEmail(args) {
   return { subject, html };
 }
 
-// _shared/mail_message.ts
+// ../kh-supabase/functions/_shared/mail_message.ts
 function htmlToText(html) {
   let text = String(html ?? "");
   text = text.replace(/<(script|style)[\s\S]*?<\/\1>/gi, "");
@@ -759,11 +759,11 @@ function scrubSecrets(message, secrets) {
   return out;
 }
 
-// _shared/mail_routing.ts
+// ../kh-supabase/functions/_shared/mail_routing.ts
 var FLOW_MAILBOX = {
-  billing: "billing@shipwithkhlogistics.com",
-  onboarding: "onboarding@shipwithkhlogistics.com",
-  support: "support@shipwithkhlogistics.com",
+  billing: "billing@movewithkhlogistics.com",
+  onboarding: "onboarding@movewithkhlogistics.com",
+  support: "support@movewithkhlogistics.com",
   /**
    * notifications@ — the SENDER for owner copies (round 15). Owner mail used to
    * leave the same mailbox it was delivered to (onboarding@ → onboarding@),
@@ -772,7 +772,7 @@ var FLOW_MAILBOX = {
    * Reply-To = client. Needs SMTP_PASS_NOTIFICATIONS in Supabase once the
    * mailbox exists in hPanel.
    */
-  notifications: "notifications@shipwithkhlogistics.com"
+  notifications: "notifications@movewithkhlogistics.com"
 };
 var MAIL_FROM_NAME = COMPANY_NAME;
 var read = (key) => (Deno.env.get(key) ?? "").trim();
@@ -789,7 +789,7 @@ function mailboxFor(flow, profile) {
   return FLOW_MAILBOX[flow];
 }
 
-// _shared/smtp_mail.ts
+// ../kh-supabase/functions/_shared/smtp_mail.ts
 var DEFAULT_HOST = "smtp.hostinger.com";
 var PORT = 465;
 function smtpConfigFor(flow = "billing", profile) {
@@ -896,7 +896,7 @@ async function sendSmtpMail(message, flow = "billing", profile) {
   }
 }
 
-// _shared/email_jobs.ts
+// ../kh-supabase/functions/_shared/email_jobs.ts
 var isUniqueViolation = (error) => Boolean(error) && ((error?.code ?? "") === "23505" || /duplicate key/i.test(error?.message ?? ""));
 async function claimJobSlot(args) {
   const key = args.isTest || args.bypassIdempotency ? null : buildIdempotencyKey({
@@ -1013,12 +1013,12 @@ async function runEmailJob(request) {
   return { kind: "failed", jobId: claim.jobId, error: result.error };
 }
 
-// _shared/send_agreement_email.ts
+// ../kh-supabase/functions/_shared/send_agreement_email.ts
 var s = (value) => String(value ?? "").trim();
 async function sendAgreementEmail(args) {
   const admin = args.admin ?? serviceClient();
   const { data: agreement, error } = await admin.from("agreements").select("id, carrier_id, field_snapshot, sign_token, token_expires_at, revision, status, signed_pdf_path").eq("id", args.agreementId).maybeSingle();
-  const siteUrl = (Deno.env.get("PUBLIC_SITE_URL") ?? "https://shipwithkhlogistics.com").replace(/\/+$/, "");
+  const siteUrl = (Deno.env.get("PUBLIC_SITE_URL") ?? "https://movewithkhlogistics.com").replace(/\/+$/, "");
   const failEarly = (jobError) => ({
     outcome: { kind: "failed", jobId: 0, error: jobError },
     recipient: "",
@@ -1088,7 +1088,7 @@ async function sendAgreementEmail(args) {
   return { outcome, recipient, link, linkExpiresAt };
 }
 
-// send-agreement/index.ts
+// ../kh-supabase/functions/send-agreement/index.ts
 var corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -1159,7 +1159,7 @@ globalThis.__fnHandler = (async (req) => {
       return json({ error: "Agreement changed state while sending \u2014 please retry." }, 409);
     }
   }
-  const siteUrl = (Deno.env.get("PUBLIC_SITE_URL") ?? "https://shipwithkhlogistics.com").replace(/\/+$/, "");
+  const siteUrl = (Deno.env.get("PUBLIC_SITE_URL") ?? "https://movewithkhlogistics.com").replace(/\/+$/, "");
   const link = `${siteUrl}/sign/agreement/${token}`;
   const result = isTest ? await sendAgreementEmail({ admin, agreementId: record.id, actor: auth.userId, testTo: auth.email }) : await sendAgreementEmail({ admin, agreementId: record.id, actor: auth.userId, resend: true });
   const response = {

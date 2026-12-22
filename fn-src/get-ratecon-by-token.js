@@ -1,6 +1,6 @@
-// _shared/render_core.ts
+// ../kh-supabase/functions/_shared/render_core.ts
 var {  createClient  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
-// _shared/company.ts
+// ../kh-supabase/functions/_shared/company.ts
 var COMPANY_NAME = "KH Logistics LLC";
 var COMPANY_LEGAL_NAME = "KH LOGISTICS LLC";
 var COMPANY_ADDRESS = "105 Skyline Dr, Brigham City, UT 84302";
@@ -101,7 +101,7 @@ async function loadCompanyProfile(admin) {
   }
 }
 
-// _shared/render_core.ts
+// ../kh-supabase/functions/_shared/render_core.ts
 function serviceClient() {
   const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -111,7 +111,7 @@ function serviceClient() {
   });
 }
 
-// _shared/public_rate_limit.ts
+// ../kh-supabase/functions/_shared/public_rate_limit.ts
 function clientIp(req) {
   const xff = req.headers.get("x-forwarded-for") ?? "";
   const first = xff.split(",")[0]?.trim();
@@ -135,7 +135,7 @@ async function withinRateLimit(ip) {
   }
 }
 
-// _shared/ratecon_blocks.ts
+// ../kh-supabase/functions/_shared/ratecon_blocks.ts
 var RATE_CON_BLOCK_KEYS = [
   "special_instructions",
   "remarks",
@@ -172,7 +172,7 @@ async function loadTemplateBlocks(admin, templateVersion) {
   return { ok: true, blocks };
 }
 
-// _shared/ratecon_pdf.ts
+// ../kh-supabase/functions/_shared/ratecon_pdf.ts
 var {  PDFDocument, rgb  } = globalThis.__deps["npm:pdf-lib@1.17.1"]
 var fontkit = globalThis.__deps["npm:@pdf-lib/fontkit@1.1.1"].default
 var PAGE_W = 612;
@@ -270,7 +270,7 @@ function parseBlockHtml(htmlRaw) {
   return blocks;
 }
 
-// get-ratecon-by-token/index.ts
+// ../kh-supabase/functions/get-ratecon-by-token/index.ts
 var corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",

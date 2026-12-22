@@ -1,11 +1,11 @@
-// _shared/render_core.ts
+// ../kh-supabase/functions/_shared/render_core.ts
 var {  createClient  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
-// _shared/template.ts
+// ../kh-supabase/functions/_shared/template.ts
 function escapeHtml(input) {
   return input.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
-// _shared/company.ts
+// ../kh-supabase/functions/_shared/company.ts
 var COMPANY_NAME = "KH Logistics LLC";
 var COMPANY_LEGAL_NAME = "KH LOGISTICS LLC";
 var COMPANY_ADDRESS = "105 Skyline Dr, Brigham City, UT 84302";
@@ -24,7 +24,7 @@ var telHref = (phone) => {
   return `tel:${digits}`;
 };
 var COMPANY_PHONES_LINE = COMPANY_PHONES.join(" \xB7 ");
-var QUOTE_OWNER_EMAIL = "onboarding@shipwithkhlogistics.com";
+var QUOTE_OWNER_EMAIL = "onboarding@movewithkhlogistics.com";
 function quoteOwnerEmail(profile) {
   const looksLikeEmail2 = (v) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
   const fromEnv = (Deno.env.get("QUOTE_OWNER_EMAIL") ?? "").trim();
@@ -121,7 +121,7 @@ async function loadCompanyProfile(admin) {
   }
 }
 
-// _shared/render_core.ts
+// ../kh-supabase/functions/_shared/render_core.ts
 function serviceClient() {
   const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -131,7 +131,7 @@ function serviceClient() {
   });
 }
 
-// _shared/mail_message.ts
+// ../kh-supabase/functions/_shared/mail_message.ts
 function htmlToText(html) {
   let text = String(html ?? "");
   text = text.replace(/<(script|style)[\s\S]*?<\/\1>/gi, "");
@@ -165,11 +165,11 @@ function scrubSecrets(message, secrets) {
   return out;
 }
 
-// _shared/mail_routing.ts
+// ../kh-supabase/functions/_shared/mail_routing.ts
 var FLOW_MAILBOX = {
-  billing: "billing@shipwithkhlogistics.com",
-  onboarding: "onboarding@shipwithkhlogistics.com",
-  support: "support@shipwithkhlogistics.com",
+  billing: "billing@movewithkhlogistics.com",
+  onboarding: "onboarding@movewithkhlogistics.com",
+  support: "support@movewithkhlogistics.com",
   /**
    * notifications@ — the SENDER for owner copies (round 15). Owner mail used to
    * leave the same mailbox it was delivered to (onboarding@ → onboarding@),
@@ -178,7 +178,7 @@ var FLOW_MAILBOX = {
    * Reply-To = client. Needs SMTP_PASS_NOTIFICATIONS in Supabase once the
    * mailbox exists in hPanel.
    */
-  notifications: "notifications@shipwithkhlogistics.com"
+  notifications: "notifications@movewithkhlogistics.com"
 };
 var MAIL_FROM_NAME = COMPANY_NAME;
 var read = (key) => (Deno.env.get(key) ?? "").trim();
@@ -195,7 +195,7 @@ function mailboxFor(flow, profile) {
   return FLOW_MAILBOX[flow];
 }
 
-// _shared/smtp_mail.ts
+// ../kh-supabase/functions/_shared/smtp_mail.ts
 var DEFAULT_HOST = "smtp.hostinger.com";
 var PORT = 465;
 function smtpConfigFor(flow = "billing", profile) {
@@ -302,7 +302,7 @@ async function sendSmtpMail(message, flow = "billing", profile) {
   }
 }
 
-// _shared/email_jobs.ts
+// ../kh-supabase/functions/_shared/email_jobs.ts
 async function logTerminalFailure(admin, args) {
   const { error: insertError } = await admin.from("job_log").insert({
     type: args.type,
@@ -437,7 +437,7 @@ async function runEmailJobsInParallel(requests) {
   return await Promise.all(requests.map((request) => runEmailJob(request)));
 }
 
-// _shared/quote_email.ts
+// ../kh-supabase/functions/_shared/quote_email.ts
 function formatSubmittedAt(date) {
   const datePart = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Denver",
@@ -568,7 +568,7 @@ async function sendQuoteEmails(admin, quote, ctx = {}) {
   }
 }
 
-// send-quote-emails/index.ts
+// ../kh-supabase/functions/send-quote-emails/index.ts
 var json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 globalThis.__fnHandler = (async (req) => {
   if (req.method !== "POST") return json({ ok: false, error: "Method not allowed." }, 405);

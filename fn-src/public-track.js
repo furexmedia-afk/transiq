@@ -1,4 +1,4 @@
-// public-track/index.ts
+// ../kh-supabase/functions/public-track/index.ts
 var {  createClient  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 var corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -93,7 +93,7 @@ async function geocode(address) {
       const res = await timed(
         `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(variant)}`,
         6e3,
-        { "Accept-Language": "en", "User-Agent": "shipwithkhlogistics.com tracking" }
+        { "Accept-Language": "en", "User-Agent": "movewithkhlogistics.com tracking" }
       );
       if (!res.ok) break;
       const hits = await res.json();

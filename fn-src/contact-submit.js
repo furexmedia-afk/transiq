@@ -37,7 +37,7 @@ var transports = /* @__PURE__ */ new Map();
 function onboardingMailbox() {
   const env = read("MAIL_FROM_ONBOARDING");
   if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(env)) return env;
-  return "onboarding@shipwithkhlogistics.com";
+  return "onboarding@movewithkhlogistics.com";
 }
 function onboardingPass() {
   return read("SMTP_PASS_ONBOARDING") || read("SMTP_PASS");

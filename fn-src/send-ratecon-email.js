@@ -13,7 +13,7 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// _shared/mail_message.ts
+// ../kh-supabase/functions/_shared/mail_message.ts
 function htmlToText(html) {
   let text = String(html ?? "");
   text = text.replace(/<(script|style)[\s\S]*?<\/\1>/gi, "");
@@ -56,11 +56,11 @@ function bytesToBase64(buffer) {
   return btoa(binary);
 }
 var init_mail_message = __esm({
-  "_shared/mail_message.ts"() {
+  "../kh-supabase/functions/_shared/mail_message.ts"() {
   }
 });
 
-// _shared/company.ts
+// ../kh-supabase/functions/_shared/company.ts
 function displayIdentity(value) {
   const s3 = String(value ?? "").trim();
   if (!s3) return "";
@@ -126,7 +126,7 @@ async function loadCompanyProfile(admin) {
 }
 var COMPANY_NAME, COMPANY_LEGAL_NAME, COMPANY_ADDRESS, COMPANY_ADDRESS_UPPER, COMPANY_MC, COMPANY_USDOT, COMPANY_FILE_NAME, AUTHORITY_LINE, COMPANY_PHONES, COMPANY_PHONE_PRIMARY, AUTHORITY_PHONE_LINE, COMPANY_PHONES_LINE, LEGACY_IDENTITY_RE, FALLBACK_COMPANY, TTL_MIN, TTL_MAX, clampTtl, CHROME_COLUMNS, EMAIL_COLUMNS;
 var init_company = __esm({
-  "_shared/company.ts"() {
+  "../kh-supabase/functions/_shared/company.ts"() {
     COMPANY_NAME = "KH Logistics LLC";
     COMPANY_LEGAL_NAME = "KH LOGISTICS LLC";
     COMPANY_ADDRESS = "105 Skyline Dr, Brigham City, UT 84302";
@@ -166,7 +166,7 @@ var init_company = __esm({
   }
 });
 
-// _shared/mail_routing.ts
+// ../kh-supabase/functions/_shared/mail_routing.ts
 function mailboxFor(flow, profile) {
   const key = `MAIL_FROM_${flow.toUpperCase()}`;
   const fromEnv = read(key);
@@ -193,12 +193,12 @@ function uniqueEmails(list) {
 }
 var FLOW_MAILBOX, MAIL_FROM_NAME, read, looksLikeEmail;
 var init_mail_routing = __esm({
-  "_shared/mail_routing.ts"() {
+  "../kh-supabase/functions/_shared/mail_routing.ts"() {
     init_company();
     FLOW_MAILBOX = {
-      billing: "billing@shipwithkhlogistics.com",
-      onboarding: "onboarding@shipwithkhlogistics.com",
-      support: "support@shipwithkhlogistics.com",
+      billing: "billing@movewithkhlogistics.com",
+      onboarding: "onboarding@movewithkhlogistics.com",
+      support: "support@movewithkhlogistics.com",
       /**
        * notifications@ — the SENDER for owner copies (round 15). Owner mail used to
        * leave the same mailbox it was delivered to (onboarding@ → onboarding@),
@@ -207,7 +207,7 @@ var init_mail_routing = __esm({
        * Reply-To = client. Needs SMTP_PASS_NOTIFICATIONS in Supabase once the
        * mailbox exists in hPanel.
        */
-      notifications: "notifications@shipwithkhlogistics.com"
+      notifications: "notifications@movewithkhlogistics.com"
     };
     MAIL_FROM_NAME = COMPANY_NAME;
     read = (key) => (Deno.env.get(key) ?? "").trim();
@@ -215,7 +215,7 @@ var init_mail_routing = __esm({
   }
 });
 
-// _shared/smtp_mail.ts
+// ../kh-supabase/functions/_shared/smtp_mail.ts
 function smtpConfigFor(flow = "billing", profile) {
   const read2 = (key) => (Deno.env.get(key) ?? "").trim();
   const host = read2("SMTP_HOST") || DEFAULT_HOST;
@@ -320,7 +320,7 @@ async function sendSmtpMail(message, flow = "billing", profile) {
 }
 var DEFAULT_HOST, PORT, transports;
 var init_smtp_mail = __esm({
-  "_shared/smtp_mail.ts"() {
+  "../kh-supabase/functions/_shared/smtp_mail.ts"() {
     init_mail_message();
     init_mail_routing();
     DEFAULT_HOST = "smtp.hostinger.com";
@@ -329,7 +329,7 @@ var init_smtp_mail = __esm({
   }
 });
 
-// _shared/pipeline.ts
+// ../kh-supabase/functions/_shared/pipeline.ts
 var {  createClient: createClient2  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 function alertRecipient() {
   const fromEnv = (Deno.env.get("ALERT_EMAIL") ?? "").trim();
@@ -456,24 +456,24 @@ async function waitForRateconPdf(admin, rateconId, timeoutMs = 45e3) {
 }
 var EMAIL_TYPES, ALERT_FALLBACK;
 var init_pipeline = __esm({
-  "_shared/pipeline.ts"() {
+  "../kh-supabase/functions/_shared/pipeline.ts"() {
     init_smtp_mail();
     init_company();
     EMAIL_TYPES = ["ratecon_email", "signed_copy_email", "quote_email", "agreement_email", "delivery_email", "pipeline_alert"];
-    ALERT_FALLBACK = "onboarding@shipwithkhlogistics.com";
+    ALERT_FALLBACK = "onboarding@movewithkhlogistics.com";
   }
 });
 
-// _shared/template.ts
+// ../kh-supabase/functions/_shared/template.ts
 function escapeHtml(input) {
   return input.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 var init_template = __esm({
-  "_shared/template.ts"() {
+  "../kh-supabase/functions/_shared/template.ts"() {
   }
 });
 
-// _shared/render_core.ts
+// ../kh-supabase/functions/_shared/render_core.ts
 var {  createClient: createClient3  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 function serviceClient() {
   const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
@@ -484,13 +484,13 @@ function serviceClient() {
   });
 }
 var init_render_core = __esm({
-  "_shared/render_core.ts"() {
+  "../kh-supabase/functions/_shared/render_core.ts"() {
     init_template();
     init_company();
   }
 });
 
-// _shared/ratecon_email.ts
+// ../kh-supabase/functions/_shared/ratecon_email.ts
 function buildEmailHtml(args) {
   const { company, carrierName, pro, snapshot, signLink } = args;
   const esc = escapeHtml;
@@ -608,7 +608,7 @@ function buildEmailHtml(args) {
 }
 var s, fmtMoney, fmtAppointment, telHref;
 var init_ratecon_email = __esm({
-  "_shared/ratecon_email.ts"() {
+  "../kh-supabase/functions/_shared/ratecon_email.ts"() {
     init_template();
     s = (value) => String(value ?? "").trim();
     fmtMoney = (cents) => {
@@ -634,7 +634,7 @@ var init_ratecon_email = __esm({
   }
 });
 
-// _shared/email_jobs.ts
+// ../kh-supabase/functions/_shared/email_jobs.ts
 async function claimJobSlot(args) {
   const key = args.isTest || args.bypassIdempotency ? null : buildIdempotencyKey({
     type: args.type,
@@ -751,14 +751,14 @@ async function runEmailJob(request) {
 }
 var isUniqueViolation;
 var init_email_jobs = __esm({
-  "_shared/email_jobs.ts"() {
+  "../kh-supabase/functions/_shared/email_jobs.ts"() {
     init_mail_message();
     init_smtp_mail();
     isUniqueViolation = (error) => Boolean(error) && ((error?.code ?? "") === "23505" || /duplicate key/i.test(error?.message ?? ""));
   }
 });
 
-// _shared/send_ratecon_email.ts
+// ../kh-supabase/functions/_shared/send_ratecon_email.ts
 var send_ratecon_email_exports = {};
 __export(send_ratecon_email_exports, {
   sendRateconEmail: () => sendRateconEmail
@@ -801,7 +801,7 @@ async function sendRateconEmail(args) {
   let token = s2(row.sign_token);
   let expiresAt = row.token_expires_at ? new Date(String(row.token_expires_at)) : null;
   const tokenReusable = token !== "" && expiresAt !== null && !Number.isNaN(expiresAt.getTime()) && expiresAt.getTime() > now && Number(row.sign_token_revision ?? -1) === revision;
-  const siteUrl = (Deno.env.get("PUBLIC_SITE_URL") ?? "https://shipwithkhlogistics.com").replace(/\/+$/, "");
+  const siteUrl = (Deno.env.get("PUBLIC_SITE_URL") ?? "https://movewithkhlogistics.com").replace(/\/+$/, "");
   if (!tokenReusable) {
     token = randomHex(32);
     expiresAt = new Date(now + ttlDays * 864e5);
@@ -934,7 +934,7 @@ async function sendRateconEmail(args) {
 }
 var s2, randomHex;
 var init_send_ratecon_email = __esm({
-  "_shared/send_ratecon_email.ts"() {
+  "../kh-supabase/functions/_shared/send_ratecon_email.ts"() {
     init_render_core();
     init_pipeline();
     init_company();
@@ -951,7 +951,7 @@ var init_send_ratecon_email = __esm({
   }
 });
 
-// _shared/staff_auth.ts
+// ../kh-supabase/functions/_shared/staff_auth.ts
 var {  createClient  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 function jsonError(message, status) {
   return new Response(JSON.stringify({ error: message }), {
@@ -960,7 +960,7 @@ function jsonError(message, status) {
   });
 }
 
-// send-ratecon-email/index.ts
+// ../kh-supabase/functions/send-ratecon-email/index.ts
 init_pipeline();
 init_render_core();
 var corsHeaders = {

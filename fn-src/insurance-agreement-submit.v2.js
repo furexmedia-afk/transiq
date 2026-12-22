@@ -24,7 +24,7 @@ var telHref = (phone) => {
   return `tel:${digits}`;
 };
 var COMPANY_PHONES_LINE = COMPANY_PHONES.join(" \xB7 ");
-var INSURANCE_OWNER_EMAIL = "onboarding@shipwithkhlogistics.com";
+var INSURANCE_OWNER_EMAIL = "onboarding@movewithkhlogistics.com";
 function insuranceOwnerEmail(profile) {
   const looksLikeEmail2 = (v) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
   const fromEnv = (Deno.env.get("INSURANCE_OWNER_EMAIL") ?? "").trim();
@@ -1047,7 +1047,7 @@ function drawHeader(c) {
   const lines = [
     ["KH LOGISTICS LLC", 10.6, c.fonts.b],
     ["USDOT 2243251 \xB7 MC-660560", 8.2, c.fonts.r],
-    ["onboarding@shipwithkhlogistics.com", 8.2, c.fonts.r]
+    ["onboarding@movewithkhlogistics.com", 8.2, c.fonts.r]
   ];
   let yy = PAGE_H2 - 40;
   for (const [text, size, font] of lines) {
@@ -1082,7 +1082,7 @@ function drawPage1(c, inp) {
   c.cell(0, y, 88.5, 19.2, "Submitting Agency:", { bg: TAN, color: INK2 });
   c.cell(88.5, y, 209.5, 19.2, "KH LOGISTICS LLC \xB7 105 Skyline Dr, Brigham City, UT 84302", { size: 6.6 });
   c.cell(298, y, 78, 19.2, "Contact Person:", { bg: TAN, color: INK2 });
-  c.cell(376, y, 177, 19.2, "(801) 251-6254 \xB7 onboarding@shipwithkhlogistics.com", { size: 6.2 });
+  c.cell(376, y, 177, 19.2, "(801) 251-6254 \xB7 onboarding@movewithkhlogistics.com", { size: 6.2 });
   y += 19.2;
   y += 6.2;
   y = c.bar(y, "Applicant Information", 17.9);
@@ -1742,9 +1742,9 @@ function bytesToBase64(buffer) {
 
 // ../kh-supabase/functions/_shared/mail_routing.ts
 var FLOW_MAILBOX = {
-  billing: "billing@shipwithkhlogistics.com",
-  onboarding: "onboarding@shipwithkhlogistics.com",
-  support: "support@shipwithkhlogistics.com",
+  billing: "billing@movewithkhlogistics.com",
+  onboarding: "onboarding@movewithkhlogistics.com",
+  support: "support@movewithkhlogistics.com",
   /**
    * notifications@ — the SENDER for owner copies (round 15). Owner mail used to
    * leave the same mailbox it was delivered to (onboarding@ → onboarding@),
@@ -1753,7 +1753,7 @@ var FLOW_MAILBOX = {
    * Reply-To = client. Needs SMTP_PASS_NOTIFICATIONS in Supabase once the
    * mailbox exists in hPanel.
    */
-  notifications: "notifications@shipwithkhlogistics.com"
+  notifications: "notifications@movewithkhlogistics.com"
 };
 var MAIL_FROM_NAME = COMPANY_NAME;
 var read = (key) => (Deno.env.get(key) ?? "").trim();

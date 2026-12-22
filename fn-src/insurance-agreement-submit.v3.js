@@ -24,7 +24,7 @@ var telHref = (phone) => {
   return `tel:${digits}`;
 };
 var COMPANY_PHONES_LINE = COMPANY_PHONES.join(" \xB7 ");
-var INSURANCE_OWNER_EMAIL = "onboarding@shipwithkhlogistics.com";
+var INSURANCE_OWNER_EMAIL = "onboarding@movewithkhlogistics.com";
 function insuranceOwnerEmail(profile) {
   const looksLikeEmail2 = (v) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
   const fromEnv = (Deno.env.get("INSURANCE_OWNER_EMAIL") ?? "").trim();
@@ -962,7 +962,7 @@ async function renderAtuApplicationPdf(input) {
   set("signature_date", signedDate);
   set("legacy_agent_signature", "KH Logistics LLC");
   set("legacy_agent_date", signedDate);
-  set("consent_record", `Ref ${input.ref} \xB7 submitted via shipwithkhlogistics.com \xB7 ${input.executedAt.toISOString()}`);
+  set("consent_record", `Ref ${input.ref} \xB7 submitted via movewithkhlogistics.com \xB7 ${input.executedAt.toISOString()}`);
   const extraV = input.vehicles.slice(5);
   const extraT = input.trailers.slice(5);
   const extraD = input.drivers.slice(6);
@@ -1051,9 +1051,9 @@ function bytesToBase64(buffer) {
 
 // ../kh-supabase/functions/_shared/mail_routing.ts
 var FLOW_MAILBOX = {
-  billing: "billing@shipwithkhlogistics.com",
-  onboarding: "onboarding@shipwithkhlogistics.com",
-  support: "support@shipwithkhlogistics.com",
+  billing: "billing@movewithkhlogistics.com",
+  onboarding: "onboarding@movewithkhlogistics.com",
+  support: "support@movewithkhlogistics.com",
   /**
    * notifications@ — the SENDER for owner copies (round 15). Owner mail used to
    * leave the same mailbox it was delivered to (onboarding@ → onboarding@),
@@ -1062,7 +1062,7 @@ var FLOW_MAILBOX = {
    * Reply-To = client. Needs SMTP_PASS_NOTIFICATIONS in Supabase once the
    * mailbox exists in hPanel.
    */
-  notifications: "notifications@shipwithkhlogistics.com"
+  notifications: "notifications@movewithkhlogistics.com"
 };
 var MAIL_FROM_NAME = COMPANY_NAME;
 var read = (key) => (Deno.env.get(key) ?? "").trim();

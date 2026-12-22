@@ -156,7 +156,7 @@ var transports = /* @__PURE__ */ new Map();
 function dispatchMailbox() {
   const env = read("MAIL_FROM_DISPATCH");
   if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(env)) return env;
-  return "billing@shipwithkhlogistics.com";
+  return "billing@movewithkhlogistics.com";
 }
 function dispatchPass() {
   return read("SMTP_PASS_DISPATCH") || read("SMTP_PASS_BILLING") || read("SMTP_PASS");
@@ -295,7 +295,7 @@ function composePdfData(a, idDisplay, signed) {
   };
 }
 function signUrlFor(token) {
-  const base = read("PUBLIC_SITE_URL") || "https://shipwithkhlogistics.com";
+  const base = read("PUBLIC_SITE_URL") || "https://movewithkhlogistics.com";
   return base.replace(/\/+$/, "") + "/sign/dispatch/" + encodeURIComponent(token);
 }
 function fmtSignedAt(value) {
