@@ -8,7 +8,7 @@ var __esm = (fn, res, err) => function __init() {
   }
 };
 
-// ../kh-supabase/functions/_shared/agreement_pdf.ts
+// kh-supabase/functions/_shared/agreement_pdf.ts
 var {  PDFDocument, StandardFonts, rgb  } = globalThis.__deps["npm:pdf-lib@1.17.1"]
 async function makeFonts(doc) {
   const [regular, bold, italic, boldItalic, mono] = await Promise.all([
@@ -126,7 +126,7 @@ async function stampAndCertify(unsignedBytes, meta, sig) {
 }
 var EXEC_LAYOUT, PAGE_W, PAGE_H, MARGIN, CONTENT_TOP, RULE, INK, MUTED, WINANSI_SAFE, sanitize;
 var init_agreement_pdf = __esm({
-  "../kh-supabase/functions/_shared/agreement_pdf.ts"() {
+  "kh-supabase/functions/_shared/agreement_pdf.ts"() {
     EXEC_LAYOUT = {
       sigLineX1: 76,
       sigLineX2: 519,
@@ -160,7 +160,7 @@ var init_agreement_pdf = __esm({
   }
 });
 
-// ../kh-supabase/functions/_shared/template.ts
+// kh-supabase/functions/_shared/template.ts
 function escapeHtml(input) {
   return input.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
@@ -172,9 +172,9 @@ function renderTemplate(html, values) {
   });
 }
 
-// ../kh-supabase/functions/_shared/render_core.ts
+// kh-supabase/functions/_shared/render_core.ts
 var {  createClient  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
-// ../kh-supabase/functions/_shared/company.ts
+// kh-supabase/functions/_shared/company.ts
 var COMPANY_NAME = "KH Logistics LLC";
 var COMPANY_LEGAL_NAME = "KH LOGISTICS LLC";
 var COMPANY_ADDRESS = "105 Skyline Dr, Brigham City, UT 84302";
@@ -275,7 +275,7 @@ async function loadCompanyProfile(admin) {
   }
 }
 
-// ../kh-supabase/functions/_shared/render_core.ts
+// kh-supabase/functions/_shared/render_core.ts
 function serviceClient() {
   const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -310,10 +310,10 @@ function signedPath(agreement) {
   return `agreements/${agreement.id}/v${agreement.revision}-signed.pdf`;
 }
 
-// ../kh-supabase/functions/agreement-sign/index.ts
+// kh-supabase/functions/agreement-sign/index.ts
 init_agreement_pdf();
 
-// ../kh-supabase/functions/_shared/public_rate_limit.ts
+// kh-supabase/functions/_shared/public_rate_limit.ts
 function clientIp(req) {
   const xff = req.headers.get("x-forwarded-for") ?? "";
   const first = xff.split(",")[0]?.trim();
@@ -337,7 +337,7 @@ async function withinRateLimit(ip) {
   }
 }
 
-// ../kh-supabase/functions/_shared/mail_routing.ts
+// kh-supabase/functions/_shared/mail_routing.ts
 var FLOW_MAILBOX = {
   billing: "billing@movewithkhlogistics.com",
   onboarding: "onboarding@movewithkhlogistics.com",
@@ -367,7 +367,7 @@ function mailboxFor(flow, profile) {
   return FLOW_MAILBOX[flow];
 }
 
-// ../kh-supabase/functions/_shared/ratecon_pdf.ts
+// kh-supabase/functions/_shared/ratecon_pdf.ts
 var {  PDFDocument: PDFDocument2, rgb: rgb2  } = globalThis.__deps["npm:pdf-lib@1.17.1"]
 var fontkit = globalThis.__deps["npm:@pdf-lib/fontkit@1.1.1"].default
 var PAGE_W2 = 612;
@@ -415,7 +415,7 @@ function confirmationParts(date) {
   };
 }
 
-// ../kh-supabase/functions/_shared/ratecon_signed_email.ts
+// kh-supabase/functions/_shared/ratecon_signed_email.ts
 var telHref = (phone) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 function buildSignedConfirmationEmail(args) {
   const { company, copy } = args;
@@ -494,7 +494,7 @@ function buildSignedConfirmationEmail(args) {
   return { subject, html };
 }
 
-// ../kh-supabase/functions/_shared/agreement_signed_email.ts
+// kh-supabase/functions/_shared/agreement_signed_email.ts
 var telHref2 = (phone) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 function buildAgreementSignedEmail(args) {
   const { company, copy } = args;
@@ -556,7 +556,7 @@ function buildAgreementSignedEmail(args) {
   return { subject, html };
 }
 
-// ../kh-supabase/functions/_shared/mail_message.ts
+// kh-supabase/functions/_shared/mail_message.ts
 function htmlToText(html) {
   let text = String(html ?? "");
   text = text.replace(/<(script|style)[\s\S]*?<\/\1>/gi, "");
@@ -599,7 +599,7 @@ function bytesToBase64(buffer) {
   return btoa(binary);
 }
 
-// ../kh-supabase/functions/_shared/smtp_mail.ts
+// kh-supabase/functions/_shared/smtp_mail.ts
 var DEFAULT_HOST = "smtp.hostinger.com";
 var PORT = 465;
 function smtpConfigFor(flow = "billing", profile) {
@@ -706,7 +706,7 @@ async function sendSmtpMail(message, flow = "billing", profile) {
   }
 }
 
-// ../kh-supabase/functions/_shared/email_jobs.ts
+// kh-supabase/functions/_shared/email_jobs.ts
 async function logTerminalFailure(admin, args) {
   const { error: insertError } = await admin.from("job_log").insert({
     type: args.type,
@@ -838,7 +838,7 @@ async function runEmailJob(request) {
   return { kind: "failed", jobId: claim.jobId, error: result.error };
 }
 
-// ../kh-supabase/functions/_shared/send_signed_copy_email.ts
+// kh-supabase/functions/_shared/send_signed_copy_email.ts
 var BILLING_INBOX = mailboxFor("billing");
 var ONBOARDING_INBOX = mailboxFor("onboarding");
 var s = (value) => String(value ?? "").trim();
@@ -943,7 +943,7 @@ async function sendSignedCopyEmail(args) {
   });
 }
 
-// ../kh-supabase/functions/agreement-sign/index.ts
+// kh-supabase/functions/agreement-sign/index.ts
 var corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",

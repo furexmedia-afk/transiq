@@ -1,4 +1,4 @@
-// ../kh-supabase/functions/public-track/index.ts
+// kh-supabase/functions/public-track/index.ts
 var {  createClient  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 var corsHeaders = {
   "Access-Control-Allow-Origin": "*",

@@ -1,6 +1,6 @@
-// ../kh-supabase/functions/_shared/render_core.ts
+// kh-supabase/functions/_shared/render_core.ts
 var {  createClient  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
-// ../kh-supabase/functions/_shared/company.ts
+// kh-supabase/functions/_shared/company.ts
 var COMPANY_NAME = "KH Logistics LLC";
 var COMPANY_ADDRESS = "105 Skyline Dr, Brigham City, UT 84302";
 var COMPANY_ADDRESS_UPPER = COMPANY_ADDRESS.toUpperCase();
@@ -13,7 +13,7 @@ var COMPANY_PHONE_PRIMARY = COMPANY_PHONES[0];
 var AUTHORITY_PHONE_LINE = `${AUTHORITY_LINE} \u2022 ${COMPANY_PHONE_PRIMARY}`;
 var COMPANY_PHONES_LINE = COMPANY_PHONES.join(" \xB7 ");
 
-// ../kh-supabase/functions/_shared/render_core.ts
+// kh-supabase/functions/_shared/render_core.ts
 function serviceClient() {
   const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -23,7 +23,7 @@ function serviceClient() {
   });
 }
 
-// ../kh-supabase/functions/_shared/public_rate_limit.ts
+// kh-supabase/functions/_shared/public_rate_limit.ts
 function clientIp(req) {
   const xff = req.headers.get("x-forwarded-for") ?? "";
   const first = xff.split(",")[0]?.trim();
@@ -47,7 +47,7 @@ async function withinRateLimit(ip) {
   }
 }
 
-// ../kh-supabase/functions/carrier-upload/index.ts
+// kh-supabase/functions/carrier-upload/index.ts
 var corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",

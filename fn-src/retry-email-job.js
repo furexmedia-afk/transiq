@@ -1,11 +1,11 @@
-// ../kh-supabase/functions/_shared/render_core.ts
+// kh-supabase/functions/_shared/render_core.ts
 var {  createClient  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
-// ../kh-supabase/functions/_shared/template.ts
+// kh-supabase/functions/_shared/template.ts
 function escapeHtml(input) {
   return input.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
-// ../kh-supabase/functions/_shared/company.ts
+// kh-supabase/functions/_shared/company.ts
 var COMPANY_NAME = "KH Logistics LLC";
 var COMPANY_LEGAL_NAME = "KH LOGISTICS LLC";
 var COMPANY_ADDRESS = "105 Skyline Dr, Brigham City, UT 84302";
@@ -106,7 +106,7 @@ async function loadCompanyProfile(admin) {
   }
 }
 
-// ../kh-supabase/functions/_shared/render_core.ts
+// kh-supabase/functions/_shared/render_core.ts
 function serviceClient() {
   const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -116,7 +116,7 @@ function serviceClient() {
   });
 }
 
-// ../kh-supabase/functions/_shared/staff_auth.ts
+// kh-supabase/functions/_shared/staff_auth.ts
 var {  createClient: createClient2  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
 async function requireStaffRole(req, roles = ["owner", "dispatch"]) {
   const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
@@ -150,9 +150,9 @@ function jsonError(message, status) {
   });
 }
 
-// ../kh-supabase/functions/_shared/pipeline.ts
+// kh-supabase/functions/_shared/pipeline.ts
 var {  createClient: createClient3  } = globalThis.__deps["jsr:@supabase/supabase-js@2"]
-// ../kh-supabase/functions/_shared/mail_message.ts
+// kh-supabase/functions/_shared/mail_message.ts
 function htmlToText(html) {
   let text = String(html ?? "");
   text = text.replace(/<(script|style)[\s\S]*?<\/\1>/gi, "");
@@ -195,7 +195,7 @@ function bytesToBase64(buffer) {
   return btoa(binary);
 }
 
-// ../kh-supabase/functions/_shared/mail_routing.ts
+// kh-supabase/functions/_shared/mail_routing.ts
 var FLOW_MAILBOX = {
   billing: "billing@movewithkhlogistics.com",
   onboarding: "onboarding@movewithkhlogistics.com",
@@ -224,21 +224,8 @@ function mailboxFor(flow, profile) {
   }
   return FLOW_MAILBOX[flow];
 }
-function uniqueEmails(list) {
-  const seen = /* @__PURE__ */ new Set();
-  const out = [];
-  for (const raw of list) {
-    const email = String(raw ?? "").trim();
-    if (!email) continue;
-    const key = email.toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    out.push(email);
-  }
-  return out;
-}
 
-// ../kh-supabase/functions/_shared/smtp_mail.ts
+// kh-supabase/functions/_shared/smtp_mail.ts
 var DEFAULT_HOST = "smtp.hostinger.com";
 var PORT = 465;
 function smtpConfigFor(flow = "billing", profile) {
@@ -345,7 +332,7 @@ async function sendSmtpMail(message, flow = "billing", profile) {
   }
 }
 
-// ../kh-supabase/functions/_shared/pipeline.ts
+// kh-supabase/functions/_shared/pipeline.ts
 async function logStage(admin, args) {
   const { error } = await admin.from("job_log").insert({
     type: args.type,
@@ -377,7 +364,7 @@ async function waitForRateconPdf(admin, rateconId, timeoutMs = 45e3) {
   }
 }
 
-// ../kh-supabase/functions/_shared/ratecon_email.ts
+// kh-supabase/functions/_shared/ratecon_email.ts
 var s = (value) => String(value ?? "").trim();
 var fmtMoney = (cents) => {
   const n = Number(cents);
@@ -478,7 +465,10 @@ function buildEmailHtml(args) {
                 </td>
               </tr>
             </table>
-            <!-- Sign button -->
+            <!-- Sign button (omitted on internal desk copies \u2014 a raw signing
+                 URL trips spam filters on company-address mail; the carrier's
+                 copy keeps it) -->
+            ${signLink ? `
             <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto 14px;">
               <tr>
                 <td align="center" bgcolor="#000000" style="background-color:#000000;border-radius:10px;">
@@ -489,6 +479,7 @@ function buildEmailHtml(args) {
               </tr>
             </table>
             <p style="margin:0 0 24px;font-size:11px;line-height:17px;color:#6b7280;word-break:break-all;" align="center">If the button does not work, paste this URL into your browser:<br><a href="${safeLink}" style="color:#6b7280;">${safeLink}</a></p>
+            ` : ""}
             <!-- Contact Information -->
             <div style="font-size:14px;line-height:20px;font-weight:bold;color:#111111;margin:0 0 8px;">Contact Information:</div>
             <div style="font-size:13px;line-height:22px;color:#1f2937;">
@@ -515,7 +506,7 @@ function buildEmailHtml(args) {
 </html>`;
 }
 
-// ../kh-supabase/functions/_shared/email_jobs.ts
+// kh-supabase/functions/_shared/email_jobs.ts
 async function logTerminalFailure(admin, args) {
   const { error: insertError } = await admin.from("job_log").insert({
     type: args.type,
@@ -647,7 +638,7 @@ async function runEmailJob(request) {
   return { kind: "failed", jobId: claim.jobId, error: result.error };
 }
 
-// ../kh-supabase/functions/_shared/send_ratecon_email.ts
+// kh-supabase/functions/_shared/send_ratecon_email.ts
 var s2 = (value) => String(value ?? "").trim();
 var randomHex = (bytes) => {
   const buf = new Uint8Array(bytes);
@@ -787,16 +778,43 @@ async function sendRateconEmail(args) {
       const html = buildEmailHtml({ company, carrierName, pro, snapshot, signLink });
       const attachmentBase64 = bytesToBase64(await blob.arrayBuffer());
       meta.filename = filename;
-      const bcc = isTest ? [] : uniqueEmails([mailboxFor("billing")]).filter((e) => e.toLowerCase() !== recipient.toLowerCase());
       return {
         to: [recipient],
         subject,
         html,
-        attachments: [{ filename, contentBase64: attachmentBase64, contentType: "application/pdf" }],
-        ...bcc.length > 0 ? { bcc } : {}
+        attachments: [{ filename, contentBase64: attachmentBase64, contentType: "application/pdf" }]
       };
     }
   });
+  if (!isTest && outcome.kind !== "failed" && outcome.kind !== "missing_secret") {
+    const billingInbox = mailboxFor("billing", company);
+    if (billingInbox.toLowerCase() !== recipient.toLowerCase()) {
+      await runEmailJob({
+        admin,
+        type: "ratecon_email",
+        relatedId: row.id,
+        relatedType: "ratecon",
+        recipient: billingInbox,
+        variant: `${variant}-copy`,
+        actor: args.actor ?? null,
+        isTest: false,
+        bypassIdempotency,
+        meta: { ...meta, copy_of: recipient },
+        buildMessage: async () => {
+          const { data: copyBlob, error: copyDownloadError } = await admin.storage.from("documents").download(pdfPath);
+          if (copyDownloadError || !copyBlob) {
+            throw new Error(`pdf_download_failed: ${copyDownloadError?.message ?? "empty download"}`);
+          }
+          return {
+            to: [billingInbox],
+            subject: `Rate Confirmation - PRO # ${pro}`,
+            html: buildEmailHtml({ company, carrierName, pro, snapshot, signLink }),
+            attachments: [{ filename, contentBase64: bytesToBase64(await copyBlob.arrayBuffer()), contentType: "application/pdf" }]
+          };
+        }
+      });
+    }
+  }
   if (outcome.kind === "duplicate") {
     let sentAt = null;
     let logId = null;
@@ -824,7 +842,7 @@ async function sendRateconEmail(args) {
   return { ok: false, error: outcome.error, link: signLink, link_expires_at: expiresAtIso };
 }
 
-// ../kh-supabase/functions/_shared/agreement_link_email.ts
+// kh-supabase/functions/_shared/agreement_link_email.ts
 var telHref2 = (phone) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 function buildAgreementLinkEmail(args) {
   const { company } = args;
@@ -885,7 +903,7 @@ function buildAgreementLinkEmail(args) {
   return { subject, html };
 }
 
-// ../kh-supabase/functions/_shared/send_agreement_email.ts
+// kh-supabase/functions/_shared/send_agreement_email.ts
 var s3 = (value) => String(value ?? "").trim();
 async function sendAgreementEmail(args) {
   const admin = args.admin ?? serviceClient();
@@ -960,7 +978,7 @@ async function sendAgreementEmail(args) {
   return { outcome, recipient, link, linkExpiresAt };
 }
 
-// ../kh-supabase/functions/_shared/ratecon_pdf.ts
+// kh-supabase/functions/_shared/ratecon_pdf.ts
 var {  PDFDocument, rgb  } = globalThis.__deps["npm:pdf-lib@1.17.1"]
 var fontkit = globalThis.__deps["npm:@pdf-lib/fontkit@1.1.1"].default
 var PAGE_W = 612;
@@ -1008,7 +1026,7 @@ function confirmationParts(date) {
   };
 }
 
-// ../kh-supabase/functions/_shared/ratecon_signed_email.ts
+// kh-supabase/functions/_shared/ratecon_signed_email.ts
 var telHref3 = (phone) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 function buildSignedConfirmationEmail(args) {
   const { company, copy } = args;
@@ -1087,7 +1105,7 @@ function buildSignedConfirmationEmail(args) {
   return { subject, html };
 }
 
-// ../kh-supabase/functions/_shared/agreement_signed_email.ts
+// kh-supabase/functions/_shared/agreement_signed_email.ts
 var telHref4 = (phone) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 function buildAgreementSignedEmail(args) {
   const { company, copy } = args;
@@ -1149,7 +1167,7 @@ function buildAgreementSignedEmail(args) {
   return { subject, html };
 }
 
-// ../kh-supabase/functions/_shared/send_signed_copy_email.ts
+// kh-supabase/functions/_shared/send_signed_copy_email.ts
 var BILLING_INBOX = mailboxFor("billing");
 var ONBOARDING_INBOX = mailboxFor("onboarding");
 var s4 = (value) => String(value ?? "").trim();
@@ -1210,7 +1228,11 @@ async function sendSignedCopyEmail(args) {
     recipient,
     variant,
     actor: args.actor ?? null,
-    flow: "billing",
+    // MailChannels hard-blocks same-mailbox self-sends (550 5.7.1 [XM] on
+    // movewithkhlogistics.com): an internal copy leaves from the sibling
+    // mailbox while still landing on its desk. External (carrier) copies keep
+    // the billing flow exactly as before.
+    flow: recipient.toLowerCase() === BILLING_INBOX.toLowerCase() ? "onboarding" : "billing",
     profile: company,
     timing: args.timing,
     meta: { role: copy, filename, signed_pdf_path: signedPath, pro_number: pro || null, revision },
@@ -1250,7 +1272,7 @@ async function sendSignedCopyEmail(args) {
   });
 }
 
-// ../kh-supabase/functions/_shared/send_delivery_email.ts
+// kh-supabase/functions/_shared/send_delivery_email.ts
 var s5 = (value) => String(value ?? "").trim();
 var BILLING_INBOX2 = mailboxFor("billing");
 function buildDeliveryNotice(args) {
@@ -1327,7 +1349,7 @@ async function sendDeliveryEmail(args) {
   });
 }
 
-// ../kh-supabase/functions/retry-email-job/index.ts
+// kh-supabase/functions/retry-email-job/index.ts
 var corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
