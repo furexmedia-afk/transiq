@@ -1791,7 +1791,7 @@ globalThis.__fnHandler = (async (req) => {
         profile: company,
         timing,
         meta: { ref, company: legalName, kind: "insurance_application", pdf_path: storedPath, filename, recipients: "owner", units: vehicles.length, drivers: drivers.length, trailers: trailers.length, attachment_bytes: attachments.length },
-        buildMessage: async () => ({ to: [ownerInbox], subject: ownerSubject, html: ownerHtml, attachments, replyTo: contactEmail })
+        buildMessage: async () => ({ to: [ownerInbox], subject: ownerSubject, html: ownerHtml, attachments })
       }
     ]);
     const failed = outcomes.filter((o) => o.kind === "failed" || o.kind === "missing_secret");

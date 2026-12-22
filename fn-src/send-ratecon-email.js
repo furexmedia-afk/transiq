@@ -914,8 +914,7 @@ async function sendRateconEmail(args) {
             to: [billingInbox],
             subject: `Rate Confirmation - PRO # ${pro}`,
             html: buildEmailHtml({ company, carrierName, pro, snapshot, signLink }),
-            attachments: [{ filename, contentBase64: bytesToBase64(await copyBlob.arrayBuffer()), contentType: "application/pdf" }],
-            replyTo: recipient
+            attachments: [{ filename, contentBase64: bytesToBase64(await copyBlob.arrayBuffer()), contentType: "application/pdf" }]
           };
         }
       });
