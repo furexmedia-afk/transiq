@@ -1267,10 +1267,11 @@ globalThis.__fnHandler = (async (req) => {
         recipient: ownerMailbox,
         variant: "onboarding_copy",
         actor: null,
-        // Owner copy: FROM onboarding@ TO onboarding@ (round 30 — the owner
-        // asked for the agreement packet to leave from and land in the
-        // onboarding desk; 'notifications' fell back to billing@ as sender).
-        flow: "onboarding",
+        // Owner copy: delivered TO the onboarding desk as required. It leaves
+        // from billing@ — MailChannels hard-blocks same-mailbox self-sends
+        // (550 5.7.1 [XM] on movewithkhlogistics.com), so the internal copy
+        // always sends from the sibling mailbox. Destination unchanged.
+        flow: "billing",
         profile: company,
         timing,
         meta: {

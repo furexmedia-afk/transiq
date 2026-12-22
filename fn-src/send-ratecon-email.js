@@ -178,19 +178,6 @@ function mailboxFor(flow, profile) {
   }
   return FLOW_MAILBOX[flow];
 }
-function uniqueEmails(list) {
-  const seen = /* @__PURE__ */ new Set();
-  const out = [];
-  for (const raw of list) {
-    const email = String(raw ?? "").trim();
-    if (!email) continue;
-    const key = email.toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    out.push(email);
-  }
-  return out;
-}
 var FLOW_MAILBOX, MAIL_FROM_NAME, read, looksLikeEmail;
 var init_mail_routing = __esm({
   "../kh-supabase/functions/_shared/mail_routing.ts"() {
@@ -896,16 +883,44 @@ async function sendRateconEmail(args) {
       const html = buildEmailHtml({ company, carrierName, pro, snapshot, signLink });
       const attachmentBase64 = bytesToBase64(await blob.arrayBuffer());
       meta.filename = filename;
-      const bcc = isTest ? [] : uniqueEmails([mailboxFor("billing")]).filter((e) => e.toLowerCase() !== recipient.toLowerCase());
       return {
         to: [recipient],
         subject,
         html,
-        attachments: [{ filename, contentBase64: attachmentBase64, contentType: "application/pdf" }],
-        ...bcc.length > 0 ? { bcc } : {}
+        attachments: [{ filename, contentBase64: attachmentBase64, contentType: "application/pdf" }]
       };
     }
   });
+  if (!isTest && outcome.kind !== "failed" && outcome.kind !== "missing_secret") {
+    const billingInbox = mailboxFor("billing", company);
+    if (billingInbox.toLowerCase() !== recipient.toLowerCase()) {
+      await runEmailJob({
+        admin,
+        type: "ratecon_email",
+        relatedId: row.id,
+        relatedType: "ratecon",
+        recipient: billingInbox,
+        variant: `${variant}-copy`,
+        actor: args.actor ?? null,
+        isTest: false,
+        bypassIdempotency,
+        meta: { ...meta, copy_of: recipient },
+        buildMessage: async () => {
+          const { data: copyBlob, error: copyDownloadError } = await admin.storage.from("documents").download(pdfPath);
+          if (copyDownloadError || !copyBlob) {
+            throw new Error(`pdf_download_failed: ${copyDownloadError?.message ?? "empty download"}`);
+          }
+          return {
+            to: [billingInbox],
+            subject: `Rate Confirmation - PRO # ${pro}`,
+            html: buildEmailHtml({ company, carrierName, pro, snapshot, signLink }),
+            attachments: [{ filename, contentBase64: bytesToBase64(await copyBlob.arrayBuffer()), contentType: "application/pdf" }],
+            replyTo: recipient
+          };
+        }
+      });
+    }
+  }
   if (outcome.kind === "duplicate") {
     let sentAt = null;
     let logId = null;

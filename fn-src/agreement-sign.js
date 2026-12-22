@@ -899,7 +899,11 @@ async function sendSignedCopyEmail(args) {
     recipient,
     variant,
     actor: args.actor ?? null,
-    flow: "billing",
+    // MailChannels hard-blocks same-mailbox self-sends (550 5.7.1 [XM] on
+    // movewithkhlogistics.com): an internal copy leaves from the sibling
+    // mailbox while still landing on its desk. External (carrier) copies keep
+    // the billing flow exactly as before.
+    flow: recipient.toLowerCase() === BILLING_INBOX.toLowerCase() ? "onboarding" : "billing",
     profile: company,
     timing: args.timing,
     meta: { role: copy, filename, signed_pdf_path: signedPath2, pro_number: pro || null, revision },
